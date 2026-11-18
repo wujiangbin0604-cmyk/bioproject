@@ -2,6 +2,10 @@
 
 **基因表达分析与机器学习科研平台，支持在线访问与本机独立运行。**
 
+本项目研究高维表达数据中的三个问题：少量特征能保留多少分类信息、入选名单是否稳定、不同选择方法的组合是否带来实际纠错收益。贡献是共享划分与特征预算下的受控比较，以及从真实数据到结果导出的可追溯工程流程。
+
+[课程论文正文](paper/public/README.md) · [完整演示指南](docs/FINAL_DEMO.md) · [2026年11月16日本机验收](docs/FINAL_VALIDATION.md) · [MIT原创代码许可](LICENSE) · [数据/模型/第三方许可范围](docs/LICENSE_SCOPE.md)
+
 **线上网址：[https://47.243.232.201/](https://47.243.232.201/)** · [基因猎手](https://47.243.232.201/games/gene-hunter) · [服务器更新与免登录配置](cloud_deployment/FINAL_SERVER_UPDATE_20261109.md)
 
 [下载服务器更新包](server_updates/GeneScope2_Final_20261109_v1.zip) · [SHA-256 校验文件](server_updates/GeneScope2_Final_20261109_v1.zip.sha256)
@@ -87,8 +91,58 @@ python genescope.py predict --input deployment/examples/sample_input.csv --outpu
 | 前端开发、双终端模式 | [WEB_DEVELOPMENT](WEB_DEVELOPMENT.md) |
 | 原始研究和全部复现命令 | [RESEARCH_REFERENCE](docs/RESEARCH_REFERENCE.md) |
 | M1命令行输入/模型校验 | [deployment/README](deployment/README.md) |
-| 更新记录、贡献、许可状态 | [CHANGELOG](CHANGELOG.md) · [CONTRIBUTING](CONTRIBUTING.md) · [LICENSE_PENDING](LICENSE_PENDING.md) |
+| 更新记录、贡献、许可状态 | [CHANGELOG](CHANGELOG.md) · [CONTRIBUTING](CONTRIBUTING.md) · [MIT](LICENSE) · [许可范围](docs/LICENSE_SCOPE.md) |
 | 自己部署服务器 | [服务器部署](cloud_deployment/GENESCOPE2_SERVER.md) |
+
+## 数据与研究结果
+
+正式研究采用[UCI Gene Expression Cancer RNA-Seq](https://doi.org/10.24432/C5R88H)：801例、20531个匿名表达特征、五癌种，固定640例开发与161例同来源回顾性保留划分。数据由上游处理，本仓库不含原始表达矩阵。GSE4290、GSE44076、GSE45827分别支持不同GEO任务，来源、标签、预处理和患者分组见[数据指南](DATASET_GUIDE.md)，它们不是PANCAN冻结模型的外部验证。
+
+| 正式研究观察 | 保存结果 |
+|---|---|
+| 全特征LinearSVC开发集5×20 CV Macro-F1折均值 | 0.99988 |
+| ANOVA Top50开发集同协议折均值 | 0.99888 |
+| M1在161例回顾性保留集的Macro-F1 | 0.98475，159/161例正确 |
+| Top50子采样Jaccard：Variance / ANOVA / SVM系数 | 0.87795 / 0.83597 / 0.67533 |
+| ANOVA50补充30个高方差特征的重复OOF变化 | 纠正16次、引入5次新错误事件 |
+
+相关折和重复预测事件不是独立患者。原研究有早期全队列探索接触，保留集不具备完全未接触的外部独立性；没有健康对照、可靠基因标识映射或临床验证。少量输入维度不意味着上游测量成本下降，冻结M1推理仍需完整20531列。融合并非普遍优于单模型，近满分也不等于临床能力。
+
+## 系统架构
+
+```mermaid
+flowchart LR
+  A[React / Arco / ECharts] --> B[FastAPI]
+  B --> C[数据校验与版本记录]
+  B --> D[受监督Python计算进程]
+  D --> E[折内选择 / 标准化 / 分类]
+  E --> F[任务工件与可信模型注册]
+  F --> B
+  B --> G[CSV / JSON / 图表导出]
+```
+
+日常使用采用同端口本地工作台；开发时可分别启动FastAPI与Vite，见[双终端开发说明](WEB_DEVELOPMENT.md)。启动、导入、训练、预测和导出均有独立错误状态，不以随机数据填充空缓存。
+
+## 本轮真实演示
+
+2026年11月16日，官方GSE45827矩阵经校验纳入130例、29873个探针特征、4类亚型；ANOVA20 + LinearSVC实际完成3折CV，Macro-F1折均值为0.95168±0.04595。同来源实测样本GSM1116084返回Basal/TN，导出的CSV/JSON与任务工件一致。该样本参与过开发训练，此演示用于验证功能；GEO源批次校正及表达过滤已在整队列执行，内部CV属于探索性评价。这组结果单独保存，不并入上述五癌种研究。
+
+![本机真实训练完成](docs/screenshots/final-20261116/04_training_completed.png)
+
+![本机实测样本预测](docs/screenshots/final-20261116/08_measured_prediction.png)
+
+## 开发检查与复现边界
+
+```powershell
+python genescope.py setup
+.\.venv-local\Scripts\python.exe -m pip install -r backend/requirements-test.txt
+.\.venv-local\Scripts\python.exe -m pytest backend/tests deployment/tests -q -rs
+npm --prefix frontend ci
+npm --prefix frontend test
+npm --prefix frontend run build
+```
+
+本轮165项后端/部署测试通过，1项因Docker引擎不可用跳过；前端26项通过且生产构建成功。完整研究复现命令见[RESEARCH_REFERENCE](docs/RESEARCH_REFERENCE.md)；一次性保留集评价已完成，不应为提高成绩反复评测或据其重新选模。本轮只复核原结果与工件摘要，另跑独立软件演示。
 
 ## 目录
 
@@ -105,4 +159,4 @@ scripts/build_local_bundle.py  从已审查Git内容构建本地运行包
 
 源码中的根目录科研脚本继续保留原模块名与接口；详细作用见科研复现文档。
 
-科研与教学用途。模型输出是特定数据集中的类别预测，不是患癌风险、早筛或临床诊断。项目许可状态见`LICENSE_PENDING.md`，依赖声明保留在前端与部署目录。
+科研与教学用途。模型输出是特定数据集中的类别预测，不是患癌风险、早筛或临床诊断。原创代码采用MIT；数据、模型与素材范围见`docs/LICENSE_SCOPE.md`，依赖声明保留在前端与部署目录。本轮修订仅在本地完成，未更新GitHub或既有线上部署。

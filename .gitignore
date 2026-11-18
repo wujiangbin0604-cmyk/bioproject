@@ -68,3 +68,13 @@ Thumbs.db
 /.venv-local/
 /local_dist/
 /wheelhouse/
+
+# Local final review, personal cover data, backups and temporary verification outputs
+/final_delivery/
+/paper/final_20261116/
+/FINAL_REVIEW.md
+
+# Paper working copies, cover information and render caches remain local.
+# Only the reviewed manuscript body and its figures are published.
+/paper/*
+!/paper/public/

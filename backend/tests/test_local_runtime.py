@@ -50,7 +50,7 @@ def test_manifest_fails_on_modified_content_and_unsafe_paths(tmp_path):
     with pytest.raises(ValueError,match='不安全路径'): verify(tmp_path)
 
 
-@pytest.mark.parametrize('path',['.env','backend/.vendor314/package.py','datasets/gse45827/raw/matrix.txt.gz','data/data.csv','results/scores.csv','model_registry/model/pipeline.joblib','experiment_runs/task/state.json','source.tar.gz'])
+@pytest.mark.parametrize('path',['.env','backend/.vendor314/package.py','datasets/gse45827/raw/matrix.txt.gz','data/data.csv','results/scores.csv','model_registry/model/pipeline.joblib','experiment_runs/task/state.json','source.tar.gz','final_delivery/20261116/original_source_backup.zip','paper/final_20261116/课程论文_最终版.docx'])
 def test_local_package_excludes_runtime_and_private_data(path):
     assert not public_path(path)
 

@@ -258,7 +258,7 @@ class DeploymentTests(unittest.TestCase):
             completed = subprocess.run(
                 [sys.executable, str(PREDICT_SCRIPT), "--input", str(EXAMPLE),
                  "--output", str(output), "--verbose"], cwd=PACKAGE_ROOT,
-                text=True, capture_output=True, check=False, timeout=60)
+                text=True, encoding="utf-8", capture_output=True, check=False, timeout=60)
             self.assertEqual(completed.returncode, 0, completed.stderr)
             self.assertIn("预测类别：", completed.stdout)
             self.assertIn("推理状态：推理完成", completed.stdout)

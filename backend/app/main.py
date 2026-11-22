@@ -59,6 +59,28 @@ def create_app(project_root: Path | str = PROJECT_ROOT,
         lifespan=lifespan,
     )
     app.state.results = ResultsRepository(project_root)
+    from .accounts.db import initialize as initialize_accounts
+    from .accounts.routes import router as accounts_router
+    initialize_accounts(app, project_root)
+    app.include_router(accounts_router)
+
+    @app.middleware('http')
+    async def account_headers(request: Request, call_next):
+        account_path = request.url.path.startswith(('/api/auth/', '/api/games/', '/api/users/'))
+        if account_path and request.method == 'POST':
+            try:
+                size = int(request.headers.get('content-length', '0'))
+            except ValueError:
+                size = 65537
+            if size > 65536 or len(await request.body()) > 65536:
+                return JSONResponse(status_code=413, content={'status':'error','error':{'code':'body_too_large','message':'请求内容过大'}})
+        response = await call_next(request)
+        if account_path:
+            response.headers['Cache-Control'] = 'no-store'
+        return response
+    from .robustness_routes import router as robustness_router
+    app.state.robustness_root = Path(project_root)
+    app.include_router(robustness_router)
     app.state.predictor = predictor or predict_frame
     app.state.model_status_getter = model_status_getter or model_environment_status
     from .services.lab_jobs import LabJobs
@@ -95,6 +117,8 @@ def create_app(project_root: Path | str = PROJECT_ROOT,
 
     @app.exception_handler(HTTPException)
     async def http_error_handler(_: Request, exc: HTTPException) -> JSONResponse:
+        if isinstance(exc.detail, dict) and 'code' in exc.detail:
+            return JSONResponse(status_code=exc.status_code, content={'status':'error','error':exc.detail})
         return JSONResponse(status_code=exc.status_code, content={"status":"error", "detail":exc.detail,
                             "error":{"code":f"http_{exc.status_code}","message":str(exc.detail)}})
 

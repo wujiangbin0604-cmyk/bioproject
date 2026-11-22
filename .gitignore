@@ -78,3 +78,10 @@ Thumbs.db
 # Only the reviewed manuscript body and its figures are published.
 /paper/*
 !/paper/public/
+
+# Private persistent accounts, sessions, game events and delivery archives
+/account_data/
+/account_delivery/
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm

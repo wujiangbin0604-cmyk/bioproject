@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Badge, Button, Drawer, Dropdown, Input, Menu, Modal, Select, Tag, Tooltip } from '@arco-design/web-react';
+import { Badge, Button, Drawer, Input, Menu, Modal, Select, Tag, Tooltip } from '@arco-design/web-react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { names, terminal } from '../api/platform';
 import type { HealthData, Envelope } from '../types/api';
@@ -11,6 +11,7 @@ import type { IconName } from '../components/ui/Icon';
 import { SidebarDNA } from '../components/visuals/AnimatedDNA';
 import { PageTransition } from '../components/ui/PageTransition';
 import { EmptyState } from '../components/ui/States';
+import { AccountMenu } from '../accounts/AuthProvider';
 
 const NAV: { path: string; label: string; icon: IconName }[] = [
   { path: '/', label: '项目总览', icon: 'grid' }, { path: '/datasets', label: '数据集中心', icon: 'database' },
@@ -20,7 +21,7 @@ const NAV: { path: string; label: string; icon: IconName }[] = [
   { path: '/gallery', label: '科研可视化图库', icon: 'grid' }, { path: '/presentation', label: '课程答辩演示', icon: 'play' },
   { path: '/settings', label: '系统设置', icon: 'settings' },
 ];
-const RESEARCH = [{ path: '/research', label: '原研究总览' }, { path: '/dataset', label: 'RNA-Seq 数据探索' },
+const RESEARCH = [{ path: '/research/formal-v2', label: '第二轮创新研究正式结果' }, { path: '/research/robustness', label: '特征稳健性研究实验室' }, { path: '/research', label: '原研究总览' }, { path: '/dataset', label: 'RNA-Seq 数据探索' },
   { path: '/research/features', label: '原特征选择与稳定性' }, { path: '/models', label: 'M0–M5 回顾性评价' },
   { path: '/fusion', label: '特征融合与消融' }, { path: '/legacy/lab', label: '原冻结模型实验室' }, { path: '/about', label: '关于项目' }];
 const GAMES = [{ path: '/games/gene-hunter', label: '基因猎手：寻找关键特征' }];
@@ -74,7 +75,7 @@ export function AppShell() {
         <Tooltip content="切换页面与图表动效；同时遵循系统偏好"><button type="button" role="switch" aria-checked={settings.motion} aria-label="页面动效" className="motion-toggle" onClick={() => update({ motion: !settings.motion })}><span className="motion-switch"><i /></span><span>动效{settings.motion ? '开' : '关'}</span></button></Tooltip>
         <Tooltip content="全局搜索 · Ctrl K"><Button type="text" shape="circle" aria-label="全局搜索" onClick={() => setSearchOpen(true)} icon={<Icon name="search" size={19} />} /></Tooltip>
         <Tooltip content="实验任务"><Badge count={running.length} dot><Button type="text" shape="circle" aria-label="查看实验任务" icon={<Icon name="bell" size={19} />} onClick={() => navigate('/monitor')} /></Badge></Tooltip>
-        <Dropdown trigger="click" droplist={<Menu onClickMenuItem={key => navigate(key)}><Menu.Item key="/settings">工作台偏好</Menu.Item><Menu.Item key="/experiments">我的实验</Menu.Item><Menu.Item key="/about">关于 GeneScope</Menu.Item></Menu>}><button className="user-menu-trigger" aria-label="用户菜单"><span className="profile-avatar"><Icon name="user" size={19} /></span><span>研究员</span><Icon name="chevron" size={12} /></button></Dropdown>
+        <AccountMenu />
       </div>
     </header>
     <aside className="bio-sidebar"><nav aria-label="平台导航">{navigation()}</nav><div className="sidebar-science"><SidebarDNA /><span><Icon name="check" size={13} /> 可复现 · 可追溯 · 可探索</span></div>

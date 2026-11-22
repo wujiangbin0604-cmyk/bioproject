@@ -2,7 +2,7 @@
 
 **基因表达分析与机器学习科研平台，支持在线访问与本机独立运行。**
 
-**2026-11-22 更新文档：** [用户账户与基因猎手真实排行榜](docs/ACCOUNTS_AND_LEADERBOARD.md) · [账户API](docs/ACCOUNTS_API.md) · [数据库迁移、部署与回滚](docs/ACCOUNTS_DEPLOYMENT.md) · [本地验收](docs/ACCOUNTS_VALIDATION_20261122.md)。账户实现已在本地完成双用户与重启验收；本次GitHub仅同步文档，未同步该实现源码或私有ZIP，也未执行此次线上更新。
+**2.1.0：GitHub源码可独立本地运行。** 已同步账户、服务端计分、真实排行榜及必要的公开研究资源。[账户与排行榜](docs/ACCOUNTS_AND_LEADERBOARD.md) · [账户API](docs/ACCOUNTS_API.md) · [本地安装](docs/LOCAL_USE.md) · [源码下载验收](docs/SOURCE_DOWNLOAD_VALIDATION_20261122.md)。服务器HTTPS安全设置保持，普通本地启动自动使用仅回环地址的HTTP账户配置；本次未更新线上服务器。
 
 本项目研究高维表达数据中的三个问题：少量特征能保留多少分类信息、入选名单是否稳定、不同选择方法的组合是否带来实际纠错收益。贡献是共享划分与特征预算下的受控比较，以及从真实数据到结果导出的可追溯工程流程。
 
@@ -26,12 +26,12 @@
 
 ## 最快开始：下载后在本地打开
 
-1. 安装 **Python 3.14.0**（可完整使用仓库中的冻结M1）。
-2. 在 [Releases](https://github.com/wujiangbin0604-cmyk/bioproject/releases/latest) 下载 `GeneScope2-local-v2.0.1.zip`，完整解压到可写目录。
-3. Windows双击 **`start_local.cmd`**。首次会创建项目虚拟环境并安装依赖，然后打开本机工作台。
-4. 浏览器访问 **http://127.0.0.1:8787**。关闭启动终端或按 `Ctrl+C` 停止服务。
+1. 安装 **Python 3.14.0** 和 **Node.js 24 LTS**（源码首次构建需要npm）。
+2. 下载 [当前main源码ZIP](https://github.com/wujiangbin0604-cmyk/bioproject/archive/refs/heads/main.zip)，完整解压到可写目录，进入 `bioproject-main`。
+3. Windows双击 **`start_local.cmd`**；或执行下方命令。首次自动创建 `.venv-local`、安装锁定依赖、构建前端，再启动本地工作台。
+4. 浏览器访问 **http://127.0.0.1:8787**。可注册本机账户、试玩或正式挑战；关闭启动终端或按 `Ctrl+C` 停止服务。
 
-成品包已包含编译后的前端，**运行时不需要Node、Docker、云服务器或网站账号**。首次安装Python依赖和下载官方数据需要网络；依赖与数据准备好后可离线使用。离线安装方法见[本地指南](docs/LOCAL_USE.md#完全离线安装)。
+源码首次安装需要网络和Node/npm，完成构建后运行不需要Node、Docker或云服务器。旧 [Release 2.0.1](https://github.com/wujiangbin0604-cmyk/bioproject/releases/latest) 为历史成品包，不包含本次账户升级；需要新功能请下载上面的main源码。依赖和前端构建完成后可离线启动；数据集按需另行导入，首次空缓存不会伪造分析结果。
 
 macOS/Linux在解压目录执行：
 
@@ -63,7 +63,9 @@ python genescope.py
 
 | 功能 | 新下载包的状态 / 下一步 |
 |---|---|
-| 本地工作台、配置与界面 | 可直接打开；无需访问线上GeneScope |
+| 本地工作台、配置与界面 | 安装并构建后打开；无需访问线上GeneScope |
+| 本机账户、基因猎手正式成绩和排行榜 | 本机注册、服务端计分、SQLite持久保存；本地账户与线上账户独立 |
+| 第二轮研究汇总和匿名正文 | 已携带允许公开的静态汇总及18张图；不含逐患者预测和私有研究模型 |
 | 冻结M0–M5推理 | 包含六个原可信工件；M1同时提供命令行入口；使用精确Python3.14.0和锁定依赖 |
 | GEO数据集与新模型训练 | 在数据集中心下载/上传官方Series Matrix，导入后创建实验 |
 | PANCAN训练 | 另行准备原始CSV或合法研究数据位置；复用原固定640/161划分 |
@@ -144,7 +146,7 @@ npm --prefix frontend test
 npm --prefix frontend run build
 ```
 
-本轮165项后端/部署测试通过，1项因Docker引擎不可用跳过；前端26项通过且生产构建成功。完整研究复现命令见[RESEARCH_REFERENCE](docs/RESEARCH_REFERENCE.md)；一次性保留集评价已完成，不应为提高成绩反复评测或据其重新选模。本轮只复核原结果与工件摘要，另跑独立软件演示。
+2026年11月16日历史验收为165项后端/部署测试通过、1项因Docker引擎不可用跳过；前端26项通过。最新源码下载验收另见[下载验收记录](docs/SOURCE_DOWNLOAD_VALIDATION_20261122.md)。完整研究复现命令见[RESEARCH_REFERENCE](docs/RESEARCH_REFERENCE.md)；一次性保留集评价已完成，不应为提高成绩反复评测或据其重新选模。本轮只复核原结果与工件摘要，另跑独立软件演示。
 
 ## 目录
 
@@ -161,4 +163,4 @@ scripts/build_local_bundle.py  从已审查Git内容构建本地运行包
 
 源码中的根目录科研脚本继续保留原模块名与接口；详细作用见科研复现文档。
 
-科研与教学用途。模型输出是特定数据集中的类别预测，不是患癌风险、早筛或临床诊断。原创代码采用MIT；数据、模型与素材范围见`docs/LICENSE_SCOPE.md`，依赖声明保留在前端与部署目录。本轮修订仅在本地完成，未更新GitHub或既有线上部署。
+科研与教学用途。模型输出是特定数据集中的类别预测，不是患癌风险、早筛或临床诊断。原创代码采用MIT；数据、模型与素材范围见`docs/LICENSE_SCOPE.md`，依赖声明保留在前端与部署目录。2.1.0同步当前实现源码；既有线上部署未因源码推送自动更新。

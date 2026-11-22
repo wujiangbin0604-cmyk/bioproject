@@ -8,3 +8,6 @@ fastapi>=0.115,<1
 uvicorn[standard]>=0.30,<1
 python-multipart>=0.0.9,<1
 psutil>=7,<8
+
+# Account password hashing
+argon2-cffi==25.1.0

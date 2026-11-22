@@ -1,0 +1,4 @@
+# Production only. Local launcher sets its own loopback HTTP policy per app instance.
+GENESCOPE_ACCOUNT_DB=/app/account_data/accounts.sqlite3
+GENESCOPE_COOKIE_SECURE=1
+GENESCOPE_AUTH_ORIGINS=https://47.243.232.201

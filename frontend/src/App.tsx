@@ -3,6 +3,8 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import { Spin } from '@arco-design/web-react';
 import { AppShell } from './layouts/AppShell';
 import { WorkspaceProvider } from './hooks/useWorkspace';
+import { AuthProvider } from './accounts/AuthProvider';
+const Profile = lazy(() => import('./accounts/ProfilePage'));
 
 const DashboardPage = lazy(() => import('./pages/DashboardPage').then((module) => ({ default: module.DashboardPage })));
 const DatasetPage = lazy(() => import('./pages/DatasetPage').then((module) => ({ default: module.DatasetPage })));
@@ -12,6 +14,8 @@ const FusionPage = lazy(() => import('./pages/FusionPage').then((module) => ({ d
 const PredictionPage = lazy(() => import('./pages/PredictionPage').then((module) => ({ default: module.PredictionPage })));
 const AboutPage = lazy(() => import('./pages/AboutPage').then((module) => ({ default: module.AboutPage })));
 const LabPage = lazy(() => import('./pages/LabPage').then((module) => ({ default: module.LabPage })));
+const RobustnessPage = lazy(() => import('./pages/RobustnessPage'));
+const FormalV2Page = lazy(() => import('./pages/FormalV2Page'));
 const Overview = lazy(() => import('./pages/workspace/OverviewPage'));
 const Datasets = lazy(() => import('./pages/workspace/DatasetsPage'));
 const ModelLab = lazy(() => import('./pages/workspace/ModelLabPage'));
@@ -31,12 +35,15 @@ function PageLoader() {
 }
 
 export default function App() {
-  return <WorkspaceProvider><Routes><Route element={<AppShell />}>
+  return <AuthProvider><WorkspaceProvider><Routes><Route element={<AppShell />}>
+    <Route path="/account" element={<Suspense fallback={<PageLoader />}><Profile /></Suspense>} />
     <Route path="/gallery" element={<Suspense fallback={<PageLoader />}><Gallery /></Suspense>} />
     <Route path="/presentation" element={<Suspense fallback={<PageLoader />}><Presentation /></Suspense>} />
     <Route path="/games/gene-hunter" element={<Suspense fallback={<PageLoader />}><GeneHunter /></Suspense>} />
     <Route path="/" element={<Suspense fallback={<PageLoader />}><Overview /></Suspense>} />
     <Route path="/research" element={<Suspense fallback={<PageLoader />}><DashboardPage /></Suspense>} />
+    <Route path="/research/robustness" element={<Suspense fallback={<PageLoader />}><RobustnessPage /></Suspense>} />
+    <Route path="/research/formal-v2" element={<Suspense fallback={<PageLoader />}><FormalV2Page /></Suspense>} />
     <Route path="/datasets" element={<Suspense fallback={<PageLoader />}><Datasets /></Suspense>} />
     <Route path="/monitor/:taskId" element={<Suspense fallback={<PageLoader />}><Monitor /></Suspense>} />
     <Route path="/monitor" element={<Suspense fallback={<PageLoader />}><MonitorCenter /></Suspense>} />
@@ -54,5 +61,5 @@ export default function App() {
     <Route path="/lab" element={<Suspense fallback={<PageLoader />}><ModelLab /></Suspense>} />
     <Route path="/legacy/lab" element={<Suspense fallback={<PageLoader />}><LabPage /></Suspense>} />
     <Route path="*" element={<Navigate to="/" replace />} />
-  </Route></Routes></WorkspaceProvider>;
+  </Route></Routes></WorkspaceProvider></AuthProvider>;
 }

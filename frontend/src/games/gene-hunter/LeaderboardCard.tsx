@@ -1,18 +1,28 @@
+import { useEffect, useState } from 'react';
+import { Alert, Button, Empty, Pagination, Radio, Spin } from '@arco-design/web-react';
 import { GlassCard } from '../../components/ui/GlassCard';
 import { Icon } from '../../components/ui/Icon';
+import { useAuth } from '../../accounts/AuthProvider';
+import { accountApi, duration, played } from '../../accounts/api';
+import type { Ranking } from '../../accounts/api';
 
-const leaders = [
-  { name: '生信小白进阶', score: 32800, avatar: '研', color: '#a3b9f6' },
-  { name: 'GeneHunter', score: 31600, avatar: 'G', color: '#b8a4e9' },
-  { name: '细胞观察员', score: 30940, avatar: '细', color: '#84c9c1' },
-  { name: 'BioCoder', score: 29820, avatar: 'B', color: '#92bde8' },
-  { name: '表达探索者', score: 28500, avatar: '探', color: '#ccb2de' },
-];
-
-export function LeaderboardCard({ bestScore }: { bestScore: number }) {
-  return <GlassCard id="gh-leaderboard" className="gh-leaderboard" title={<><Icon name="trophy" /> 本周排行榜</>} extra={<span className="gh-pill">示例榜单</span>}>
-    <ol>{leaders.map((leader, i) => <li key={leader.name}><span className={`gh-rank gh-rank-${i + 1}`}>{i + 1}</span><span className="gh-avatar" style={{ background: leader.color }}>{leader.avatar}</span><span>{leader.name}</span><b>{leader.score.toLocaleString()}</b></li>)}</ol>
-    <div className="gh-personal-best"><Icon name="user" size={16} /><span>我的完整挑战最佳</span><b>{bestScore ? bestScore.toLocaleString() : '待挑战'}</b></div>
-    <p className="gh-muted">榜单为模拟示例；个人记录仅保存在当前浏览器。</p>
+export function LeaderboardCard({ bestScore, revision = 0 }: { bestScore: number; revision?: number }) {
+  const { user, open } = useAuth();
+  const [scope, setScope] = useState('all'), [page, setPage] = useState(1), [refresh, setRefresh] = useState(0);
+  const [data, setData] = useState<Ranking | null>(null), [error, setError] = useState(''), [loading, setLoading] = useState(true);
+  useEffect(() => {
+    let alive = true; setLoading(true); setError(''); setData(null);
+    accountApi<Ranking>(`/api/games/gene-hunter/leaderboard?scope=${scope}&page=${page}&page_size=5`).then(d => { if (alive) setData(d); }).catch(e => { if (alive) setError(e.message); }).finally(() => { if (alive) setLoading(false); });
+    return () => { alive = false; };
+  }, [scope, page, refresh, user?.id, revision]);
+  return <GlassCard id="gh-leaderboard" className="gh-leaderboard" title={<><Icon name="trophy" /> 正式挑战排行榜</>} extra={<Button size="mini" onClick={() => setRefresh(x => x + 1)}>刷新</Button>}>
+    <Radio.Group type="button" value={scope} onChange={value => { setScope(value); setPage(1); }} options={[{ label: '全站最佳', value: 'all' }, { label: '本周最佳', value: 'week' }]} />
+    {error && <Alert type="error" content={error} action={<Button size="mini" onClick={() => setRefresh(x => x + 1)}>重试</Button>} />}
+    <Spin loading={loading} style={{ display: 'block', minHeight: 80 }}><ol aria-label="正式排行榜">{data?.items.map(row => <li key={row.user_id} className={`gh-ranking-row ${row.user_id === user?.id ? 'gh-ranking-self' : ''}`}><span className={`gh-rank gh-ranking-top-${row.rank}`}>{row.rank}</span><span className="account-avatar" aria-hidden>{row.username.slice(0, 1)}</span><div><strong>{row.username}{row.user_id === user?.id ? '（我）' : ''}</strong><div className="gh-ranking-details">正确率 {(row.accuracy * 100).toFixed(1)}% · 用时 {duration(row.duration_ms)}<br />{played(row.played_at)}</div></div><b>{row.score.toLocaleString()}</b></li>)}</ol>{!loading && !error && !data?.items.length && <Empty description="还没有有效成绩，完成正式挑战来点亮榜单" />}</Spin>
+    {data && data.total > 5 && <Pagination simple current={page} total={data.total} pageSize={5} onChange={setPage} />}
+    <div className="gh-personal-best"><Icon name="user" size={16} /><span>我的当前排名</span><b>{data?.my_rank ? `第 ${data.my_rank.rank} 名 · ${data.my_rank.score.toLocaleString()} 分` : user ? '尚无本榜成绩' : '登录后查看'}</b></div>
+    {!user && <Button type="text" onClick={() => open()}>登录后参加正式挑战</Button>}
+    <p className="gh-muted">每人取最高有效分；同分依次比较用时、达成时间。周榜按上海时间周一00:00计算。</p>
+    <p className="gh-muted">本机试玩最佳：{bestScore.toLocaleString()}（不进入榜单）</p>
   </GlassCard>;
 }

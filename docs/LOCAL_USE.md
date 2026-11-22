@@ -4,7 +4,7 @@
 
 ## 下载和第一次启动
 
-推荐下载GitHub [Releases](https://github.com/wujiangbin0604-cmyk/bioproject/releases/latest) 中的本地ZIP及同名`.sha256`。完整解压，不要在ZIP内部双击运行。
+需要2.1.0账户与真实排行榜功能时，下载[main源码ZIP](https://github.com/wujiangbin0604-cmyk/bioproject/archive/refs/heads/main.zip)，完整解压到可写目录；首次准备Python3.14.0、Node24及网络，运行`python genescope.py setup`后再运行`python genescope.py`，Windows也可双击start_local.cmd自动完成。不要在ZIP内部运行。已有Release 2.0.1是历史成品包，未自动升级为2.1.0。
 
 - Python：推荐**3.14.0**。原M1验证Python、numpy、scikit-learn和joblib精确版本；Python3.12+可运行工作台，但版本不符时M1会明确不可用。
 - 成品包：已有`frontend/dist`，运行不需要Node/npm。
@@ -139,3 +139,14 @@ python genescope.py --no-browser
 | 浏览器未自动弹出 | 手动打开终端打印的127.0.0.1地址 |
 
 开发模式的双终端启动及测试见[WEB_DEVELOPMENT](../WEB_DEVELOPMENT.md)。原始研究说明见[RESEARCH_REFERENCE](RESEARCH_REFERENCE.md)。
+
+
+## 2.1.0 本机账户和排行榜
+
+普通`python genescope.py`只在127.0.0.1启动，同源HTTP下可直接注册、登录并完成正式基因猎手挑战；无需手动设置Cookie环境变量。生产API工厂仍默认Secure Cookie，不能把本机HTTP配置用于公开服务器。
+
+账户、会话与正式成绩保存在`account_data/accounts.sqlite3`，退出启动器再启动后仍存在。本地账户和线上服务器账户独立；不要删除账户目录或把它传到GitHub。备份正在使用的库应使用SQLite backup接口，不能只复制可能存在WAL写入的主文件。来源、规则与限制见[账户说明](ACCOUNTS_AND_LEADERBOARD.md)。
+
+首次下载不含原始表达矩阵和他人实验。研究第二轮静态页可直接阅读；动态研究档案缺少私有工件时会明确显示不可用。正式分析需自行导入合法数据，数据导入后才可训练和注册新模型；原冻结模型与合成格式推理示例仍保留。
+
+旧源码目录升级后运行`python genescope.py setup --rebuild-frontend`，避免继续使用以前的前端成品。干净下载验收结果见[SOURCE_DOWNLOAD_VALIDATION](SOURCE_DOWNLOAD_VALIDATION_20261122.md)。

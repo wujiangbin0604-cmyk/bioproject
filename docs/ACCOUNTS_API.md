@@ -1,6 +1,6 @@
 # 账户与基因猎手 API（2026-11-22 实现记录）
 
-**同步范围：本次GitHub提交仅更新文档。以下接口对应已在本地完成并验收的账户实现；该实现源码与部署包尚未随本次提交发布，因此不能据此认定当前GitHub main或线上服务已提供这些接口。**
+**2.1.0已同步这些接口的实现源码。** 从main下载安装后，本机工作台自动采用仅回环同源的HTTP Cookie配置；生产后端仍默认Secure Cookie与显式来源白名单。本地账户数据不与线上同步，本次没有执行服务器更新。
 
 沿用FastAPI，新增用户范围的同源`/api`接口；既有`/api/v1`科研接口保持。成功响应`{"status":"available","data":{...}}`；失败`{"status":"error","error":{"code":"...","message":"..."}}`。OpenAPI `/docs`同时包含请求字段。账户响应均`Cache-Control: no-store`。
 
@@ -62,3 +62,7 @@ console.log(response.status); // 不打印密码、Cookie或token
 SQLite WAL单实例、每次变更BEGIN IMMEDIATE、外键与唯一session_id成绩，迁移版本及SQL摘要校验。game_events记录服务端操作与时间；finish重放后比较完整state，事务写成绩并关闭局。直接改客户端分数、计时器或答案对象不会改变服务端成绩。
 
 防作弊不等于证明真人：自动程序仍可能从可见热图推断答案、快速发送合法动作。本版不提供反机器人识别、设备证明或竞赛级公平保证。网络延迟计入答题用时。新增账户仅隔离账户和游戏数据；原科研模块仍是现有共享工作区，没有把旧实验静默归属于某位用户或宣称全平台数据多租户隔离。
+
+## 本机HTTP与生产HTTPS
+
+`python genescope.py`只监听127.0.0.1，`local_runtime.app`按应用实例设置本地Cookie，并严格限制来源为相同回环主机、协议和端口；不需要用户手动关闭全局Secure配置。原生产`backend.app.main`工厂默认保持Secure Cookie，本地配置不改变其他应用实例或全局环境。生产仍使用`__Host-genescope_session`；普通本地HTTP使用`genescope_session`，两者都为HttpOnly/SameSite。

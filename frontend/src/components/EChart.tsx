@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import type { CSSProperties } from 'react';
 import type { EChartsOption } from 'echarts';
 import * as echarts from 'echarts/core';
-import { BarChart, HeatmapChart, LineChart, PieChart, ScatterChart } from 'echarts/charts';
+import { BarChart, GraphChart, HeatmapChart, LineChart, PieChart, ScatterChart } from 'echarts/charts';
 import { AxisPointerComponent, DataZoomComponent, GridComponent, LegendComponent, MarkPointComponent, ToolboxComponent, TooltipComponent, VisualMapComponent } from 'echarts/components';
 import { CanvasRenderer } from 'echarts/renderers';
 import ReactEChartsCore from 'echarts-for-react/lib/core';
@@ -11,7 +11,7 @@ import { usePreferences } from '../hooks/usePreferences';
 import { motionConfig } from '../animations/motionConfig';
 
 echarts.use([
-  BarChart, HeatmapChart, LineChart, PieChart, ScatterChart,
+  BarChart, GraphChart, HeatmapChart, LineChart, PieChart, ScatterChart,
   AxisPointerComponent, DataZoomComponent, GridComponent, LegendComponent, MarkPointComponent, ToolboxComponent, TooltipComponent, VisualMapComponent,
   CanvasRenderer,
 ]);

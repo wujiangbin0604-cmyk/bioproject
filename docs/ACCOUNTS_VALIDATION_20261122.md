@@ -1,6 +1,6 @@
 # 2026-11-22账户与排行榜本地验收
 
-**状态：完整本地工作区验收PASS；此次GitHub提交仅发布文档，未发布源码/ZIP、未部署本次线上更新。** 以下命令是在包含账户实现的本地工作区执行，不能当作当前仅文档提交的main已经具备该实现。
+**本文件保留最初账户实现的本地验收结果。2.1.0随后同步实现源码，并另外执行了[干净源码下载验收](SOURCE_DOWNLOAD_VALIDATION_20261122.md)。** 以下198项是最初实现的记录，不混写成新增下载验收的结果；未发布服务器ZIP或执行线上更新。
 
 [功能与技术审计](ACCOUNTS_AND_LEADERBOARD.md) · [API](ACCOUNTS_API.md) · [更新与回滚](ACCOUNTS_DEPLOYMENT.md) · [去标识化机器摘要](evidence/accounts_validation_20261122.json)
 

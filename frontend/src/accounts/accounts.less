@@ -1,0 +1,21 @@
+.account-entry { display: flex; gap: 4px; white-space: nowrap; }
+.account-avatar { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; color: #236cff; background: #eaf1ff; border: 1px solid #d8e5ff; font-weight: 700; flex-shrink: 0; }
+.account-nickname { max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account-intro,.account-note { color: #657c99; line-height: 1.7; }.account-note { font-size: 12px; margin-bottom: 0; }
+.account-stat-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; margin: 20px 0; strong { font-size: 26px; color: #236cff; } }
+.account-profile { gap: 18px; }.account-profile > h1 { margin-bottom: 0; }
+.gh-official-controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }.gh-mode-note { color: #657c99; }
+.gh-official-pending { opacity: .72; pointer-events: none; }.gh-ranking-self { background: #edf4ff; border-left: 3px solid #236cff; }
+.gh-ranking-details { font-size: 11px; color: #657c99; line-height: 1.6; }.gh-ranking-row { padding: 8px 5px; border-bottom: 1px solid #edf1f7; transition: background-color .2s; }
+.gh-page .gh-leaderboard .arco-pagination { margin-top: 14px; }.gh-ranking-top-1 { color: #b68018; }.gh-ranking-top-2 { color: #76889e; }.gh-ranking-top-3 { color: #b37955; }
+@media(max-width:700px) { .account-stat-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }.account-nickname { max-width: 60px; }.account-entry .arco-btn { padding: 0 7px; } }
+@media(prefers-reduced-motion:reduce) { .account-modal *, .gh-ranking-row { animation: none !important; transition: none !important; } }
+
+@media(max-width:430px) {
+  .research-shell .bio-topbar { padding-left: 10px; padding-right: 10px; gap: 4px; }
+  .research-shell .bio-topbar button[aria-label="全局搜索"], .research-shell .motion-toggle { display: none; }
+  .research-shell .header-dataset { padding-left: 0; }
+  .research-shell .header-dataset .arco-select { width: 70px; }
+  .research-shell .account-entry { gap: 0; }
+  .research-shell .account-entry .arco-btn { padding-left: 5px; padding-right: 5px; font-size: 12px; }
+}

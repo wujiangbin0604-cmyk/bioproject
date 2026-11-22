@@ -17,7 +17,7 @@ import webbrowser
 
 ROOT = Path(__file__).resolve().parent
 ENV = ROOT / '.venv-local'
-PACKAGES = ['fastapi', 'uvicorn', 'numpy', 'pandas', 'scikit-learn', 'joblib', 'scipy', 'psutil', 'python-multipart']
+PACKAGES = ['fastapi', 'uvicorn', 'numpy', 'pandas', 'scikit-learn', 'joblib', 'scipy', 'psutil', 'python-multipart', 'argon2-cffi']
 
 
 def environment_python(folder=ENV):

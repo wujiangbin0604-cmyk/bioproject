@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "recorded_date": "2026-11-22",
-  "scope": "local implementation acceptance; documentation-only GitHub sync",
+  "scope": "initial local account implementation acceptance; source code subsequently synchronized in 2.1.0",
   "backend": {
     "passed": 198,
     "failed": 0,
@@ -57,7 +57,7 @@
     "historical_release_unchanged": true,
     "live_db_or_secrets_included": false
   },
-  "source_code_pushed_in_this_sync": false,
+  "source_code_pushed_in_this_sync": true,
   "release_zip_published": false,
   "server_deployed": false
 }

@@ -1,5 +1,6 @@
 """在同一个本机端口提供现有FastAPI与前端成品。"""
 from pathlib import Path
+import os
 from starlette.exceptions import HTTPException
 from starlette.staticfiles import StaticFiles
 from backend.app.main import create_app
@@ -34,5 +35,9 @@ def create_local_app(root=ROOT):
     if not (frontend / 'index.html').is_file():
         raise RuntimeError('前端尚未构建，请先执行 python genescope.py setup')
     app = create_app(project_root=root)
+    # Only this loopback workbench supports ordinary local HTTP. The production
+    # backend factory retains Secure cookies by default; no global env is changed.
+    app.state.account_loopback_only = True
+    app.state.account_cookie_secure = os.environ.get('GENESCOPE_COOKIE_SECURE', '0') == '1'
     app.mount('/', LocalFrontend(directory=frontend, html=True), name='local-frontend')
     return app

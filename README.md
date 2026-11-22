@@ -27,7 +27,7 @@
 ## 最快开始：下载后在本地打开
 
 1. 安装 **Python 3.14.0** 和 **Node.js 24 LTS**（源码首次构建需要npm）。
-2. 下载 [当前main源码ZIP](https://github.com/wujiangbin0604-cmyk/bioproject/archive/refs/heads/main.zip)，完整解压到可写目录，进入 `bioproject-main`。
+2. 下载 [当前main源码ZIP](https://github.com/wujiangbin0604-cmyk/bioproject/archive/refs/heads/main.zip)，完整解压到较短的可写目录（Windows建议 `D:\GeneScope`），进入包含 `genescope.py` 的文件夹。
 3. Windows双击 **`start_local.cmd`**；或执行下方命令。首次自动创建 `.venv-local`、安装锁定依赖、构建前端，再启动本地工作台。
 4. 浏览器访问 **http://127.0.0.1:8787**。可注册本机账户、试玩或正式挑战；关闭启动终端或按 `Ctrl+C` 停止服务。
 

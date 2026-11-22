@@ -30,10 +30,30 @@ def execute(command, **kwargs):
     subprocess.run([str(item) for item in command], cwd=ROOT, check=True, **kwargs)
 
 
+def check_install_path(folder=ENV, platform_name=None, long_paths_enabled=None):
+    """Explain Windows' legacy path limit before a NumPy wheel partially installs.
+
+    No registry settings are changed. The 140-character budget covers nested
+    scientific-wheel metadata; users can move the extracted project instead.
+    """
+    if (platform_name or os.name) != 'nt':
+        return
+    if long_paths_enabled is None:
+        try:
+            import winreg
+            with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, r'SYSTEM\CurrentControlSet\Control\FileSystem') as key:
+                long_paths_enabled = winreg.QueryValueEx(key, 'LongPathsEnabled')[0] == 1
+        except (ImportError, OSError):
+            long_paths_enabled = False
+    if not long_paths_enabled and len(str(Path(folder).resolve())) + 140 >= 260:
+        raise RuntimeError('Windows安装路径过长，科学计算依赖可能安装失败。请将完整源码解压到较短的可写目录（例如 D:\\GeneScope 或 C:\\GeneScope），再运行 python genescope.py setup；不需要修改系统注册表。')
+
+
 def setup(args):
     """在项目私有虚拟环境中安装依赖，源码版额外构建前端。"""
     if sys.version_info < (3, 12):
         raise RuntimeError('请先安装Python3.12或更新版本；冻结M1推荐精确Python3.14.0')
+    check_install_path()
     from local_runtime.integrity import verify
     print(json.dumps(verify(ROOT), ensure_ascii=False), flush=True)
     if args.rebuild_frontend and (ROOT / 'local_bundle_manifest.json').is_file():

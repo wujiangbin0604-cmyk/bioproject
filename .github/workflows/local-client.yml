@@ -30,7 +30,7 @@ jobs:
         working-directory: frontend
       - run: npm run build
         working-directory: frontend
-      - run: python -m pytest -q backend/tests/test_local_runtime.py backend/tests/test_frontend_update.py backend/tests/test_local_accounts.py backend/tests/test_accounts.py backend/tests/test_accounts_update.py backend/tests/test_robustness_api.py backend/tests/test_public_research.py
+      - run: python -m pytest -q backend/tests/test_local_runtime.py backend/tests/test_frontend_update.py backend/tests/test_local_accounts.py backend/tests/test_accounts.py backend/tests/test_accounts_update.py backend/tests/test_robustness_api.py backend/tests/test_public_research.py backend/tests/test_setup_paths.py
         env:
           PYTHONUTF8: '1'
       - run: python scripts/build_local_bundle.py

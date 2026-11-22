@@ -1,0 +1,49 @@
+{
+  "recorded_date": "2026-11-22",
+  "version": "2.1.0",
+  "tested_remote_commit": "d2402050c7d919cd57b7610fb95e97f31e49e4be",
+  "source": "official GitHub codeload ZIP",
+  "download_url": "https://github.com/wujiangbin0604-cmyk/bioproject/archive/d2402050c7d919cd57b7610fb95e97f31e49e4be.zip",
+  "downloaded_archive_sha256": "19271741a1d10c6a2985913ae212962e1f7c6b904eeca70cf6a44290dcfd49af",
+  "git_files_verified": 444,
+  "cmd_crlf_export_verified": true,
+  "new_project_venv": true,
+  "new_node_modules": true,
+  "setup": "PASS",
+  "actual_cli_http_browser_smoke": "PASS",
+  "actual_process_restart": true,
+  "backend_tests": {
+    "passed": 201,
+    "failed": 0,
+    "skipped": 4
+  },
+  "frontend_tests_passed": 26,
+  "typecheck": "PASS",
+  "production_build": "PASS",
+  "windows_start_cmd_doctor": {
+    "python": "3.14.0",
+    "frontend_built": true,
+    "missing_packages": [],
+    "frozen_m1_available": true,
+    "frozen_m1_version": "M1-anova50-linearsvc-1.0.0",
+    "entrypoint": "start_local.cmd doctor",
+    "status": "PASS"
+  },
+  "windows_path_guard_tests_passed": 4,
+  "npm_audit": {
+    "high": 0,
+    "moderate": 3,
+    "critical": 0
+  },
+  "original_deep_test_directory_failed_with": "WinError206; re-extracted to a short path, then installed successfully",
+  "raw_datasets_included": false,
+  "production_database_included": false,
+  "server_deployed": false,
+  "checks": [
+    "actual CLI launcher, fresh default account_data, two HTTP-cookie registrations",
+    "two five-round games, exact 30800/22800 scores, real ranking and isolation/repeat/forged-score rejection",
+    "static research assets, honest empty datasets, frozen M1 synthetic-format inference (not performance evidence)",
+    "real browser UI registration and five-round game on fresh HTTP source; cookie and history survived actual CLI restart",
+    "actual launcher+uvicorn process restart preserved separate user sessions and scores"
+  ]
+}

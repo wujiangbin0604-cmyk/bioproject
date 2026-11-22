@@ -10,6 +10,7 @@
 - 成品包：已有`frontend/dist`，运行不需要Node/npm。
 - GitHub源码ZIP或`git clone`：第一次需要Node/npm构建；本项目验收使用Node24。
 - 安装目录需可写、至少预留数GiB；实际训练资源限制仍由原任务监督器执行。
+- Windows建议解压到`D:\GeneScope`等短目录；过深的多层目录可能使NumPy安装触发WinError206。安装器会提前提示，不修改系统注册表。
 
 Windows双击`start_local.cmd`，会优先使用本项目虚拟环境或常见位置的Python3.14，也支持`py -3.14`。首次自动执行安装，再打开本机浏览器。
 

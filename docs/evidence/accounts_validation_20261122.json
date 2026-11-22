@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "recorded_date": "2026-11-22",
+  "scope": "local implementation acceptance; documentation-only GitHub sync",
+  "backend": {
+    "passed": 198,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 1,
+    "duration_seconds": 53.84
+  },
+  "frontend": {
+    "tests_passed": 26,
+    "tests_failed": 0,
+    "typecheck": "PASS",
+    "production_build": "PASS"
+  },
+  "browser": {
+    "status": "PASS",
+    "contexts": 2,
+    "transport": "localhost HTTPS with a test-only self-signed certificate",
+    "valid_scores": [
+      30800,
+      22800
+    ],
+    "actual_local_service_restart": true,
+    "javascript_error_count": 0,
+    "mobile_entry_widths_px": [
+      320,
+      390
+    ],
+    "checks": [
+      "two real UI registrations, login persistence, HttpOnly Secure SameSite cookies",
+      "two five-round UI games, server replay scores 30800/22800, automatic settlement and real ranking",
+      "user isolation and anonymous real leaderboard with no private fields",
+      "weekly board switch, backend calendar window and refresh",
+      "actual owned service process restart preserved both cookies, users, scores and histories",
+      "UI logout revocation and email/password login",
+      "390px mobile, research/datasets/prediction/history route regression"
+    ]
+  },
+  "protected_artifacts": {
+    "files_checked": 1708,
+    "changed_or_missing": 0,
+    "formal_models_retrained": false
+  },
+  "package": {
+    "status": "PASS",
+    "bytes": 3968958,
+    "sha256": "41fb960498aff8366ee8e7c694e2d19e561375e185bb253ab528aa12641f16e6",
+    "runtime_files": 90,
+    "zip_files": 99,
+    "crc": "PASS",
+    "file_hashes": "PASS",
+    "sha_file": "PASS",
+    "standalone_dry_run": "PASS",
+    "historical_release_unchanged": true,
+    "live_db_or_secrets_included": false
+  },
+  "source_code_pushed_in_this_sync": false,
+  "release_zip_published": false,
+  "server_deployed": false
+}

@@ -2,6 +2,8 @@
 
 **基因表达分析与机器学习科研平台，支持在线访问与本机独立运行。**
 
+**2026-11-22 更新文档：** [用户账户与基因猎手真实排行榜](docs/ACCOUNTS_AND_LEADERBOARD.md) · [账户API](docs/ACCOUNTS_API.md) · [数据库迁移、部署与回滚](docs/ACCOUNTS_DEPLOYMENT.md) · [本地验收](docs/ACCOUNTS_VALIDATION_20261122.md)。账户实现已在本地完成双用户与重启验收；本次GitHub仅同步文档，未同步该实现源码或私有ZIP，也未执行此次线上更新。
+
 本项目研究高维表达数据中的三个问题：少量特征能保留多少分类信息、入选名单是否稳定、不同选择方法的组合是否带来实际纠错收益。贡献是共享划分与特征预算下的受控比较，以及从真实数据到结果导出的可追溯工程流程。
 
 [课程论文正文](paper/public/README.md) · [完整演示指南](docs/FINAL_DEMO.md) · [2026年11月16日本机验收](docs/FINAL_VALIDATION.md) · [MIT原创代码许可](LICENSE) · [数据/模型/第三方许可范围](docs/LICENSE_SCOPE.md)
@@ -10,7 +12,7 @@
 
 [下载服务器更新包](server_updates/GeneScope2_Final_20261109_v1.zip) · [SHA-256 校验文件](server_updates/GeneScope2_Final_20261109_v1.zip.sha256)
 
-本次服务器更新包包含新版医疗科研仪表盘，并将网站改为无需账号密码访问。现有服务器需执行上述更新说明中的应用命令，前端文件本身无法取消服务器网关的验证。
+上述链接为**2026-11-09历史服务器包**，包含新版医疗科研仪表盘及当时的免登录配置，不包含2026-11-22账户与数据库升级。该历史包的前端文件本身无法取消服务器网关验证；新的账户更新方案保留现有网关配置。
 
 数据集管理 → 模型配置 → 真实CV训练 → 实时监控 → 结果比较 → 单样本预测。React / TypeScript / Arco / ECharts 前端，FastAPI 与受监督Python计算进程。
 

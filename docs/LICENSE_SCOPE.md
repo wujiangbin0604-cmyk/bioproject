@@ -17,7 +17,7 @@
 
 - UCI数据及署名：https://archive.ics.uci.edu/dataset/401/gene%2Bexpression%2Bcancer%2Brna%2Bseq
 - 数据DOI：https://doi.org/10.24432/C5R88H
-- GEO说明：https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html（本轮网页访问被验证码阻挡，故不声称完整核验）
+- GEO说明：https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html（本轮访问遇到验证码，页面核验待完成）
 - Arco Design Pro MIT：https://github.com/arco-design/arco-design-pro/blob/main/LICENSE
 
-依赖清单由scripts/audit_licenses.py从当前安装包元数据和package-lock.json读取。元数据检查不等于对每个第三方文件逐行权属审查；未知项目必须保留为待核实。
+依赖清单由scripts/audit_licenses.py从当前安装包元数据和package-lock.json读取。核查范围为包元数据；第三方单文件权属和未知项目待进一步核实。

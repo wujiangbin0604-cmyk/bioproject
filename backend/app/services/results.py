@@ -239,7 +239,7 @@ class ResultsRepository:
                         "labels_aligned_by_id": bool(quality.get("labels_aligned_by_id", False)),
                         "source_order_matches": bool(quality.get("original_order_matches", False))},
             "data_source_note": "项目保存的数据质量报告；页面未读取或传输原始表达矩阵。",
-            "holdout_notice": "保留集来自同一数据集，且曾参与早期全样本探索；结果为回顾性检查，不是外部验证。",
+            "holdout_notice": "同来源回顾性保留集评价；这些样本曾参与早期全样本探索。",
         }
 
     def feature_performance(self, method: str = "all", k: int | None = None) -> dict[str, Any]:
@@ -261,7 +261,7 @@ class ResultsRepository:
         rows = rows[available].sort_values(["method", "k"], kind="stable")
         return {"records": _records(rows), "aggregation_level": "100个相关验证折的描述性汇总",
                 "n_splits": 5, "n_repeats": 20, "random_state": 42,
-                "statistical_note": "重复划分结果存在相关性，不作为独立重复样本进行显著性检验。"}
+                "statistical_note": "重复划分共享样本，结果按相关观测进行描述性汇总。"}
 
     def feature_stability(self, method: str = "all", k: int | None = None) -> dict[str, Any]:
         frame = self._csv("stability")
@@ -299,7 +299,7 @@ class ResultsRepository:
                    "mean_rank_when_selected", "n_subsamples"]
         return {"records": _records(visible[columns]), "page": page, "page_size": page_size,
                 "total": total, "anonymous_gene_ids": True,
-                "note": "统计稳定性不等于生物学功能重要性；gene_* 为匿名特征标识。"}
+                "note": "统计稳定性衡量重复抽样中的名单一致性；gene_* 为匿名特征标识。"}
 
     def model_comparison(self) -> dict[str, Any]:
         frame = self._csv("test_summary")
@@ -385,8 +385,8 @@ class ResultsRepository:
             "hard_voting": _records(voting),
             "hard_voting_error_patterns": _records(errors.loc[errors["scope"] == "all_repeated_oof_events"]),
             "dynamic_arbitration": _records(arbitration),
-            "interpretation_note": "不同特征集合均能分类不等于已证明信息互补；融合预算增加及历史模式筛选带来开发集选择偏差。",
-            "event_note": "重复OOF事件来自同一批640名开发样本，不能解释为独立患者数。",
+            "interpretation_note": "融合比较需结合特征预算和开发集模式筛选造成的选择偏差，信息互补仍待验证。",
+            "event_note": "重复OOF按“患者×重复轮次”计数，来自同一批640名开发样本。",
         }
 
     def heatmap_path(self, method: str) -> Path:

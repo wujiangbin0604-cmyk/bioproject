@@ -116,6 +116,6 @@ $env:PYTHONPATH=(Resolve-Path backend/.vendor314).Path
 & "$env:LOCALAPPDATA\Programs\Python\Python314\python.exe" -m cloud_deployment.build_genescope2 --release GeneScope2_新的发布名
 ```
 
-GitHub只保存源码与受控冻结模型；克隆代码不等于下载了本地表达矩阵、训练产物或历史私有结果。完整部署使用上述白名单包，不直接把整个工作目录压缩上传。
+GitHub保存源码与受控冻结模型；表达矩阵、训练产物与历史私有结果按需另行准备。完整部署使用上述白名单包，不直接把整个工作目录压缩上传。
 
 依据：[Docker构建上下文与dockerignore](https://docs.docker.com/build/concepts/context/)、[Compose健康状态](https://docs.docker.com/compose/how-tos/startup-order/)、[Caddy反向代理与流式响应](https://caddyserver.com/docs/caddyfile/directives/reverse_proxy)。

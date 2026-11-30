@@ -23,7 +23,7 @@ def research_results(request: Request, k: int | None = Query(None),
     source = ARTIFACT.as_posix()
     if not path.is_file():
         return {"status": "unavailable", "source": source,
-                "message": "正式实验工件尚未就绪，请先执行独立研究实验。不会生成演示指标。", "data": {}}
+                "message": "研究工件尚未导入，请先准备对应的离线实验结果。", "data": {}}
     if path.stat().st_size > 80 * 1024 * 1024:
         raise HTTPException(503, "研究工件超过读取限制。")
     try:
@@ -54,7 +54,7 @@ def research_results(request: Request, k: int | None = Query(None),
     except (OSError, ValueError, AttributeError):
         complete = False
     return {"status": "available" if complete else "partial",
-            "source": source, "message": "离线实验结果查看；此接口不执行现场训练或推理。", "data": data}
+            "source": source, "message": "已保存的离线实验结果。", "data": data}
 
 
 @router.get("/correlation")

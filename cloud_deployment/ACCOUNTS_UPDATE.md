@@ -16,6 +16,6 @@ bash "$stage/deploy_accounts.sh"
 
 脚本读取唯一genescope2/web容器的真实Compose标签及挂载，dry-run失败停止。备份原代码、清单、全部Compose文件及旧镜像，增加独立account_data持久化挂载；在迁移已有数据库前先做一致性备份，只重建web。保留原网关/TLS/认证及既有数据卷。健康检查会等待服务就绪，再验证API、冻结模型及Secure Cookie。
 
-部署记录保留在实际输出的/root/genescope-accounts-XXXXXX。若失败，按ROLLBACK.md恢复，不运行down -v，不删除账户库或实验记录。数据库和服务器文件只在用户实际执行上述命令后变更；源码打包不等于已部署。
+部署记录保留在实际输出的/root/genescope-accounts-XXXXXX。若失败，按ROLLBACK.md恢复，不运行down -v，不删除账户库或实验记录。执行上述部署命令后应用代码与数据库迁移。
 
-通过服务器原HTTPS地址执行两个独立用户的注册、完整游戏、个人历史与重启验证，并检查研究、数据集、旧模型预测和试玩。生产使用Secure Cookie，不能把本地HTTP配置用于公开服务器。完整接口和边界见API.md。
+通过服务器原HTTPS地址执行两个独立用户的注册、完整游戏、个人历史与重启验证，并检查研究、数据集、旧模型预测和试玩。生产使用Secure Cookie，不能把本地HTTP配置用于公开服务器。完整接口说明见API.md。

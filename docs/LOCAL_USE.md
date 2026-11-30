@@ -38,7 +38,7 @@ python genescope.py doctor
 python genescope.py verify
 ```
 
-`doctor`报告实际解释器、依赖、前端成品及M1是否可用，不伪造模型状态。`verify`逐文件检查Release清单；源码目录没有发布清单时会明确说明。
+`doctor`报告解释器版本、依赖、前端构建和M1可用状态。`verify`逐文件检查Release清单；源码目录没有发布清单时会明确说明。
 
 已有完整兼容环境的开发者可以显式复用：
 
@@ -54,7 +54,7 @@ python genescope.py --current-env
 1. 启动后访问`http://127.0.0.1:8787`。
 2. 数据集中心选择GSE45827，从官方源下载，或上传事先下载的`GSE45827_series_matrix.txt.gz`。
 3. 等导入任务完成后创建实验，选择LinearSVC、ANOVA、K20、3折CV。
-4. 实时监控读取真实进程事件。完成后查看结果、特征和模型比较。
+4. 实时监控读取进程事件。完成后查看结果、特征和模型比较。
 5. 预测页选择刚注册的同数据集模型，下载完整特征清单，再上传一行真实表达数据。
 
 没有缓存时显示“待导入”，没有实验时显示空状态，这是新安装的正常状态。截图和原服务器中的数据/20余个注册模型不会自动复制到新电脑。
@@ -106,7 +106,7 @@ python genescope.py setup --wheelhouse wheelhouse
 python genescope.py
 ```
 
-离线安装不会访问PyPI，成品前端也不需要Node。需要训练时，还须事先携带官方Series Matrix文件并用`--file`导入。训练数据、模型和依赖未准备好时，安装界面不会把它们标成可用。
+离线安装不会访问PyPI，成品前端也不需要Node。需要训练时，还须事先携带官方Series Matrix文件并用`--file`导入。运行前用`doctor`检查环境，并在数据集中心确认导入状态。
 
 ## 端口、停止与持久化
 
@@ -144,7 +144,7 @@ python genescope.py --no-browser
 
 ## 2.1.0 本机账户和排行榜
 
-普通`python genescope.py`只在127.0.0.1启动，同源HTTP下可直接注册、登录并完成正式基因猎手挑战；无需手动设置Cookie环境变量。生产API工厂仍默认Secure Cookie，不能把本机HTTP配置用于公开服务器。
+普通`python genescope.py`只在127.0.0.1启动，同源HTTP下可直接注册、登录并完成正式基因猎手挑战；无需手动设置Cookie环境变量。公开服务器使用生产API工厂的HTTPS与Secure Cookie配置。
 
 账户、会话与正式成绩保存在`account_data/accounts.sqlite3`，退出启动器再启动后仍存在。本地账户和线上服务器账户独立；不要删除账户目录或把它传到GitHub。备份正在使用的库应使用SQLite backup接口，不能只复制可能存在WAL写入的主文件。来源、规则与限制见[账户说明](ACCOUNTS_AND_LEADERBOARD.md)。
 

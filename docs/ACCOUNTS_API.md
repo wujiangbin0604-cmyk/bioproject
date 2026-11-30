@@ -1,6 +1,6 @@
 # 账户与基因猎手 API（2026-11-22 实现记录）
 
-**2.1.0已同步这些接口的实现源码。** 从main下载安装后，本机工作台自动采用仅回环同源的HTTP Cookie配置；生产后端仍默认Secure Cookie与显式来源白名单。本地账户数据不与线上同步，本次没有执行服务器更新。
+**2.1.0已同步这些接口的实现源码。** 从main下载安装后，本机工作台自动采用仅回环同源的HTTP Cookie配置；生产后端仍默认Secure Cookie与显式来源白名单。本地账户数据与线上独立，服务器更新见[部署说明](ACCOUNTS_DEPLOYMENT.md)。
 
 沿用FastAPI，新增用户范围的同源`/api`接口；既有`/api/v1`科研接口保持。成功响应`{"status":"available","data":{...}}`；失败`{"status":"error","error":{"code":"...","message":"..."}}`。OpenAPI `/docs`同时包含请求字段。账户响应均`Cache-Control: no-store`。
 
@@ -38,7 +38,7 @@ console.log(response.status); // 不打印密码、Cookie或token
 | GET /api/games/gene-hunter/my-stats | 登录 | best_score,valid_games,average_accuracy,all_time_rank,weekly_rank,achievements |
 | GET /api/users/me/game-history | 登录，page,page_size | 本用户有效游戏历史 |
 
-用户名NFKC规范化、3–24个字母/汉字/数字/下划线，规范化后casefold唯一。邮箱去空格、NFKC、casefold及域名IDNA处理，统一唯一；支持常见ASCII邮箱本地部分。密码12–128个字符，至少包含字母与数字；确认密码由服务端比较。不提供邮箱验证或找回邮件，不声称确认邮箱所有权。
+用户名NFKC规范化、3–24个字母/汉字/数字/下划线，规范化后casefold唯一。邮箱去空格、NFKC、casefold及域名IDNA处理，统一唯一；支持常见ASCII邮箱本地部分。密码12–128个字符，至少包含字母与数字；确认密码由服务端比较。邮件验证和密码找回尚待实现。
 
 `action`仅允许`start/select/finish/next`，sequence必须等于当前服务端版本，level_id必须为当前关。每行只允许选择一次，所有时间使用服务器收到请求的时间。各关可先观察后start，分别60/55/50/45/40秒；finish揭晓，next进入下一关或complete。游戏整体30分钟过期；同用户新开局会废弃未完成旧局。finish仅在五关complete后成功一次，提交score、客户端duration或事件替代值会因额外字段被拒绝。
 
@@ -55,13 +55,13 @@ console.log(response.status); // 不打印密码、Cookie或token
 - 413 body_too_large；415 json_required；422 request_validation_failed / invalid_selection / invalid_email / invalid_username / weak_password / password_mismatch。
 - 429 rate_limited / hash_capacity。
 
-数据库固定窗口限流：注册30/IP/15分钟，登录8/邮箱/15分钟及120/IP/15分钟；开始20/用户/小时、动作180/用户/分钟、结算30/用户/分钟。限制重启后仍在库中。当前Nginx清除转发IP，故IP桶可能是代理共享地址，设计为较宽的辅助防线；不要直接信任公网传入的X-Forwarded-For。未配置外部可信代理IP传递时不声称逐访客IP精确限流。
+数据库固定窗口限流：注册30/IP/15分钟，登录8/邮箱/15分钟及120/IP/15分钟；开始20/用户/小时、动作180/用户/分钟、结算30/用户/分钟。限制重启后仍在库中。当前Nginx清除转发IP，故IP桶可能是代理共享地址，设计为较宽的辅助防线；不要直接信任公网传入的X-Forwarded-For。逐访客IP限流需要配置可信代理IP传递。
 
-## 数据与能力边界
+## 数据存储与计分校验
 
 SQLite WAL单实例、每次变更BEGIN IMMEDIATE、外键与唯一session_id成绩，迁移版本及SQL摘要校验。game_events记录服务端操作与时间；finish重放后比较完整state，事务写成绩并关闭局。直接改客户端分数、计时器或答案对象不会改变服务端成绩。
 
-防作弊不等于证明真人：自动程序仍可能从可见热图推断答案、快速发送合法动作。本版不提供反机器人识别、设备证明或竞赛级公平保证。网络延迟计入答题用时。新增账户仅隔离账户和游戏数据；原科研模块仍是现有共享工作区，没有把旧实验静默归属于某位用户或宣称全平台数据多租户隔离。
+自动程序仍可能根据可见热图推断答案并发送合法动作；反机器人识别与设备证明尚待实现。网络延迟计入答题用时。账户和游戏数据按用户隔离，原科研模块继续使用共享工作区。
 
 ## 本机HTTP与生产HTTPS
 

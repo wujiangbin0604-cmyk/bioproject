@@ -30,7 +30,7 @@ def challenge():
             values = [[round(max(-2,min(2,sign*direction*separation+rng.uniform(-noise,noise))),2) for _ in range(8)] for sign in [1,-1]]
             genes.append(dict(geneId=name, discriminativeScore=score, expressionValues=values, isHighValue=score>=.8))
         rng.shuffle(genes)
-        levels.append(dict(levelId=index+1,title=TITLES[index],classAName='模拟类别 A',classBName='模拟类别 B',description='寻找组内相近、组间不同的行。合成教学表达不代表真实基因生物学效应。',genes=genes,topRankedGenes=[g['geneId'] for g in sorted(genes,key=lambda g:-g['discriminativeScore'])[:5]],timeLimit=60-index*5,targetHits=5,source='synthetic'))
+        levels.append(dict(levelId=index+1,title=TITLES[index],classAName='模拟类别 A',classBName='模拟类别 B',description='观察合成表达热图，寻找组内相近、组间不同的行。',genes=genes,topRankedGenes=[g['geneId'] for g in sorted(genes,key=lambda g:-g['discriminativeScore'])[:5]],timeLimit=60-index*5,targetHits=5,source='synthetic'))
     return dict(rules_version=1, levels=levels)
 
 

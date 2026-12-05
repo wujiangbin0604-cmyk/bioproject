@@ -1,4 +1,4 @@
-"""GeneScope API: read-only experiment summaries plus the frozen M1 upload endpoint."""
+"""GeneScope 3 API: bounded research agents, real experiments and preserved legacy modules."""
 from __future__ import annotations
 
 import logging
@@ -49,13 +49,14 @@ def create_app(project_root: Path | str = PROJECT_ROOT,
         try:
             yield
         finally:
+            api.state.agent.shutdown()
             api.state.lab_jobs.shutdown()
             api.state.platform_jobs.shutdown()
 
     app = FastAPI(
         title="GeneScope API",
-        description="Multi-dataset experiments, supervised subprocess tasks, SSE progress and trusted model prediction; legacy research results stay read-only.",
-        version="2.0.0",
+        description="Autonomous research planning, bounded real tool execution, persistent evidence, SSE progress and trusted model prediction.",
+        version="3.0.0",
         lifespan=lifespan,
     )
     app.state.results = ResultsRepository(project_root)
@@ -93,6 +94,10 @@ def create_app(project_root: Path | str = PROJECT_ROOT,
     from .platform2.routes import router as platform_router
     app.state.datasets = Datasets(project_root)
     app.state.platform_jobs = Jobs(project_root)
+    from .agent.orchestrator import AgentOrchestrator
+    from .agent.routes import router as agent_router
+    app.state.agent = AgentOrchestrator(project_root, app.state.datasets, app.state.platform_jobs)
+    app.include_router(agent_router)
 
     app.add_middleware(
         CORSMiddleware,

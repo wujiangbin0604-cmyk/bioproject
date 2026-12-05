@@ -1,0 +1,18 @@
+{
+  "backend": {
+    "command": "pytest test_agent test_platform2 test_api test_lab test_accounts test_robustness_api test_public_research test_local_runtime",
+    "passed": 117,
+    "failed": 0,
+    "junit": "reports/agent3/backend-tests.xml"
+  },
+  "frontend": {
+    "build": "npm run build: passed",
+    "tests": "npm test: 26 passed, 0 failed",
+    "warning": "Existing shared Arco/ECharts chunks exceed 500kB; build succeeds"
+  },
+  "model_validation": {
+    "live_provider_tested": false,
+    "contract_test": "Local HTTP SSE streaming/function argument contract passed",
+    "user_accepted_scope": "Deliver code and offline real-experiment acceptance; configure model service later"
+  }
+}

@@ -31,9 +31,18 @@ export function EChart({ option, style, notMerge = true, lazyUpdate = true, opts
   }), [option, reduced, visible, settings.theme]);
   useEffect(() => {
     let frame = 0;
-    const observer = new ResizeObserver(() => { cancelAnimationFrame(frame); frame = requestAnimationFrame(() => instance.current?.getEchartsInstance().resize()); });
+    const resize = () => {
+      const node = wrapper.current, chart = instance.current?.getEchartsInstance();
+      if (node && chart && node.clientWidth > 0) chart.resize({ width: node.clientWidth, height: node.clientHeight });
+    };
+    const schedule = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(resize); };
+    const observer = new ResizeObserver(schedule);
     if (wrapper.current) observer.observe(wrapper.current);
-    return () => { observer.disconnect(); cancelAnimationFrame(frame); };
+    window.addEventListener('resize', schedule);
+    return () => { observer.disconnect(); cancelAnimationFrame(frame); window.removeEventListener('resize', schedule); };
   }, []);
-  return <div className="chart-resize-container" ref={wrapper} style={style}><ReactEChartsCore ref={instance} echarts={echarts} option={stableOption} style={{ height: '100%', width: '100%' }} notMerge={notMerge} replaceMerge={notMerge ? undefined : ['series']} lazyUpdate={lazyUpdate} opts={opts} /></div>;
+  return <div className="chart-resize-container" ref={wrapper} style={style}><ReactEChartsCore ref={instance} echarts={echarts} option={stableOption} style={{ height: '100%', width: '100%' }} autoResize={false} onChartReady={chart => {
+    const node = wrapper.current;
+    if (node && node.clientWidth > 0) chart.resize({ width: node.clientWidth, height: node.clientHeight });
+  }} notMerge={notMerge} replaceMerge={notMerge ? undefined : ['series']} lazyUpdate={lazyUpdate} opts={opts} /></div>;
 }

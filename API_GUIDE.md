@@ -1,4 +1,6 @@
-# GeneScope 2.0 API
+# GeneScope 3.0 API
+
+新增自主科研 API 位于 `/api/v1/agent`，包含任务、SSE、暂停/恢复/取消、会话追问、工具注册表和证据报告；完整接口见 [Agent API](docs/agent3/API.md)。以下原实验接口继续兼容。
 
 默认http://127.0.0.1:8000/api/v1，本次验收使用8001；OpenAPI在/docs、/openapi.json。原历史API、/lab/*和仅传file的冻结预测调用仍兼容。
 

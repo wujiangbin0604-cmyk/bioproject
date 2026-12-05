@@ -35,7 +35,7 @@ export interface Result {
 export interface Results { task_id?: string; dataset_id: string; dataset_version: string; task_definition: string; split_protocol: string; split_sha256: string; configuration: Config; results: Result[] }
 export interface Model { model_id: string; dataset_id: string; algorithm: string; model_version: string; n_features: number; feature_names?: string[]; validation_scope: string; input_preprocessing: string; runtime_versions: Record<string, string> }
 
-export const names: Record<string, string> = { linear_svc: 'LinearSVC', logistic_regression: 'Logistic Regression', random_forest: 'Random Forest', rbf_svm: 'RBF SVM', none: '全特征', anova: 'ANOVA F-score', variance: 'Variance Top-K', coefficient: '线性模型系数' };
+export const names: Record<string, string> = { linear_svc: 'LinearSVC', logistic_regression: 'Logistic Regression', random_forest: 'Random Forest', rbf_svm: 'RBF SVM', srg: 'SRG 原版', srg_v2: 'SRG 修订版', mrmr: 'mRMR MID', none: '全特征', anova: 'ANOVA F-score', variance: 'Variance Top-K', coefficient: '线性模型系数' };
 export const statusNames: Record<string, string> = { queued: '排队中', preparing: '准备中', running: '运行中', completed: '已完成', failed: '失败', cancel_requested: '正在取消', cancelled: '已取消', ready: '已就绪', pending: '待导入' };
 export const terminal = (status: string) => ['completed', 'failed', 'cancelled'].includes(status);
 export const number = (v: number | null | undefined, digits = 4) => v == null ? '—' : v.toFixed(digits);

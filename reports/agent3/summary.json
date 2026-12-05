@@ -1,0 +1,9 @@
+{
+  "task_completion_rate": 1.0,
+  "goal_achievement_rate": 1.0,
+  "reproduction_exact": true,
+  "followup_task_id": "287121997bfb479c9153143e7bef1cad",
+  "followup_zero_new_experiments": true,
+  "comparison_scope": "one matched fixed/adaptive task pair; descriptive engineering acceptance, not statistical evidence of LLM superiority",
+  "independent_rerun_exact_metrics": true
+}

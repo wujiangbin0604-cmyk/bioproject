@@ -5,6 +5,7 @@ import { AppShell } from './layouts/AppShell';
 import { WorkspaceProvider } from './hooks/useWorkspace';
 import { AuthProvider } from './accounts/AuthProvider';
 const Profile = lazy(() => import('./accounts/ProfilePage'));
+const AgentWorkbench = lazy(() => import('./agent/AgentWorkbench'));
 
 const DashboardPage = lazy(() => import('./pages/DashboardPage').then((module) => ({ default: module.DashboardPage })));
 const DatasetPage = lazy(() => import('./pages/DatasetPage').then((module) => ({ default: module.DatasetPage })));
@@ -35,12 +36,12 @@ function PageLoader() {
 }
 
 export default function App() {
-  return <AuthProvider><WorkspaceProvider><Routes><Route element={<AppShell />}>
+  return <AuthProvider><WorkspaceProvider><Routes><Route path="/" element={<Suspense fallback={<PageLoader />}><AgentWorkbench /></Suspense>} /><Route element={<AppShell />}>
     <Route path="/account" element={<Suspense fallback={<PageLoader />}><Profile /></Suspense>} />
     <Route path="/gallery" element={<Suspense fallback={<PageLoader />}><Gallery /></Suspense>} />
     <Route path="/presentation" element={<Suspense fallback={<PageLoader />}><Presentation /></Suspense>} />
     <Route path="/games/gene-hunter" element={<Suspense fallback={<PageLoader />}><GeneHunter /></Suspense>} />
-    <Route path="/" element={<Suspense fallback={<PageLoader />}><Overview /></Suspense>} />
+    <Route path="/overview" element={<Suspense fallback={<PageLoader />}><Overview /></Suspense>} />
     <Route path="/research" element={<Suspense fallback={<PageLoader />}><DashboardPage /></Suspense>} />
     <Route path="/research/robustness" element={<Suspense fallback={<PageLoader />}><RobustnessPage /></Suspense>} />
     <Route path="/research/formal-v2" element={<Suspense fallback={<PageLoader />}><FormalV2Page /></Suspense>} />

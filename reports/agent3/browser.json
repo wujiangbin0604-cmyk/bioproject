@@ -1,0 +1,17 @@
+{
+  "page_errors": [],
+  "task_id": "813262da10c646588899f7a7a217e74a",
+  "desktop": [
+    1550,
+    1000
+  ],
+  "mobile": [
+    390,
+    844
+  ],
+  "no_horizontal_overflow": true,
+  "report_download": true,
+  "real_ui_task_completed": true,
+  "legacy_navigation_verified": true,
+  "video": "reports/agent3/GeneScope3_demo.webm"
+}

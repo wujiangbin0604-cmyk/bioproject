@@ -14,7 +14,7 @@ import { EmptyState } from '../components/ui/States';
 import { AccountMenu } from '../accounts/AuthProvider';
 
 const NAV: { path: string; label: string; icon: IconName }[] = [
-  { path: '/', label: '项目总览', icon: 'grid' }, { path: '/datasets', label: '数据集中心', icon: 'database' },
+  { path: '/', label: 'Agent 工作台', icon: 'dna' }, { path: '/datasets', label: '数据集中心', icon: 'database' },
   { path: '/lab', label: '模型实验室', icon: 'flask' }, { path: '/monitor', label: '实时监控', icon: 'monitor' },
   { path: '/comparison', label: '模型对比', icon: 'compare' }, { path: '/features', label: '特征分析', icon: 'features' },
   { path: '/predict', label: '单样本预测', icon: 'target' }, { path: '/experiments', label: '实验历史', icon: 'history' },
@@ -67,7 +67,7 @@ export function AppShell() {
   return <div className={`app-shell bio-shell research-shell ${settings.theme === 'dark' ? 'theme-dark' : ''} ${settings.collapsed ? 'sidebar-collapsed' : ''}`}>
     <header className="bio-topbar">
       <Button type="text" className="mobile-menu-button" aria-label="打开导航" onClick={() => setDrawer(true)} icon={<Icon name="menu" />} />
-      <Link to="/" className="platform-brand" aria-label="GeneScope首页"><span className="brand-dna"><Icon name="dna" size={30} /></span><strong>GeneScope <b>2.0</b></strong></Link>
+      <Link to="/" className="platform-brand" aria-label="GeneScope首页"><span className="brand-dna"><Icon name="dna" size={30} /></span><strong>GeneScope <b>3.0</b></strong></Link>
       <div className="platform-heading"><strong>GeneScope 生物信息学智能分析平台</strong><span>基于机器学习的多数据集分析与特征探索</span></div>
       <div className="topbar-right">
         <Tag className="service-tag" color={health.data?.data.api === 'ok' && !health.error ? 'green' : health.error ? 'red' : 'orange'}><span className="connection-dot" />{health.error ? '连接异常' : health.data?.data.api === 'ok' ? '系统运行正常' : '正在连接'}</Tag>
@@ -81,8 +81,8 @@ export function AppShell() {
     <aside className="bio-sidebar"><nav aria-label="平台导航">{navigation()}</nav><div className="sidebar-science"><SidebarDNA /><span><Icon name="check" size={13} /> 可复现 · 可追溯 · 可探索</span></div>
       <Button className="collapse-button" type="text" onClick={() => update({ collapsed: !settings.collapsed })} aria-label={settings.collapsed ? '展开侧边栏' : '收起侧边栏'} icon={<Icon name="collapse" size={18} />}><span className="nav-label">收起导航</span></Button>
     </aside>
-    <div className="bio-main-frame"><main className="bio-page-content"><PageTransition key={location.pathname}><Outlet /></PageTransition></main><footer className="bio-footer"><span><Icon name="dna" size={14} /> GeneScope 2.0 · 生物信息学智能分析平台</span><span>真实数据 · 可复现实验</span></footer></div>
-    <Drawer title="GeneScope 2.0" visible={drawer} onCancel={() => setDrawer(false)} placement="left" width={270} footer={null} className="bio-nav-drawer">{navigation(true)}</Drawer>
+    <div className="bio-main-frame"><main className="bio-page-content"><PageTransition key={location.pathname}><Outlet /></PageTransition></main><footer className="bio-footer"><span><Icon name="dna" size={14} /> GeneScope 3.0 · 生物信息学智能分析平台</span><span>真实数据 · 可复现实验</span></footer></div>
+    <Drawer title="GeneScope 3.0" visible={drawer} onCancel={() => setDrawer(false)} placement="left" width={270} footer={null} className="bio-nav-drawer">{navigation(true)}</Drawer>
     <Modal title={<span className="modal-title-icon"><Icon name="search" /> 全局搜索</span>} visible={searchOpen} footer={null} onCancel={() => setSearchOpen(false)} style={{ width: 'min(650px, 94vw)' }} autoFocus>
       <Input autoFocus placeholder="输入数据集、任务ID、模型或功能名称" aria-label="搜索平台内容" value={query} onChange={setQuery} allowClear />
       <div className="search-results">{links.length ? links.map(item => <button key={`${item.path}_${item.title}`} onClick={() => { navigate(item.path); setSearchOpen(false); setQuery(''); }}><span><strong>{item.title}</strong><small>{item.detail}</small></span><Icon name="arrow" size={16} /></button>) : <EmptyState title="没有匹配项" description="尝试数据集名称、完整任务ID或功能名称" />}</div>

@@ -55,8 +55,14 @@ def run(folder):
                 info=datasets.import_geo(key,source)
             atomic_json(folder/'results.json',{'dataset':info})
             publish(status='completed',progress=100,current_stage='导入已完成',finished_at=datetime.now(timezone.utc).isoformat())
+        elif config['kind']=='agent_analysis':
+            from backend.app.agent.analysis import run_analysis
+            run_analysis(config,datasets,project,folder,publish)
+            publish(status='completed',progress=100,current_stage='分析完成',finished_at=datetime.now(timezone.utc).isoformat(),artifact_paths=['results.json'])
         else:
             from .engine import ExperimentConfig, train
+            if config.get('agent'):
+                from backend.app.agent.schemas import AgentExperimentConfig as ExperimentConfig
             dataset=datasets.load(key,config['dataset_version'])
             result=train(dataset,ExperimentConfig(**config['experiment_config']),folder,publish,project/'model_registry')
             publish(status='completed',progress=100,current_stage='实验已完成',finished_at=datetime.now(timezone.utc).isoformat(),

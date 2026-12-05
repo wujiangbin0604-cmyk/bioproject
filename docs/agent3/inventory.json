@@ -1,0 +1,4575 @@
+{
+  "files_read": 219,
+  "files": [
+    {
+      "path": "ablation_engine.py",
+      "bytes": 21089,
+      "sha256": "0a397bddc42badbb9d728fe70c2fe0ad96e138a8a9b74e2ed3ab2283caef5ded",
+      "symbols": [
+        {
+          "name": "read_json",
+          "kind": "FunctionDef",
+          "line": 33
+        },
+        {
+          "name": "sha256",
+          "kind": "FunctionDef",
+          "line": 37
+        },
+        {
+          "name": "atomic_json",
+          "kind": "FunctionDef",
+          "line": 45
+        },
+        {
+          "name": "save_checkpoint",
+          "kind": "FunctionDef",
+          "line": 54
+        },
+        {
+          "name": "load_checkpoint",
+          "kind": "FunctionDef",
+          "line": 63
+        },
+        {
+          "name": "build_pipeline",
+          "kind": "FunctionDef",
+          "line": 75
+        },
+        {
+          "name": "scores",
+          "kind": "FunctionDef",
+          "line": 89
+        },
+        {
+          "name": "raw_training_statistics",
+          "kind": "FunctionDef",
+          "line": 93
+        },
+        {
+          "name": "validate_anova",
+          "kind": "FunctionDef",
+          "line": 111
+        },
+        {
+          "name": "rank_scores",
+          "kind": "FunctionDef",
+          "line": 119
+        },
+        {
+          "name": "fit_classification_task",
+          "kind": "FunctionDef",
+          "line": 126
+        },
+        {
+          "name": "import_previous_results",
+          "kind": "FunctionDef",
+          "line": 208
+        },
+        {
+          "name": "fit_full_baseline_task",
+          "kind": "FunctionDef",
+          "line": 295
+        }
+      ]
+    },
+    {
+      "path": "ablation_report.py",
+      "bytes": 23126,
+      "sha256": "36b7129a3fda531d507d84b56d2f1f6356ee33e92ca76709859609f77a1dd435",
+      "symbols": [
+        {
+          "name": "markdown_table",
+          "kind": "FunctionDef",
+          "line": 16
+        },
+        {
+          "name": "build_report",
+          "kind": "FunctionDef",
+          "line": 25
+        },
+        {
+          "name": "cell",
+          "kind": "FunctionDef",
+          "line": 18
+        }
+      ]
+    },
+    {
+      "path": "ablation_results.py",
+      "bytes": 8868,
+      "sha256": "cb81158341018eb5e63e3fc67567fb10dc0e2d28c97de556e34e328d952e96d4",
+      "symbols": [
+        {
+          "name": "save",
+          "kind": "FunctionDef",
+          "line": 17
+        },
+        {
+          "name": "class_metrics",
+          "kind": "FunctionDef",
+          "line": 22
+        },
+        {
+          "name": "aggregate_classification",
+          "kind": "FunctionDef",
+          "line": 28
+        },
+        {
+          "name": "make_joint_report",
+          "kind": "FunctionDef",
+          "line": 124
+        }
+      ]
+    },
+    {
+      "path": "ablation_stability.py",
+      "bytes": 11529,
+      "sha256": "150b2192ca95d42fd37c4b8c65b9dd124a8ca4d11821544ba4ff7c56ba5bf8a2",
+      "symbols": [
+        {
+          "name": "run_stability",
+          "kind": "FunctionDef",
+          "line": 24
+        }
+      ]
+    },
+    {
+      "path": "ablation_visualization.py",
+      "bytes": 10932,
+      "sha256": "f575ee478ab8955a4a8266dfd377877f379279175a8bd9f7b204114b18fbddd9",
+      "symbols": [
+        {
+          "name": "annotate_points",
+          "kind": "FunctionDef",
+          "line": 20
+        },
+        {
+          "name": "plot_all",
+          "kind": "FunctionDef",
+          "line": 48
+        }
+      ]
+    },
+    {
+      "path": "analyze_top50_stability.py",
+      "bytes": 30163,
+      "sha256": "347210d58ec3abe502b94c3abd349407a79a86453af8c31245b841da065f0e28",
+      "symbols": [
+        {
+          "name": "json_read",
+          "kind": "FunctionDef",
+          "line": 31
+        },
+        {
+          "name": "json_write",
+          "kind": "FunctionDef",
+          "line": 35
+        },
+        {
+          "name": "describe",
+          "kind": "FunctionDef",
+          "line": 39
+        },
+        {
+          "name": "normalize_keys",
+          "kind": "FunctionDef",
+          "line": 50
+        },
+        {
+          "name": "plot_results",
+          "kind": "FunctionDef",
+          "line": 74
+        },
+        {
+          "name": "analyze",
+          "kind": "FunctionDef",
+          "line": 143
+        },
+        {
+          "name": "report",
+          "kind": "FunctionDef",
+          "line": 334
+        },
+        {
+          "name": "check",
+          "kind": "FunctionDef",
+          "line": 149
+        },
+        {
+          "name": "read",
+          "kind": "FunctionDef",
+          "line": 154
+        },
+        {
+          "name": "save",
+          "kind": "FunctionDef",
+          "line": 161
+        }
+      ]
+    },
+    {
+      "path": "API_GUIDE.md",
+      "bytes": 3688,
+      "sha256": "77e0e21da50d51f6556d45144945ae336b4310cd0f51fb186f34cd4992bfdd4b",
+      "symbols": []
+    },
+    {
+      "path": "backend/app/__init__.py",
+      "bytes": 35,
+      "sha256": "45390889d8a4a81a685fa8f8fb38422e5f6ff8840d7df1405f088ab5347ae8e2",
+      "symbols": []
+    },
+    {
+      "path": "backend/app/accounts/__init__.py",
+      "bytes": 66,
+      "sha256": "e82fd7f23fd8060b13648f0d24e0c1b3dc9d0ef7bf78d4c5c1008afa161be958",
+      "symbols": []
+    },
+    {
+      "path": "backend/app/accounts/db.py",
+      "bytes": 2815,
+      "sha256": "43e54f7cd47c10f87decb811df4d4c7d607b007e089eb1ae25016b89c2a41f2f",
+      "symbols": [
+        {
+          "name": "Database",
+          "kind": "ClassDef",
+          "line": 11
+        },
+        {
+          "name": "initialize",
+          "kind": "FunctionDef",
+          "line": 74
+        },
+        {
+          "name": "__init__",
+          "kind": "FunctionDef",
+          "line": 12
+        },
+        {
+          "name": "connect",
+          "kind": "FunctionDef",
+          "line": 18
+        },
+        {
+          "name": "transaction",
+          "kind": "FunctionDef",
+          "line": 26
+        },
+        {
+          "name": "migrate",
+          "kind": "FunctionDef",
+          "line": 38
+        },
+        {
+          "name": "backup",
+          "kind": "FunctionDef",
+          "line": 58
+        }
+      ]
+    },
+    {
+      "path": "backend/app/accounts/game.py",
+      "bytes": 7537,
+      "sha256": "b2f59b6544e8eec94962799bd00ae0f5f7d3b023c0742c1e1229a6a56185ddf2",
+      "symbols": [
+        {
+          "name": "challenge",
+          "kind": "FunctionDef",
+          "line": 20
+        },
+        {
+          "name": "initial",
+          "kind": "FunctionDef",
+          "line": 37
+        },
+        {
+          "name": "transition",
+          "kind": "FunctionDef",
+          "line": 41
+        },
+        {
+          "name": "public_session",
+          "kind": "FunctionDef",
+          "line": 79
+        },
+        {
+          "name": "week_bounds",
+          "kind": "FunctionDef",
+          "line": 92
+        },
+        {
+          "name": "leaderboard",
+          "kind": "FunctionDef",
+          "line": 98
+        },
+        {
+          "name": "stats",
+          "kind": "FunctionDef",
+          "line": 111
+        }
+      ]
+    },
+    {
+      "path": "backend/app/accounts/manage.py",
+      "bytes": 1360,
+      "sha256": "9035bded1c4607257165b7f52d3f676f3e0a720e1bcbb77f97a52af502c87f37",
+      "symbols": [
+        {
+          "name": "backup_existing",
+          "kind": "FunctionDef",
+          "line": 9
+        },
+        {
+          "name": "main",
+          "kind": "FunctionDef",
+          "line": 28
+        }
+      ]
+    },
+    {
+      "path": "backend/app/accounts/migrations/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "symbols": []
+    },
+    {
+      "path": "backend/app/accounts/migrations/v001.py",
+      "bytes": 2179,
+      "sha256": "598757c41c5762e23d7f608f252f5c64dd319a72097ca4d8aed1604832a22476",
+      "symbols": []
+    },
+    {
+      "path": "backend/app/accounts/routes.py",
+      "bytes": 10545,
+      "sha256": "a54ebdcc70ba80a40524cfba97dd5cddf9a263ca0c1c7a39a8a87f64fcf02a9d",
+      "symbols": [
+        {
+          "name": "Strict",
+          "kind": "ClassDef",
+          "line": 14
+        },
+        {
+          "name": "Register",
+          "kind": "ClassDef",
+          "line": 18
+        },
+        {
+          "name": "Login",
+          "kind": "ClassDef",
+          "line": 25
+        },
+        {
+          "name": "Empty",
+          "kind": "ClassDef",
+          "line": 30
+        },
+        {
+          "name": "Finish",
+          "kind": "ClassDef",
+          "line": 34
+        },
+        {
+          "name": "Action",
+          "kind": "ClassDef",
+          "line": 38
+        },
+        {
+          "name": "ok",
+          "kind": "FunctionDef",
+          "line": 45
+        },
+        {
+          "name": "me",
+          "kind": "FunctionDef",
+          "line": 50
+        },
+        {
+          "name": "register",
+          "kind": "FunctionDef",
+          "line": 58
+        },
+        {
+          "name": "session_from_user",
+          "kind": "FunctionDef",
+          "line": 76
+        },
+        {
+          "name": "login",
+          "kind": "FunctionDef",
+          "line": 83
+        },
+        {
+          "name": "logout",
+          "kind": "FunctionDef",
+          "line": 98
+        },
+        {
+          "name": "owner_row",
+          "kind": "FunctionDef",
+          "line": 103
+        },
+        {
+          "name": "start",
+          "kind": "FunctionDef",
+          "line": 115
+        },
+        {
+          "name": "recover",
+          "kind": "FunctionDef",
+          "line": 132
+        },
+        {
+          "name": "action",
+          "kind": "FunctionDef",
+          "line": 149
+        },
+        {
+          "name": "finish",
+          "kind": "FunctionDef",
+          "line": 170
+        },
+        {
+          "name": "leaderboard",
+          "kind": "FunctionDef",
+          "line": 200
+        },
+        {
+          "name": "my_stats",
+          "kind": "FunctionDef",
+          "line": 209
+        },
+        {
+          "name": "history",
+          "kind": "FunctionDef",
+          "line": 218
+        }
+      ]
+    },
+    {
+      "path": "backend/app/accounts/security.py",
+      "bytes": 6509,
+      "sha256": "b3de2012b3318b8d5a83bb362269faffc032eaec1507039f35077300d1364ce3",
+      "symbols": [
+        {
+          "name": "fail",
+          "kind": "FunctionDef",
+          "line": 18
+        },
+        {
+          "name": "digest",
+          "kind": "FunctionDef",
+          "line": 22
+        },
+        {
+          "name": "cookie_options",
+          "kind": "FunctionDef",
+          "line": 26
+        },
+        {
+          "name": "session",
+          "kind": "FunctionDef",
+          "line": 31
+        },
+        {
+          "name": "user_view",
+          "kind": "FunctionDef",
+          "line": 43
+        },
+        {
+          "name": "csrf",
+          "kind": "FunctionDef",
+          "line": 47
+        },
+        {
+          "name": "new_session",
+          "kind": "FunctionDef",
+          "line": 73
+        },
+        {
+          "name": "rate",
+          "kind": "FunctionDef",
+          "line": 86
+        },
+        {
+          "name": "normalize_email",
+          "kind": "FunctionDef",
+          "line": 98
+        },
+        {
+          "name": "normalize_username",
+          "kind": "FunctionDef",
+          "line": 112
+        },
+        {
+          "name": "password",
+          "kind": "FunctionDef",
+          "line": 119
+        },
+        {
+          "name": "hash_password",
+          "kind": "FunctionDef",
+          "line": 126
+        },
+        {
+          "name": "verify_password",
+          "kind": "FunctionDef",
+          "line": 135
+        }
+      ]
+    },
+    {
+      "path": "backend/app/agent/__init__.py",
+      "bytes": 79,
+      "sha256": "9b7e656d5216ff15b2a09c8391ca594a06605810406e60dff19ecfd18885a76b",
+      "symbols": []
+    },
+    {
+      "path": "backend/app/agent/analysis.py",
+      "bytes": 4501,
+      "sha256": "b189414b22641b50d04b96d1012f1044ac353d8148214377ded59d0ff0da447c",
+      "symbols": [
+        {
+          "name": "run_analysis",
+          "kind": "FunctionDef",
+          "line": 10
+        }
+      ]
+    },
+    {
+      "path": "backend/app/agent/evaluator.py",
+      "bytes": 1788,
+      "sha256": "01f32c7d8fcc0230e47eb5aef9252b6a1ec23df7987d76903de7729a6b7f7530",
+      "symbols": [
+        {
+          "name": "ResultEvaluator",
+          "kind": "ClassDef",
+          "line": 1
+        },
+        {
+          "name": "evaluate",
+          "kind": "FunctionDef",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "path": "backend/app/agent/evidence.py",
+      "bytes": 1925,
+      "sha256": "5322ce7c9f31bb9a5211328f309728f47c7243f7bcc5d2f4693a7f4b8a19f681",
+      "symbols": [
+        {
+          "name": "EvidenceManager",
+          "kind": "ClassDef",
+          "line": 7
+        },
+        {
+          "name": "__init__",
+          "kind": "FunctionDef",
+          "line": 8
+        },
+        {
+          "name": "reference",
+          "kind": "FunctionDef",
+          "line": 11
+        },
+        {
+          "name": "fingerprint",
+          "kind": "FunctionDef",
+          "line": 18
+        },
+        {
+          "name": "artifacts",
+          "kind": "FunctionDef",
+          "line": 24
+        },
+        {
+          "name": "resolve",
+          "kind": "FunctionDef",
+          "line": 28
+        }
+      ]
+    },
+    {
+      "path": "backend/app/agent/memory.py",
+      "bytes": 4440,
+      "sha256": "566be30172316404f9e2787ada90166d3d5bfc714dbaf655d910616a1077621a",
+      "symbols": [
+        {
+          "name": "now",
+          "kind": "FunctionDef",
+          "line": 10
+        },
+        {
+          "name": "dumps",
+          "kind": "FunctionDef",
+          "line": 13
+        },
+        {
+          "name": "ResearchMemory",
+          "kind": "ClassDef",
+          "line": 16
+        },
+        {
+          "name": "__init__",
+          "kind": "FunctionDef",
+          "line": 17
+        },
+        {
+          "name": "connect",
+          "kind": "FunctionDef",
+          "line": 26
+        },
+        {
+          "name": "message",
+          "kind": "FunctionDef",
+          "line": 35
+        },
+        {
+          "name": "history",
+          "kind": "FunctionDef",
+          "line": 39
+        },
+        {
+          "name": "create",
+          "kind": "FunctionDef",
+          "line": 43
+        },
+        {
+          "name": "get",
+          "kind": "FunctionDef",
+          "line": 60
+        },
+        {
+          "name": "list",
+          "kind": "FunctionDef",
+          "line": 67
+        },
+        {
+          "name": "update",
+          "kind": "FunctionDef",
+          "line": 72
+        },
+        {
+          "name": "patch",
+          "kind": "FunctionDef",
+          "line": 88
+        },
+        {
+          "name": "events",
+          "kind": "FunctionDef",
+          "line": 91
+        }
+      ]
+    },
+    {
+      "path": "backend/app/agent/migrations/001.sql",
+      "bytes": 794,
+      "sha256": "79a87a7f497104a085d2e889778fb0dcc82be38ff9e3fcdb8f7f4d147da7b6e3",
+      "symbols": []
+    },
+    {
+      "path": "backend/app/agent/orchestrator.py",
+      "bytes": 10290,
+      "sha256": "61b5f110dbb7bb03037729ae0459878e337f93b16cc3e2ca21306544dcf748e7",
+      "symbols": [
+        {
+          "name": "BudgetExceeded",
+          "kind": "ClassDef",
+          "line": 13
+        },
+        {
+          "name": "Stopped",
+          "kind": "ClassDef",
+          "line": 16
+        },
+        {
+          "name": "AgentOrchestrator",
+          "kind": "ClassDef",
+          "line": 21
+        },
+        {
+          "name": "__init__",
+          "kind": "FunctionDef",
+          "line": 22
+        },
+        {
+          "name": "create",
+          "kind": "FunctionDef",
+          "line": 47
+        },
+        {
+          "name": "_launch",
+          "kind": "FunctionDef",
+          "line": 60
+        },
+        {
+          "name": "resume",
+          "kind": "FunctionDef",
+          "line": 65
+        },
+        {
+          "name": "control",
+          "kind": "FunctionDef",
+          "line": 76
+        },
+        {
+          "name": "check",
+          "kind": "FunctionDef",
+          "line": 87
+        },
+        {
+          "name": "reserve_fits",
+          "kind": "FunctionDef",
+          "line": 98
+        },
+        {
+          "name": "run",
+          "kind": "FunctionDef",
+          "line": 105
+        },
+        {
+          "name": "shutdown",
+          "kind": "FunctionDef",
+          "line": 195
+        },
+        {
+          "name": "change",
+          "kind": "FunctionDef",
+          "line": 99
+        },
+        {
+          "name": "plan",
+          "kind": "FunctionDef",
+          "line": 145
+        },
+        {
+          "name": "delta",
+          "kind": "FunctionDef",
+          "line": 132
+        },
+        {
+          "name": "close",
+          "kind": "FunctionDef",
+          "line": 121
+        }
+      ]
+    },
+    {
+      "path": "backend/app/agent/planner.py",
+      "bytes": 6949,
+      "sha256": "077631237b278b1d173697dc0b297ccfccc69bbea3244982f183c27229633a8e",
+      "symbols": [
+        {
+          "name": "understand",
+          "kind": "FunctionDef",
+          "line": 5
+        },
+        {
+          "name": "AdaptivePlanner",
+          "kind": "ClassDef",
+          "line": 46
+        },
+        {
+          "name": "next",
+          "kind": "FunctionDef",
+          "line": 47
+        },
+        {
+          "name": "candidate",
+          "kind": "FunctionDef",
+          "line": 67
+        }
+      ]
+    },
+    {
+      "path": "backend/app/agent/provider.py",
+      "bytes": 5134,
+      "sha256": "da8a6b4dd6896fa0cd6214e5f5d2b03c7546bbc32a49be91dfe88fe1b9c888ce",
+      "symbols": [
+        {
+          "name": "OpenAICompatibleProvider",
+          "kind": "ClassDef",
+          "line": 7
+        },
+        {
+          "name": "configured_provider",
+          "kind": "FunctionDef",
+          "line": 72
+        },
+        {
+          "name": "__init__",
+          "kind": "FunctionDef",
+          "line": 10
+        },
+        {
+          "name": "decide",
+          "kind": "FunctionDef",
+          "line": 19
+        }
+      ]
+    },
+    {
+      "path": "backend/app/agent/report.py",
+      "bytes": 3925,
+      "sha256": "92e7cb2986578945b53c1628aff4a2435719da6baef5bebae85ea9f9571953f4",
+      "symbols": [
+        {
+          "name": "ReportGenerator",
+          "kind": "ClassDef",
+          "line": 5
+        },
+        {
+          "name": "__init__",
+          "kind": "FunctionDef",
+          "line": 6
+        },
+        {
+          "name": "generate",
+          "kind": "FunctionDef",
+          "line": 9
+        },
+        {
+          "name": "export",
+          "kind": "FunctionDef",
+          "line": 41
+        }
+      ]
+    },
+    {
+      "path": "backend/app/agent/research_methods.py",
+      "bytes": 6627,
+      "sha256": "3f6ffb237d02bcc523cd4fdc133dbe1d6a15a23947491fa27df903c1d0a6c62c",
+      "symbols": [
+        {
+          "name": "anova_order",
+          "kind": "FunctionDef",
+          "line": 9
+        },
+        {
+          "name": "frequency_k",
+          "kind": "FunctionDef",
+          "line": 18
+        },
+        {
+          "name": "greedy",
+          "kind": "FunctionDef",
+          "line": 26
+        },
+        {
+          "name": "discretize",
+          "kind": "FunctionDef",
+          "line": 37
+        },
+        {
+          "name": "empirical_mi",
+          "kind": "FunctionDef",
+          "line": 44
+        },
+        {
+          "name": "mi_statistics",
+          "kind": "FunctionDef",
+          "line": 53
+        },
+        {
+          "name": "mrmr_greedy",
+          "kind": "FunctionDef",
+          "line": 60
+        },
+        {
+          "name": "RevisedSRGSelector",
+          "kind": "ClassDef",
+          "line": 72
+        },
+        {
+          "name": "__init__",
+          "kind": "FunctionDef",
+          "line": 73
+        },
+        {
+          "name": "fit",
+          "kind": "FunctionDef",
+          "line": 76
+        },
+        {
+          "name": "transform",
+          "kind": "FunctionDef",
+          "line": 92
+        },
+        {
+          "name": "get_support",
+          "kind": "FunctionDef",
+          "line": 96
+        },
+        {
+          "name": "get_feature_names_out",
+          "kind": "FunctionDef",
+          "line": 100
+        }
+      ]
+    },
+    {
+      "path": "backend/app/agent/routes.py",
+      "bytes": 5007,
+      "sha256": "0463f95e532b4ee950e040cdef77288b3bc8302d665b501cfe83831cd7089405",
+      "symbols": [
+        {
+          "name": "service",
+          "kind": "FunctionDef",
+          "line": 13
+        },
+        {
+          "name": "get",
+          "kind": "FunctionDef",
+          "line": 16
+        },
+        {
+          "name": "tools",
+          "kind": "FunctionDef",
+          "line": 23
+        },
+        {
+          "name": "capabilities",
+          "kind": "FunctionDef",
+          "line": 27
+        },
+        {
+          "name": "create",
+          "kind": "FunctionDef",
+          "line": 34
+        },
+        {
+          "name": "tasks",
+          "kind": "FunctionDef",
+          "line": 44
+        },
+        {
+          "name": "task",
+          "kind": "FunctionDef",
+          "line": 49
+        },
+        {
+          "name": "message",
+          "kind": "FunctionDef",
+          "line": 53
+        },
+        {
+          "name": "session",
+          "kind": "FunctionDef",
+          "line": 63
+        },
+        {
+          "name": "control",
+          "kind": "FunctionDef",
+          "line": 67
+        },
+        {
+          "name": "events",
+          "kind": "AsyncFunctionDef",
+          "line": 77
+        },
+        {
+          "name": "report",
+          "kind": "FunctionDef",
+          "line": 102
+        },
+        {
+          "name": "artifact",
+          "kind": "FunctionDef",
+          "line": 112
+        },
+        {
+          "name": "stream",
+          "kind": "AsyncFunctionDef",
+          "line": 83
+        }
+      ]
+    },
+    {
+      "path": "backend/app/agent/schemas.py",
+      "bytes": 2668,
+      "sha256": "dff4ab80e7bcba030e9a07b84b150ef96779efe21e4770caceb7a53345bf49f9",
+      "symbols": [
+        {
+          "name": "Strict",
+          "kind": "ClassDef",
+          "line": 8
+        },
+        {
+          "name": "Constraints",
+          "kind": "ClassDef",
+          "line": 11
+        },
+        {
+          "name": "ResearchRequest",
+          "kind": "ClassDef",
+          "line": 22
+        },
+        {
+          "name": "AgentExperimentConfig",
+          "kind": "ClassDef",
+          "line": 34
+        },
+        {
+          "name": "Message",
+          "kind": "ClassDef",
+          "line": 38
+        },
+        {
+          "name": "Empty",
+          "kind": "ClassDef",
+          "line": 41
+        },
+        {
+          "name": "DatasetArgs",
+          "kind": "ClassDef",
+          "line": 44
+        },
+        {
+          "name": "ImportArgs",
+          "kind": "ClassDef",
+          "line": 47
+        },
+        {
+          "name": "SelectArgs",
+          "kind": "ClassDef",
+          "line": 50
+        },
+        {
+          "name": "ExperimentArgs",
+          "kind": "ClassDef",
+          "line": 55
+        },
+        {
+          "name": "TaskArgs",
+          "kind": "ClassDef",
+          "line": 58
+        },
+        {
+          "name": "CompareArgs",
+          "kind": "ClassDef",
+          "line": 61
+        },
+        {
+          "name": "RobustnessArgs",
+          "kind": "ClassDef",
+          "line": 64
+        },
+        {
+          "name": "PredictArgs",
+          "kind": "ClassDef",
+          "line": 67
+        },
+        {
+          "name": "SearchArgs",
+          "kind": "ClassDef",
+          "line": 71
+        }
+      ]
+    },
+    {
+      "path": "backend/app/agent/selectors.py",
+      "bytes": 1971,
+      "sha256": "71558c17bba1eb42ff249da7c2f4364be234bed082000b62981e4ba1714c1918",
+      "symbols": [
+        {
+          "name": "ResearchSelector",
+          "kind": "ClassDef",
+          "line": 7
+        },
+        {
+          "name": "__init__",
+          "kind": "FunctionDef",
+          "line": 8
+        },
+        {
+          "name": "fit",
+          "kind": "FunctionDef",
+          "line": 11
+        },
+        {
+          "name": "transform",
+          "kind": "FunctionDef",
+          "line": 38
+        },
+        {
+          "name": "get_support",
+          "kind": "FunctionDef",
+          "line": 43
+        }
+      ]
+    },
+    {
+      "path": "backend/app/agent/srg_original.py",
+      "bytes": 5021,
+      "sha256": "23bc18bea0b3aaaeab533fe74ddd0f642ce07e54a20613a85d3446776af0e136",
+      "symbols": [
+        {
+          "name": "rank_score",
+          "kind": "FunctionDef",
+          "line": 10
+        },
+        {
+          "name": "SRGSelector",
+          "kind": "ClassDef",
+          "line": 17
+        },
+        {
+          "name": "__init__",
+          "kind": "FunctionDef",
+          "line": 18
+        },
+        {
+          "name": "fit",
+          "kind": "FunctionDef",
+          "line": 24
+        },
+        {
+          "name": "transform",
+          "kind": "FunctionDef",
+          "line": 74
+        },
+        {
+          "name": "get_support",
+          "kind": "FunctionDef",
+          "line": 80
+        },
+        {
+          "name": "get_feature_names_out",
+          "kind": "FunctionDef",
+          "line": 85
+        }
+      ]
+    },
+    {
+      "path": "backend/app/agent/tools.py",
+      "bytes": 15168,
+      "sha256": "255da92b7c7e78e193c2aa30cfcae94f0e53e9c76ad95c5985f9cc4ad47a0ff2",
+      "symbols": [
+        {
+          "name": "ToolRegistry",
+          "kind": "ClassDef",
+          "line": 31
+        },
+        {
+          "name": "ToolExecutor",
+          "kind": "ClassDef",
+          "line": 40
+        },
+        {
+          "name": "descriptions",
+          "kind": "FunctionDef",
+          "line": 32
+        },
+        {
+          "name": "validate",
+          "kind": "FunctionDef",
+          "line": 35
+        },
+        {
+          "name": "__init__",
+          "kind": "FunctionDef",
+          "line": 41
+        },
+        {
+          "name": "result",
+          "kind": "FunctionDef",
+          "line": 49
+        },
+        {
+          "name": "summary",
+          "kind": "FunctionDef",
+          "line": 55
+        },
+        {
+          "name": "wait",
+          "kind": "FunctionDef",
+          "line": 65
+        },
+        {
+          "name": "bind",
+          "kind": "FunctionDef",
+          "line": 81
+        },
+        {
+          "name": "check_source",
+          "kind": "FunctionDef",
+          "line": 88
+        },
+        {
+          "name": "invoke",
+          "kind": "FunctionDef",
+          "line": 95
+        },
+        {
+          "name": "execute",
+          "kind": "FunctionDef",
+          "line": 131
+        },
+        {
+          "name": "_attach",
+          "kind": "FunctionDef",
+          "line": 247
+        },
+        {
+          "name": "_remember",
+          "kind": "FunctionDef",
+          "line": 252
+        },
+        {
+          "name": "change",
+          "kind": "FunctionDef",
+          "line": 82
+        },
+        {
+          "name": "change",
+          "kind": "FunctionDef",
+          "line": 248
+        },
+        {
+          "name": "change",
+          "kind": "FunctionDef",
+          "line": 253
+        },
+        {
+          "name": "finish",
+          "kind": "FunctionDef",
+          "line": 119
+        },
+        {
+          "name": "fail",
+          "kind": "FunctionDef",
+          "line": 125
+        }
+      ]
+    },
+    {
+      "path": "backend/app/lab_config.py",
+      "bytes": 2826,
+      "sha256": "28caa718d641b5bfee0813bdbb1585ece5716d4454bd7615ef53a0b3dbf0f1fc",
+      "symbols": [
+        {
+          "name": "ExperimentRequest",
+          "kind": "ClassDef",
+          "line": 19
+        },
+        {
+          "name": "limits",
+          "kind": "FunctionDef",
+          "line": 35
+        },
+        {
+          "name": "task_root",
+          "kind": "FunctionDef",
+          "line": 43
+        },
+        {
+          "name": "read_json",
+          "kind": "FunctionDef",
+          "line": 49
+        },
+        {
+          "name": "atomic_json",
+          "kind": "FunctionDef",
+          "line": 53
+        },
+        {
+          "name": "normalize",
+          "kind": "FunctionDef",
+          "line": 28
+        }
+      ]
+    },
+    {
+      "path": "backend/app/lab_routes.py",
+      "bytes": 7143,
+      "sha256": "61bccd4ec43c35dc297a95e7862e33f0fde1960a38fb3c280714c3b2fa8b4aeb",
+      "symbols": [
+        {
+          "name": "local_mutation",
+          "kind": "FunctionDef",
+          "line": 22
+        },
+        {
+          "name": "jobs",
+          "kind": "FunctionDef",
+          "line": 31
+        },
+        {
+          "name": "get_state",
+          "kind": "FunctionDef",
+          "line": 35
+        },
+        {
+          "name": "models",
+          "kind": "FunctionDef",
+          "line": 43
+        },
+        {
+          "name": "predict",
+          "kind": "FunctionDef",
+          "line": 48
+        },
+        {
+          "name": "capabilities",
+          "kind": "FunctionDef",
+          "line": 71
+        },
+        {
+          "name": "list_tasks",
+          "kind": "FunctionDef",
+          "line": 98
+        },
+        {
+          "name": "create_task",
+          "kind": "FunctionDef",
+          "line": 103
+        },
+        {
+          "name": "task",
+          "kind": "FunctionDef",
+          "line": 115
+        },
+        {
+          "name": "cancel",
+          "kind": "FunctionDef",
+          "line": 120
+        },
+        {
+          "name": "events",
+          "kind": "AsyncFunctionDef",
+          "line": 130
+        },
+        {
+          "name": "export",
+          "kind": "FunctionDef",
+          "line": 153
+        },
+        {
+          "name": "stream",
+          "kind": "AsyncFunctionDef",
+          "line": 133
+        }
+      ]
+    },
+    {
+      "path": "backend/app/lab_worker.py",
+      "bytes": 12993,
+      "sha256": "ddc322d92e6fe6bd7f9c36273443fef95f572a6c9df0d0bc03684bf3446f2852",
+      "symbols": [
+        {
+          "name": "build_pipeline",
+          "kind": "FunctionDef",
+          "line": 41
+        },
+        {
+          "name": "metrics",
+          "kind": "FunctionDef",
+          "line": 54
+        },
+        {
+          "name": "csv",
+          "kind": "FunctionDef",
+          "line": 60
+        },
+        {
+          "name": "run",
+          "kind": "FunctionDef",
+          "line": 66
+        },
+        {
+          "name": "publish",
+          "kind": "FunctionDef",
+          "line": 72
+        },
+        {
+          "name": "watch_owner",
+          "kind": "FunctionDef",
+          "line": 79
+        }
+      ]
+    },
+    {
+      "path": "backend/app/main.py",
+      "bytes": 17364,
+      "sha256": "006a9cac0e0625bb2fdbb8d51c58a7067241b658a38966a8e4de5ec5a74d8bd4",
+      "symbols": [
+        {
+          "name": "APIError",
+          "kind": "ClassDef",
+          "line": 29
+        },
+        {
+          "name": "_origins",
+          "kind": "FunctionDef",
+          "line": 36
+        },
+        {
+          "name": "create_app",
+          "kind": "FunctionDef",
+          "line": 44
+        },
+        {
+          "name": "__init__",
+          "kind": "FunctionDef",
+          "line": 30
+        },
+        {
+          "name": "lifespan",
+          "kind": "AsyncFunctionDef",
+          "line": 48
+        },
+        {
+          "name": "account_headers",
+          "kind": "AsyncFunctionDef",
+          "line": 69
+        },
+        {
+          "name": "api_error_handler",
+          "kind": "AsyncFunctionDef",
+          "line": 111
+        },
+        {
+          "name": "request_validation_handler",
+          "kind": "AsyncFunctionDef",
+          "line": 116
+        },
+        {
+          "name": "http_error_handler",
+          "kind": "AsyncFunctionDef",
+          "line": 124
+        },
+        {
+          "name": "unexpected_error_handler",
+          "kind": "AsyncFunctionDef",
+          "line": 131
+        },
+        {
+          "name": "envelope",
+          "kind": "FunctionDef",
+          "line": 136
+        },
+        {
+          "name": "health",
+          "kind": "AsyncFunctionDef",
+          "line": 150
+        },
+        {
+          "name": "project_meta",
+          "kind": "AsyncFunctionDef",
+          "line": 169
+        },
+        {
+          "name": "experiment_status",
+          "kind": "AsyncFunctionDef",
+          "line": 179
+        },
+        {
+          "name": "dataset_summary",
+          "kind": "AsyncFunctionDef",
+          "line": 183
+        },
+        {
+          "name": "dataset_heatmaps",
+          "kind": "AsyncFunctionDef",
+          "line": 187
+        },
+        {
+          "name": "heatmap_image",
+          "kind": "AsyncFunctionDef",
+          "line": 204
+        },
+        {
+          "name": "feature_performance",
+          "kind": "AsyncFunctionDef",
+          "line": 214
+        },
+        {
+          "name": "feature_stability",
+          "kind": "AsyncFunctionDef",
+          "line": 218
+        },
+        {
+          "name": "feature_genes",
+          "kind": "AsyncFunctionDef",
+          "line": 222
+        },
+        {
+          "name": "model_comparison",
+          "kind": "AsyncFunctionDef",
+          "line": 230
+        },
+        {
+          "name": "model_per_class",
+          "kind": "AsyncFunctionDef",
+          "line": 234
+        },
+        {
+          "name": "model_confusion",
+          "kind": "AsyncFunctionDef",
+          "line": 240
+        },
+        {
+          "name": "model_errors",
+          "kind": "AsyncFunctionDef",
+          "line": 246
+        },
+        {
+          "name": "fusion_summary",
+          "kind": "AsyncFunctionDef",
+          "line": 250
+        },
+        {
+          "name": "prediction_example",
+          "kind": "AsyncFunctionDef",
+          "line": 254
+        },
+        {
+          "name": "predict",
+          "kind": "FunctionDef",
+          "line": 263
+        }
+      ]
+    },
+    {
+      "path": "backend/app/platform2/__init__.py",
+      "bytes": 54,
+      "sha256": "a0b5ab5655bd84090a3e7288cfd74aab2e76812d5542755e59f101e5766d1e1d",
+      "symbols": []
+    },
+    {
+      "path": "backend/app/platform2/data.py",
+      "bytes": 11737,
+      "sha256": "e61e84612b7146c4a750e286e34448cb5441a3a9dd9b62c6072d1a6eeab6a6a1",
+      "symbols": [
+        {
+          "name": "digest",
+          "kind": "FunctionDef",
+          "line": 17
+        },
+        {
+          "name": "Dataset",
+          "kind": "ClassDef",
+          "line": 22
+        },
+        {
+          "name": "Datasets",
+          "kind": "ClassDef",
+          "line": 31
+        },
+        {
+          "name": "__init__",
+          "kind": "FunctionDef",
+          "line": 32
+        },
+        {
+          "name": "definition",
+          "kind": "FunctionDef",
+          "line": 36
+        },
+        {
+          "name": "info",
+          "kind": "FunctionDef",
+          "line": 42
+        },
+        {
+          "name": "list",
+          "kind": "FunctionDef",
+          "line": 55
+        },
+        {
+          "name": "import_pancan",
+          "kind": "FunctionDef",
+          "line": 58
+        },
+        {
+          "name": "import_geo",
+          "kind": "FunctionDef",
+          "line": 82
+        },
+        {
+          "name": "save",
+          "kind": "FunctionDef",
+          "line": 166
+        },
+        {
+          "name": "load",
+          "kind": "FunctionDef",
+          "line": 191
+        },
+        {
+          "name": "summary",
+          "kind": "FunctionDef",
+          "line": 205
+        }
+      ]
+    },
+    {
+      "path": "backend/app/platform2/engine.py",
+      "bytes": 13053,
+      "sha256": "b5e6e049e59ce074599cbc6109a8f1d6b2e6149bdf4d304c40c52a9b4af73eea",
+      "symbols": [
+        {
+          "name": "ExperimentConfig",
+          "kind": "ClassDef",
+          "line": 27
+        },
+        {
+          "name": "FoldSelector",
+          "kind": "ClassDef",
+          "line": 49
+        },
+        {
+          "name": "pipeline",
+          "kind": "FunctionDef",
+          "line": 85
+        },
+        {
+          "name": "splits",
+          "kind": "FunctionDef",
+          "line": 101
+        },
+        {
+          "name": "runtime",
+          "kind": "FunctionDef",
+          "line": 120
+        },
+        {
+          "name": "train",
+          "kind": "FunctionDef",
+          "line": 123
+        },
+        {
+          "name": "unique_algorithms",
+          "kind": "FunctionDef",
+          "line": 42
+        },
+        {
+          "name": "__init__",
+          "kind": "FunctionDef",
+          "line": 51
+        },
+        {
+          "name": "fit",
+          "kind": "FunctionDef",
+          "line": 54
+        },
+        {
+          "name": "transform",
+          "kind": "FunctionDef",
+          "line": 79
+        },
+        {
+          "name": "get_support",
+          "kind": "FunctionDef",
+          "line": 82
+        }
+      ]
+    },
+    {
+      "path": "backend/app/platform2/jobs.py",
+      "bytes": 4979,
+      "sha256": "fe87421605d61b3252df6d20ba4cdb972574909adf6bddc0971cde60cd86b265",
+      "symbols": [
+        {
+          "name": "Jobs",
+          "kind": "ClassDef",
+          "line": 15
+        },
+        {
+          "name": "__init__",
+          "kind": "FunctionDef",
+          "line": 16
+        },
+        {
+          "name": "start",
+          "kind": "FunctionDef",
+          "line": 22
+        },
+        {
+          "name": "_finish",
+          "kind": "FunctionDef",
+          "line": 64
+        },
+        {
+          "name": "get",
+          "kind": "FunctionDef",
+          "line": 75
+        },
+        {
+          "name": "cancel",
+          "kind": "FunctionDef",
+          "line": 82
+        }
+      ]
+    },
+    {
+      "path": "backend/app/platform2/models.py",
+      "bytes": 3774,
+      "sha256": "21d4770a68075bb69a3820904698afe937823cd465df0596e4097796e15d6b56",
+      "symbols": [
+        {
+          "name": "Models",
+          "kind": "ClassDef",
+          "line": 12
+        },
+        {
+          "name": "__init__",
+          "kind": "FunctionDef",
+          "line": 13
+        },
+        {
+          "name": "get",
+          "kind": "FunctionDef",
+          "line": 17
+        },
+        {
+          "name": "list",
+          "kind": "FunctionDef",
+          "line": 34
+        },
+        {
+          "name": "predict",
+          "kind": "FunctionDef",
+          "line": 47
+        }
+      ]
+    },
+    {
+      "path": "backend/app/platform2/routes.py",
+      "bytes": 10126,
+      "sha256": "f50efe0795364276fcf699d08363cdcc2904bd3e7b4eed8a2cf72ab232991f99",
+      "symbols": [
+        {
+          "name": "Snapshot",
+          "kind": "ClassDef",
+          "line": 18
+        },
+        {
+          "name": "Items",
+          "kind": "ClassDef",
+          "line": 24
+        },
+        {
+          "name": "DatasetInfo",
+          "kind": "ClassDef",
+          "line": 27
+        },
+        {
+          "name": "DatasetItems",
+          "kind": "ClassDef",
+          "line": 37
+        },
+        {
+          "name": "ResultSchema",
+          "kind": "ClassDef",
+          "line": 40
+        },
+        {
+          "name": "ModelInfo",
+          "kind": "ClassDef",
+          "line": 45
+        },
+        {
+          "name": "FeatureSchema",
+          "kind": "ClassDef",
+          "line": 54
+        },
+        {
+          "name": "state",
+          "kind": "FunctionDef",
+          "line": 60
+        },
+        {
+          "name": "detail",
+          "kind": "FunctionDef",
+          "line": 66
+        },
+        {
+          "name": "start",
+          "kind": "FunctionDef",
+          "line": 73
+        },
+        {
+          "name": "datasets",
+          "kind": "FunctionDef",
+          "line": 81
+        },
+        {
+          "name": "import_dataset",
+          "kind": "FunctionDef",
+          "line": 85
+        },
+        {
+          "name": "dataset",
+          "kind": "FunctionDef",
+          "line": 109
+        },
+        {
+          "name": "dataset_summary",
+          "kind": "FunctionDef",
+          "line": 116
+        },
+        {
+          "name": "algorithms",
+          "kind": "FunctionDef",
+          "line": 123
+        },
+        {
+          "name": "methods",
+          "kind": "FunctionDef",
+          "line": 127
+        },
+        {
+          "name": "experiment",
+          "kind": "FunctionDef",
+          "line": 131
+        },
+        {
+          "name": "experiments",
+          "kind": "FunctionDef",
+          "line": 142
+        },
+        {
+          "name": "experiment_detail",
+          "kind": "FunctionDef",
+          "line": 150
+        },
+        {
+          "name": "cancel",
+          "kind": "FunctionDef",
+          "line": 154
+        },
+        {
+          "name": "results",
+          "kind": "FunctionDef",
+          "line": 163
+        },
+        {
+          "name": "events",
+          "kind": "AsyncFunctionDef",
+          "line": 167
+        },
+        {
+          "name": "logs",
+          "kind": "FunctionDef",
+          "line": 184
+        },
+        {
+          "name": "export",
+          "kind": "FunctionDef",
+          "line": 190
+        },
+        {
+          "name": "models",
+          "kind": "FunctionDef",
+          "line": 199
+        },
+        {
+          "name": "model",
+          "kind": "FunctionDef",
+          "line": 203
+        },
+        {
+          "name": "comparison",
+          "kind": "FunctionDef",
+          "line": 210
+        },
+        {
+          "name": "features",
+          "kind": "FunctionDef",
+          "line": 217
+        },
+        {
+          "name": "stream",
+          "kind": "AsyncFunctionDef",
+          "line": 169
+        }
+      ]
+    },
+    {
+      "path": "backend/app/platform2/worker.py",
+      "bytes": 4392,
+      "sha256": "4ccacf09bc380f87fc3899258c3b8c10b52426c35b9420d214066f7dff7b572d",
+      "symbols": [
+        {
+          "name": "run",
+          "kind": "FunctionDef",
+          "line": 14
+        },
+        {
+          "name": "publish",
+          "kind": "FunctionDef",
+          "line": 19
+        },
+        {
+          "name": "owner_watch",
+          "kind": "FunctionDef",
+          "line": 28
+        }
+      ]
+    },
+    {
+      "path": "backend/app/robustness_routes.py",
+      "bytes": 4992,
+      "sha256": "2d3703e8405bf4ab448f18c8cf99e66679c39a2369bdd01297b93cd3a8bc50db",
+      "symbols": [
+        {
+          "name": "research_results",
+          "kind": "FunctionDef",
+          "line": 14
+        },
+        {
+          "name": "selected_correlation",
+          "kind": "FunctionDef",
+          "line": 61
+        }
+      ]
+    },
+    {
+      "path": "backend/app/schemas.py",
+      "bytes": 1193,
+      "sha256": "a89ec35069756cbafe0660b15c65785ee5a8452eeb3064df8f83d5e94e12deee",
+      "symbols": [
+        {
+          "name": "APIEnvelope",
+          "kind": "ClassDef",
+          "line": 9
+        },
+        {
+          "name": "HealthData",
+          "kind": "ClassDef",
+          "line": 16
+        },
+        {
+          "name": "PredictionData",
+          "kind": "ClassDef",
+          "line": 26
+        },
+        {
+          "name": "PredictionResponse",
+          "kind": "ClassDef",
+          "line": 39
+        },
+        {
+          "name": "APIErrorBody",
+          "kind": "ClassDef",
+          "line": 44
+        },
+        {
+          "name": "APIErrorResponse",
+          "kind": "ClassDef",
+          "line": 49
+        }
+      ]
+    },
+    {
+      "path": "backend/app/services/__init__.py",
+      "bytes": 68,
+      "sha256": "f54b000a77983277421c450ce0a29b0e0da97d0cdb38424236939b76dfe9c8b9",
+      "symbols": []
+    },
+    {
+      "path": "backend/app/services/development_data.py",
+      "bytes": 4796,
+      "sha256": "d7ca5b545a3e83ffa90d094dbbceb068251dd27fa17b2d40bb64933517cf5e05",
+      "symbols": [
+        {
+          "name": "bundle_directory",
+          "kind": "FunctionDef",
+          "line": 12
+        },
+        {
+          "name": "bundle_metadata",
+          "kind": "FunctionDef",
+          "line": 17
+        },
+        {
+          "name": "load_development_bundle",
+          "kind": "FunctionDef",
+          "line": 38
+        },
+        {
+          "name": "load_lab_development",
+          "kind": "FunctionDef",
+          "line": 84
+        }
+      ]
+    },
+    {
+      "path": "backend/app/services/lab_jobs.py",
+      "bytes": 9587,
+      "sha256": "b1902f993b774e693668b4984a661d9cb1c34db36893f7ae3c0919b2fd581c7b",
+      "symbols": [
+        {
+          "name": "TaskConflict",
+          "kind": "ClassDef",
+          "line": 20
+        },
+        {
+          "name": "LabJobs",
+          "kind": "ClassDef",
+          "line": 24
+        },
+        {
+          "name": "__init__",
+          "kind": "FunctionDef",
+          "line": 25
+        },
+        {
+          "name": "directory",
+          "kind": "FunctionDef",
+          "line": 30
+        },
+        {
+          "name": "get",
+          "kind": "FunctionDef",
+          "line": 38
+        },
+        {
+          "name": "list",
+          "kind": "FunctionDef",
+          "line": 53
+        },
+        {
+          "name": "_acquire",
+          "kind": "FunctionDef",
+          "line": 63
+        },
+        {
+          "name": "start",
+          "kind": "FunctionDef",
+          "line": 81
+        },
+        {
+          "name": "_stop",
+          "kind": "FunctionDef",
+          "line": 122
+        },
+        {
+          "name": "_finish",
+          "kind": "FunctionDef",
+          "line": 136
+        },
+        {
+          "name": "_monitor",
+          "kind": "FunctionDef",
+          "line": 146
+        },
+        {
+          "name": "cancel",
+          "kind": "FunctionDef",
+          "line": 183
+        },
+        {
+          "name": "shutdown",
+          "kind": "FunctionDef",
+          "line": 194
+        }
+      ]
+    },
+    {
+      "path": "backend/app/services/lab_resources.py",
+      "bytes": 887,
+      "sha256": "c89f0959adaa0dae2fa84dac5cdad4e237854068b234b753bead2a24ea62dc23",
+      "symbols": [
+        {
+          "name": "available_memory_bytes",
+          "kind": "FunctionDef",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "path": "backend/app/services/predictor.py",
+      "bytes": 4074,
+      "sha256": "b15e6f6c709da5423cf0f4bffa0ea53b70898d6fc8ca66098a90ad3b991cac89",
+      "symbols": [
+        {
+          "name": "UploadValidationError",
+          "kind": "ClassDef",
+          "line": 22
+        },
+        {
+          "name": "model_environment_status",
+          "kind": "FunctionDef",
+          "line": 27
+        },
+        {
+          "name": "parse_uploaded_csv",
+          "kind": "FunctionDef",
+          "line": 50
+        },
+        {
+          "name": "validate_upload",
+          "kind": "FunctionDef",
+          "line": 76
+        },
+        {
+          "name": "predict_frame",
+          "kind": "FunctionDef",
+          "line": 83
+        }
+      ]
+    },
+    {
+      "path": "backend/app/services/results.py",
+      "bytes": 25849,
+      "sha256": "10d57d3ed3f333cca383ac4f8e1e132a01658f6d420a9eb0e22ab349e498038d",
+      "symbols": [
+        {
+          "name": "ResultUnavailable",
+          "kind": "ClassDef",
+          "line": 77
+        },
+        {
+          "name": "ResultFormatError",
+          "kind": "ClassDef",
+          "line": 81
+        },
+        {
+          "name": "_plain",
+          "kind": "FunctionDef",
+          "line": 85
+        },
+        {
+          "name": "_records",
+          "kind": "FunctionDef",
+          "line": 100
+        },
+        {
+          "name": "ResultsRepository",
+          "kind": "ClassDef",
+          "line": 104
+        },
+        {
+          "name": "__init__",
+          "kind": "FunctionDef",
+          "line": 107
+        },
+        {
+          "name": "_run",
+          "kind": "FunctionDef",
+          "line": 114
+        },
+        {
+          "name": "_file",
+          "kind": "FunctionDef",
+          "line": 137
+        },
+        {
+          "name": "_json",
+          "kind": "FunctionDef",
+          "line": 147
+        },
+        {
+          "name": "_csv",
+          "kind": "FunctionDef",
+          "line": 160
+        },
+        {
+          "name": "_run_file_exists",
+          "kind": "FunctionDef",
+          "line": 176
+        },
+        {
+          "name": "experiment_status",
+          "kind": "FunctionDef",
+          "line": 180
+        },
+        {
+          "name": "dataset_summary",
+          "kind": "FunctionDef",
+          "line": 208
+        },
+        {
+          "name": "feature_performance",
+          "kind": "FunctionDef",
+          "line": 245
+        },
+        {
+          "name": "feature_stability",
+          "kind": "FunctionDef",
+          "line": 266
+        },
+        {
+          "name": "feature_genes",
+          "kind": "FunctionDef",
+          "line": 279
+        },
+        {
+          "name": "model_comparison",
+          "kind": "FunctionDef",
+          "line": 304
+        },
+        {
+          "name": "model_per_class",
+          "kind": "FunctionDef",
+          "line": 319
+        },
+        {
+          "name": "model_confusion",
+          "kind": "FunctionDef",
+          "line": 328
+        },
+        {
+          "name": "model_error_analysis",
+          "kind": "FunctionDef",
+          "line": 341
+        },
+        {
+          "name": "fusion_summary",
+          "kind": "FunctionDef",
+          "line": 359
+        },
+        {
+          "name": "heatmap_path",
+          "kind": "FunctionDef",
+          "line": 392
+        },
+        {
+          "name": "synthetic_example_path",
+          "kind": "FunctionDef",
+          "line": 404
+        },
+        {
+          "name": "class_records",
+          "kind": "FunctionDef",
+          "line": 215
+        }
+      ]
+    },
+    {
+      "path": "baseline.py",
+      "bytes": 913,
+      "sha256": "987b89e2bb3a9e40558887a3034d9d823f142a44188253c74e08925e75acd21f",
+      "symbols": [
+        {
+          "name": "build_baseline",
+          "kind": "FunctionDef",
+          "line": 10
+        }
+      ]
+    },
+    {
+      "path": "config.py",
+      "bytes": 1966,
+      "sha256": "55e584ec2ee2055fd43f1f5d8dd361046d967f42d7e40181fe7cd0f20637e971",
+      "symbols": [
+        {
+          "name": "ExperimentConfig",
+          "kind": "ClassDef",
+          "line": 16
+        },
+        {
+          "name": "to_dict",
+          "kind": "FunctionDef",
+          "line": 41
+        }
+      ]
+    },
+    {
+      "path": "cross_validation.py",
+      "bytes": 12670,
+      "sha256": "506f8c5b3e64d39b06c4c4f23e994aa92745c908b95193d4af3ebc88f5928ef7",
+      "symbols": [
+        {
+          "name": "frozen_pipeline_record",
+          "kind": "FunctionDef",
+          "line": 22
+        },
+        {
+          "name": "make_cv",
+          "kind": "FunctionDef",
+          "line": 42
+        },
+        {
+          "name": "_audit_fold_pipeline",
+          "kind": "FunctionDef",
+          "line": 52
+        },
+        {
+          "name": "evaluate_fixed_pipeline",
+          "kind": "FunctionDef",
+          "line": 71
+        },
+        {
+          "name": "encode",
+          "kind": "FunctionDef",
+          "line": 25
+        },
+        {
+          "name": "save_checkpoint",
+          "kind": "FunctionDef",
+          "line": 103
+        }
+      ]
+    },
+    {
+      "path": "data_loader.py",
+      "bytes": 17397,
+      "sha256": "1c68dc0a049396b4a729eb909d7113af18309e45ccc3c881ec8c62043ba25f89",
+      "symbols": [
+        {
+          "name": "write_json",
+          "kind": "FunctionDef",
+          "line": 21
+        },
+        {
+          "name": "RawDataset",
+          "kind": "ClassDef",
+          "line": 28
+        },
+        {
+          "name": "DevelopmentData",
+          "kind": "ClassDef",
+          "line": 36
+        },
+        {
+          "name": "_check_header",
+          "kind": "FunctionDef",
+          "line": 45
+        },
+        {
+          "name": "_read_frames",
+          "kind": "FunctionDef",
+          "line": 56
+        },
+        {
+          "name": "_sample_column",
+          "kind": "FunctionDef",
+          "line": 89
+        },
+        {
+          "name": "load_raw_data",
+          "kind": "FunctionDef",
+          "line": 100
+        },
+        {
+          "name": "prepare_development_data",
+          "kind": "FunctionDef",
+          "line": 156
+        },
+        {
+          "name": "load_final_test",
+          "kind": "FunctionDef",
+          "line": 196
+        },
+        {
+          "name": "_read_development_rows_only",
+          "kind": "FunctionDef",
+          "line": 201
+        },
+        {
+          "name": "load_existing_development_data",
+          "kind": "FunctionDef",
+          "line": 260
+        },
+        {
+          "name": "filtered",
+          "kind": "FunctionDef",
+          "line": 210
+        }
+      ]
+    },
+    {
+      "path": "DATASET_GUIDE.md",
+      "bytes": 4922,
+      "sha256": "7911011c2bf29deeddef30c03d19b9930ecabb0f93bcc5076d314efd0d3a284e",
+      "symbols": []
+    },
+    {
+      "path": "datasets/registry.json",
+      "bytes": 3146,
+      "sha256": "cd090f91e4409605edc0a8cfcf9c6175cbed67f0f355f86e0979128f7b9e6833",
+      "symbols": []
+    },
+    {
+      "path": "dynamic_arbitration.py",
+      "bytes": 80268,
+      "sha256": "f1c58d74933bee62ec85159cea69122b51ac3fc8b78b3b490a72b7be0e00337f",
+      "symbols": [
+        {
+          "name": "require",
+          "kind": "FunctionDef",
+          "line": 41
+        },
+        {
+          "name": "mode_pattern",
+          "kind": "FunctionDef",
+          "line": 46
+        },
+        {
+          "name": "_accuracy_gain",
+          "kind": "FunctionDef",
+          "line": 61
+        },
+        {
+          "name": "learn_rules",
+          "kind": "FunctionDef",
+          "line": 67
+        },
+        {
+          "name": "apply_rules",
+          "kind": "FunctionDef",
+          "line": 119
+        },
+        {
+          "name": "latest_run",
+          "kind": "FunctionDef",
+          "line": 159
+        },
+        {
+          "name": "log",
+          "kind": "FunctionDef",
+          "line": 163
+        },
+        {
+          "name": "_save_csv",
+          "kind": "FunctionDef",
+          "line": 172
+        },
+        {
+          "name": "_row_for_mode",
+          "kind": "FunctionDef",
+          "line": 177
+        },
+        {
+          "name": "verify_source_oof",
+          "kind": "FunctionDef",
+          "line": 186
+        },
+        {
+          "name": "verify_matched_budget_control",
+          "kind": "FunctionDef",
+          "line": 239
+        },
+        {
+          "name": "historical_analysis",
+          "kind": "FunctionDef",
+          "line": 273
+        },
+        {
+          "name": "write_stage1_report",
+          "kind": "FunctionDef",
+          "line": 323
+        },
+        {
+          "name": "_history_patient",
+          "kind": "FunctionDef",
+          "line": 396
+        },
+        {
+          "name": "resource_report",
+          "kind": "FunctionDef",
+          "line": 400
+        },
+        {
+          "name": "run",
+          "kind": "FunctionDef",
+          "line": 423
+        },
+        {
+          "name": "main",
+          "kind": "FunctionDef",
+          "line": 980
+        }
+      ]
+    },
+    {
+      "path": "dynamic_arbitration_report.py",
+      "bytes": 27758,
+      "sha256": "3ccf53a21fd72f91b40991f84430bfaadafcd293036daa47209ee490f604b2d9",
+      "symbols": [
+        {
+          "name": "finalize_outputs",
+          "kind": "FunctionDef",
+          "line": 19
+        }
+      ]
+    },
+    {
+      "path": "dynamic_arbitration_visualization.py",
+      "bytes": 12769,
+      "sha256": "27b472954a58018ae46993f0de5652404187c50d82aa8397a9c54c8921f4be53",
+      "symbols": [
+        {
+          "name": "_style",
+          "kind": "FunctionDef",
+          "line": 23
+        },
+        {
+          "name": "_tidy",
+          "kind": "FunctionDef",
+          "line": 28
+        },
+        {
+          "name": "plot_all",
+          "kind": "FunctionDef",
+          "line": 32
+        },
+        {
+          "name": "main",
+          "kind": "FunctionDef",
+          "line": 205
+        }
+      ]
+    },
+    {
+      "path": "ensemble_results.py",
+      "bytes": 40098,
+      "sha256": "c2f5dd257da1e5d0325e8bffc9a0f234d80183d02f549ab411bdb33159418f8c",
+      "symbols": [
+        {
+          "name": "class_and_matrix",
+          "kind": "FunctionDef",
+          "line": 20
+        },
+        {
+          "name": "complementarity",
+          "kind": "FunctionDef",
+          "line": 37
+        },
+        {
+          "name": "aggregate",
+          "kind": "FunctionDef",
+          "line": 74
+        },
+        {
+          "name": "write_report",
+          "kind": "FunctionDef",
+          "line": 268
+        }
+      ]
+    },
+    {
+      "path": "ensemble_visualization.py",
+      "bytes": 8903,
+      "sha256": "5e3e91d5e128cdd43a2c6db1c51cd081a9727fa1f42b03db16615a70f952296e",
+      "symbols": [
+        {
+          "name": "performance_plot",
+          "kind": "FunctionDef",
+          "line": 22
+        },
+        {
+          "name": "plot_all",
+          "kind": "FunctionDef",
+          "line": 43
+        }
+      ]
+    },
+    {
+      "path": "evaluation.py",
+      "bytes": 3422,
+      "sha256": "6a3b9dd8131a2f15d40c7a4d82f3a77c3b3fedff0c25ccdc14536bdf32865b93",
+      "symbols": [
+        {
+          "name": "compute_metrics",
+          "kind": "FunctionDef",
+          "line": 21
+        },
+        {
+          "name": "summarize_cv",
+          "kind": "FunctionDef",
+          "line": 30
+        },
+        {
+          "name": "save_development_oof_report",
+          "kind": "FunctionDef",
+          "line": 46
+        },
+        {
+          "name": "evaluate_final_test",
+          "kind": "FunctionDef",
+          "line": 61
+        }
+      ]
+    },
+    {
+      "path": "exploratory_heatmaps.py",
+      "bytes": 27815,
+      "sha256": "bd051044af1caac961bff210d4b088e1438d0526f10e30423a7c87cdb8fc0b17",
+      "symbols": [
+        {
+          "name": "_json",
+          "kind": "FunctionDef",
+          "line": 44
+        },
+        {
+          "name": "rank_development_genes",
+          "kind": "FunctionDef",
+          "line": 48
+        },
+        {
+          "name": "display_order",
+          "kind": "FunctionDef",
+          "line": 102
+        },
+        {
+          "name": "make_heatmap_matrices",
+          "kind": "FunctionDef",
+          "line": 117
+        },
+        {
+          "name": "_save_heatmap",
+          "kind": "FunctionDef",
+          "line": 148
+        },
+        {
+          "name": "run",
+          "kind": "FunctionDef",
+          "line": 219
+        },
+        {
+          "name": "_write_report",
+          "kind": "FunctionDef",
+          "line": 325
+        }
+      ]
+    },
+    {
+      "path": "feature_fusion.py",
+      "bytes": 16774,
+      "sha256": "257c27caff3d5e6b1f5824461a7d5645ae2e16986d19a4e7aecc0a45a36034c5",
+      "symbols": [
+        {
+          "name": "parent_identity",
+          "kind": "FunctionDef",
+          "line": 31
+        },
+        {
+          "name": "import_single_methods",
+          "kind": "FunctionDef",
+          "line": 57
+        },
+        {
+          "name": "run",
+          "kind": "FunctionDef",
+          "line": 95
+        }
+      ]
+    },
+    {
+      "path": "feature_selection.py",
+      "bytes": 2582,
+      "sha256": "1e51c6dec290efdcefeed475f60a42f08a99ebccf2ca4ad1ec3a42f365f7ab98",
+      "symbols": [
+        {
+          "name": "build_anova_pipeline",
+          "kind": "FunctionDef",
+          "line": 17
+        },
+        {
+          "name": "build_anova_search",
+          "kind": "FunctionDef",
+          "line": 35
+        }
+      ]
+    },
+    {
+      "path": "final_holdout.py",
+      "bytes": 68631,
+      "sha256": "d6ff64f97a13e509ddc5752c5daa6a00c1692c99530e27e2d4c3dc51c606c1cc",
+      "symbols": [
+        {
+          "name": "sha256",
+          "kind": "FunctionDef",
+          "line": 67
+        },
+        {
+          "name": "sha256_json",
+          "kind": "FunctionDef",
+          "line": 75
+        },
+        {
+          "name": "write_csv",
+          "kind": "FunctionDef",
+          "line": 80
+        },
+        {
+          "name": "latest_source",
+          "kind": "FunctionDef",
+          "line": 85
+        },
+        {
+          "name": "preflight",
+          "kind": "FunctionDef",
+          "line": 93
+        },
+        {
+          "name": "frozen_pipeline_records",
+          "kind": "FunctionDef",
+          "line": 236
+        },
+        {
+          "name": "freeze_configuration",
+          "kind": "FunctionDef",
+          "line": 251
+        },
+        {
+          "name": "_source_streams",
+          "kind": "FunctionDef",
+          "line": 285
+        },
+        {
+          "name": "read_selected_table",
+          "kind": "FunctionDef",
+          "line": 304
+        },
+        {
+          "name": "load_test_features_only",
+          "kind": "FunctionDef",
+          "line": 334
+        },
+        {
+          "name": "load_test_labels_after_prediction",
+          "kind": "FunctionDef",
+          "line": 351
+        },
+        {
+          "name": "make_models",
+          "kind": "FunctionDef",
+          "line": 365
+        },
+        {
+          "name": "get_pipeline_members",
+          "kind": "FunctionDef",
+          "line": 384
+        },
+        {
+          "name": "extract_feature_records",
+          "kind": "FunctionDef",
+          "line": 390
+        },
+        {
+          "name": "audit_fitted_model",
+          "kind": "FunctionDef",
+          "line": 434
+        },
+        {
+          "name": "collect_development_metrics",
+          "kind": "FunctionDef",
+          "line": 464
+        },
+        {
+          "name": "wilson_interval",
+          "kind": "FunctionDef",
+          "line": 520
+        },
+        {
+          "name": "stratified_bootstrap_macro_f1",
+          "kind": "FunctionDef",
+          "line": 529
+        },
+        {
+          "name": "calculate_outputs",
+          "kind": "FunctionDef",
+          "line": 541
+        },
+        {
+          "name": "plot_all",
+          "kind": "FunctionDef",
+          "line": 653
+        },
+        {
+          "name": "_markdown_table",
+          "kind": "FunctionDef",
+          "line": 753
+        },
+        {
+          "name": "write_reports",
+          "kind": "FunctionDef",
+          "line": 765
+        },
+        {
+          "name": "prediction_pattern_error_count",
+          "kind": "FunctionDef",
+          "line": 892
+        },
+        {
+          "name": "run",
+          "kind": "FunctionDef",
+          "line": 897
+        },
+        {
+          "name": "main",
+          "kind": "FunctionDef",
+          "line": 1043
+        },
+        {
+          "name": "fmt",
+          "kind": "FunctionDef",
+          "line": 755
+        }
+      ]
+    },
+    {
+      "path": "finalize_holdout.py",
+      "bytes": 10301,
+      "sha256": "b421d1cf3c24cddbcd45a3e2f15390af530e4e5f53ea4560fbb2d7ba77f3047e",
+      "symbols": [
+        {
+          "name": "refresh_score_figures",
+          "kind": "FunctionDef",
+          "line": 22
+        },
+        {
+          "name": "write_completion_records",
+          "kind": "FunctionDef",
+          "line": 57
+        },
+        {
+          "name": "finalize",
+          "kind": "FunctionDef",
+          "line": 74
+        }
+      ]
+    },
+    {
+      "path": "frontend/src/accounts/accounts.less",
+      "bytes": 2185,
+      "sha256": "de4af80b099185b17bc0e93e27f176b791725fd18dd5927302a5d64920a51795",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/accounts/api.ts",
+      "bytes": 2054,
+      "sha256": "3d5768bd22b42a5e5f47ff9dacce18d2caa59482558c8ad9ae0f247904ec3975",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/accounts/AuthProvider.tsx",
+      "bytes": 6064,
+      "sha256": "fe7ad2b59f9ad82e46f69fb9b45bf5ec44b425aa9e3fb736af6722fc7b557386",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/accounts/ProfilePage.tsx",
+      "bytes": 3592,
+      "sha256": "525155067f15b44bf20697617e9d0a4aca2a02819d58deb32e34c261029c0074",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/accounts/useOfficialGame.ts",
+      "bytes": 4803,
+      "sha256": "ccc1ba13e3fb114bbdd642d173fdd97913ca2db450d3a1809848954372859f84",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/agent/agent.less",
+      "bytes": 12475,
+      "sha256": "3fccd68303c193f13e542d5209db73e844e32022a31ec621b1d2a683105286d1",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/agent/AgentWorkbench.tsx",
+      "bytes": 21429,
+      "sha256": "7f8ee096f78d32d2f08d773a4a98753b3c868d880273f51699e876dbc63c0fa3",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/agent/api.ts",
+      "bytes": 4099,
+      "sha256": "76969e3ad0758ce1478cb1f6d327afec8c7377920a73adf8000dd8d9dd171126",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/animations/motionConfig.ts",
+      "bytes": 100,
+      "sha256": "c9bfd3368ac704fcd19a324bd3fad1fae94bd80dc725faac05e8abbc83827c97",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/animations/transitions.ts",
+      "bytes": 156,
+      "sha256": "789c639a521495e247ae32b1e3b2792338f5d02ab37854d9eebe75ff66fe45b9",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/animations/variants.ts",
+      "bytes": 103,
+      "sha256": "acc100fb37a89f9f906933f17c501a32ff4d6ad6954d69d8a525cf54eaf930cc",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/api/client.ts",
+      "bytes": 1896,
+      "sha256": "f9d9eb3983b10c65f35a9608faf8364de30f742f90cb86a0f908582c2475c4f7",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/api/platform.ts",
+      "bytes": 4440,
+      "sha256": "e6851d83191da05f5ab5b17c23dbb2fb0285a6c131105b2c272308200cc5a7bf",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/App.tsx",
+      "bytes": 5588,
+      "sha256": "535b087ccb2d93bf1ad3b1d7a2ab3a81e1ba2de64c8cc7788707bae31d156b6a",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/components/ChartPanel.tsx",
+      "bytes": 950,
+      "sha256": "05e1a4fe5181801bb9ea7bc59769cec52d2b68102d7e18b447af794c770b622e",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/components/charts/ConfusionMatrix.tsx",
+      "bytes": 1328,
+      "sha256": "48e463924b412d2f27d6fe1b9d71e1841100b38f36cb1231d8e4eeecd6b4f2f5",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/components/charts/HeatmapExplorer.tsx",
+      "bytes": 3652,
+      "sha256": "a6957ac909746da8f31a26b1f3cbbfaebe3dad136138b5a488012079051fcd0a",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/components/charts/OverviewAnalysisChart.tsx",
+      "bytes": 3791,
+      "sha256": "0569d1b000c9f496a1c6f8ea9edae50519c79434fcc6a71cc674fd9eb3924485",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/components/charts/RealTimeChart.tsx",
+      "bytes": 1737,
+      "sha256": "3b1f07ed65e842ef9340ca728314438f1442029f7be64ba3423b9d4d1eb38690",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/components/dashboard/DashboardCards.tsx",
+      "bytes": 3454,
+      "sha256": "173f2f8e359a9ec5dd54c54c20b48f2fb2c0c93ef09892924a6f0d6fcb23d53d",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/components/dashboard/DistributionCards.tsx",
+      "bytes": 6225,
+      "sha256": "152cf3e72fc1a5d0cab1b01a941f7a8b3a13eb46fec4821ec9a1ca7a94aab794",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/components/dashboard/ExplorationCard.tsx",
+      "bytes": 3865,
+      "sha256": "921f88f4bc854d8b93693a0fb0542172f1555558cdb6db74e27e55cef74d4eff",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/components/dashboard/PerformanceTable.tsx",
+      "bytes": 4328,
+      "sha256": "904ff5f854ea29b8288d2dc036db50fec8314a65a883759c8d8e0d2f87790142",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/components/dashboard/RecentExperimentsTable.tsx",
+      "bytes": 2462,
+      "sha256": "7763cc10128df69939b5e52df37aefdc970f303e005754120b1b7dc9f2e1f951",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/components/datasets/InteractiveDatasetCard.tsx",
+      "bytes": 2504,
+      "sha256": "bc651d4a5f3633b89b992dcffadcff4a726b3e1f39a4df563f42c3da77ee26dc",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/components/EChart.tsx",
+      "bytes": 3422,
+      "sha256": "ac80970cc3978a8dc083eacc93103385d975b1aeda7cbd1dce831a2fe88ba9f8",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/components/experiments/ResultSummary.tsx",
+      "bytes": 1138,
+      "sha256": "d8b4c9447258b4b81b71fe1ad55f1b8f73b29641e1052a33e63d8f9e573bc06e",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/components/experiments/TaskTable.tsx",
+      "bytes": 3109,
+      "sha256": "c2933d7af4116222707766a9d5c7c44118c50d97e4addda7a8017cb7410bb1a4",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/components/lab/ExperimentStepper.tsx",
+      "bytes": 488,
+      "sha256": "8cf7fb2e984de56c5e46419c0117792edf97389d0d4f7a54e5c3392a8ddb3d9f",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/components/lab/ModelSelectionCard.tsx",
+      "bytes": 1220,
+      "sha256": "38d57719b95584a3e0859b54c251f8c1eac87bf9b86dbdd1fdd19b2269f3355b",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/components/MetricCard.tsx",
+      "bytes": 603,
+      "sha256": "c4a8cfb559640a8e09ecb104b3f6154fa1eaf52a89fafd6ddfc6e33a09f1bd8a",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/components/monitor/TrainingLogs.tsx",
+      "bytes": 2100,
+      "sha256": "2f1113588ff2d322c4bc8fc64ad58a7fbfeed589738c27008805264e96b9de3d",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/components/monitor/TrainingProgress.tsx",
+      "bytes": 1907,
+      "sha256": "3182a21741b3e1c5a6ba94e13b9d5c7e7ab42eba081d753486be649aaf2076cd",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/components/onboarding/FlowArrow.tsx",
+      "bytes": 175,
+      "sha256": "baf852632378e52cdc628518a13a94bbfeabdad379d6e4aca59da1add53b5970",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/components/onboarding/FlowHighlightCard.tsx",
+      "bytes": 1105,
+      "sha256": "7ccd3c28b71f27d873f590d674a950bb3d8e6fccce27ea2d7050e7c0e6b9a186",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/components/onboarding/FlowStep.tsx",
+      "bytes": 722,
+      "sha256": "a341384819f1c65b821d66b3c7e3ce2d9c8f9ba41a5c8c975c6d2505559f6d8b",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/components/onboarding/user-flow-guide.less",
+      "bytes": 9332,
+      "sha256": "0f4ca559dab30a1bae8f63e274f782dbf7120851dd28916015cb7c1b1092e527",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/components/onboarding/UserFlowGuide.tsx",
+      "bytes": 3712,
+      "sha256": "1ab0649606fc2dd1b882fd013819d0f9336cf87aedbfc710e65a355a0ff75b3f",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/components/onboarding/WelcomeGuideModal.tsx",
+      "bytes": 2182,
+      "sha256": "61b248b1e0b9948a049efc83fcb035617204f32d9ae6dd38fedd7a244f6149bd",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/components/PageHeading.tsx",
+      "bytes": 394,
+      "sha256": "52b7dc9d0dba0566cc5cbe4388cba05751bd23c4d5ab4d7466b52dc68a731ef2",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/components/prediction/FileUploadArea.tsx",
+      "bytes": 1944,
+      "sha256": "dc3c1f4f7448309e5a214754a15ee94fe4163cc4c41016d98ac1b90653ffe92c",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/components/prediction/PredictionResultCard.tsx",
+      "bytes": 1942,
+      "sha256": "b1e1dd3df7ddf521b8f6169b0a9233cf080530f3ef7f59c7684b9e6500675d13",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/components/RemotePanel.tsx",
+      "bytes": 1017,
+      "sha256": "420a99b08c5ea26568ad70b28364038b8e3018741183b540d1af51d6b1a3df75",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/components/ui/AnimatedStat.tsx",
+      "bytes": 1778,
+      "sha256": "1befd468f0cb0312aaecbd4965fbebf6ec8ae26c05df7572d524939e54083994",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/components/ui/Crossfade.tsx",
+      "bytes": 1277,
+      "sha256": "52c1786290740cf709a06e99d1335434360cbca2c96cd330f0bf2518de361082",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/components/ui/DatasetPicker.tsx",
+      "bytes": 849,
+      "sha256": "844671b92b65200ebb003f09bc347e2e7653b1a24641f8c0518c0d594e11ade7",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/components/ui/ExperimentStatus.tsx",
+      "bytes": 447,
+      "sha256": "6bc86390eeaaa06d9317a23c77f53be8b6ae4d300dfbd3755e479110881d1412",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/components/ui/GlassCard.tsx",
+      "bytes": 891,
+      "sha256": "e10134c7e6a07889430d95f90246189039ab1c0a9edd09e2c5f5b75b66173935",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/components/ui/GradientButton.tsx",
+      "bytes": 274,
+      "sha256": "898dbc683509e599c2b0096caf09ef86ec0795551c8aac81b952d318b2ff1939",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/components/ui/Icon.tsx",
+      "bytes": 3840,
+      "sha256": "d435b8ae1d7414f0b4725bb9df137b06635f16901bc031b9fec612da412eaca8",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/components/ui/PageTitle.tsx",
+      "bytes": 474,
+      "sha256": "29c91a2e0d4f7da631f3f40e3a2d8262621dbaae45df058b0e4174f77fa01a6f",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/components/ui/PageTransition.tsx",
+      "bytes": 226,
+      "sha256": "16bc697563f92a010f9aa7700b87e48d96966d4a2b6b7bc916854a6bf44ca1d5",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/components/ui/States.tsx",
+      "bytes": 874,
+      "sha256": "8620b9088f52041d2efdef17852b697c3486edd181fbf256070f834ad77b5253",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/components/visuals/AnimatedDNA.tsx",
+      "bytes": 5303,
+      "sha256": "bf0f3f9bfb74b0a5426528ff34a2b9d3fc38279a39b9207f179342e49ec204cc",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/constants.ts",
+      "bytes": 585,
+      "sha256": "ee8e4093b1ac2dc5d4d289d2561748da3707e243a5739c910c3cf671a715abc8",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/games/gene-hunter/ComboBadge.tsx",
+      "bytes": 513,
+      "sha256": "3e9443b417e85f369d60013c6f8457f6309ae19e2c356f0dde321f9051df1363",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/games/gene-hunter/gameEngine.ts",
+      "bytes": 4506,
+      "sha256": "68b77401d42bba582d8095724d0476f13110ffcd01154bcd65e7d2ebb82f5691",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/games/gene-hunter/GameGuideSection.tsx",
+      "bytes": 1506,
+      "sha256": "fe3632298b70bddc241cd9868fac8a116c1d7b9d2b40c294f9c18600d0b9591e",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/games/gene-hunter/GameHeader.tsx",
+      "bytes": 1076,
+      "sha256": "b677c7bd587970be6881ebe0e6d501dd7847d1db2c0bc5e5c17f0d6e58b09cd7",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/games/gene-hunter/GameStatsBar.tsx",
+      "bytes": 1887,
+      "sha256": "3d3ce038e35924bd1f5ef27f2b8a620750d40e0882cca2de7b6913a5e3e8fa32",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/games/gene-hunter/gene-hunter.less",
+      "bytes": 26706,
+      "sha256": "42a0d59252d3958dc6142d219eb54bad33aaa7538c3d3dcb70e79e1135f3bddc",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/games/gene-hunter/GeneHeatmapBoard.tsx",
+      "bytes": 3419,
+      "sha256": "4155a0903fb6df03b5e185c4936f3ed543c663c28e82401b8d154bb4e56136cf",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/games/gene-hunter/GeneHunterPage.tsx",
+      "bytes": 7154,
+      "sha256": "3713845f8d27797a4df8ab26fbb1d9f3a970bea27ab64aaee64461237f0fc037",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/games/gene-hunter/GeneRow.tsx",
+      "bytes": 2391,
+      "sha256": "ec04d36a873e6bcdc8bf738261aac44a01365ca0b2ce317c59b5b7e6d4331c2b",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/games/gene-hunter/GrowthCard.tsx",
+      "bytes": 1332,
+      "sha256": "26d8a247ccd0565c92915ac5bbf4198a12cb66de0a55c6fa6e3eba45d9328b33",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/games/gene-hunter/LeaderboardCard.tsx",
+      "bytes": 3299,
+      "sha256": "1590548419159616cfc4042609b0a60554fe29de9c86c6a99a1b4df54d3e8151",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/games/gene-hunter/MissionCard.tsx",
+      "bytes": 1368,
+      "sha256": "d7968ba0f9e3ac88a894cc6d6a9ca4e15e049fa41f0b424172464c12d29459af",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/games/gene-hunter/RoundResultCard.tsx",
+      "bytes": 3051,
+      "sha256": "06b8c118eff71c321ff10d327aa6d225bfdd940bffd6e99b32ac2f0bfab2cd42",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/games/gene-hunter/ScorePopup.tsx",
+      "bytes": 765,
+      "sha256": "49978d1eb86fa92acecdf5e30aca21b375f2645343cfe8fb0a382fb3b25922bd",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/games/gene-hunter/types.ts",
+      "bytes": 1563,
+      "sha256": "c3b2ef2f1c981df0d5f224cf8a398b28f6e9729c83a89d6bc480726987a37867",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/games/gene-hunter/useGeneHunterGame.ts",
+      "bytes": 1871,
+      "sha256": "9291f279c621edddd068e22a14d1d9a3c738c26cdc96316dc5f74a235d58b416",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/hooks/useLiveResource.ts",
+      "bytes": 1949,
+      "sha256": "274215edd455b21ed73d8cb4f00183b62aedde251bc1b27e6ca2aeb50b527c5f",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/hooks/usePreferences.tsx",
+      "bytes": 2891,
+      "sha256": "085ff1c84794659f08621d04fd424d8e648ab38e9292a7bc2dbef863851c4b07",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/hooks/useTaskStream.ts",
+      "bytes": 2666,
+      "sha256": "0ec4a7383115ddc3f9644752d116cf8206799b7f0a2cfcc0b4d0001ad99a9874",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/hooks/useWorkspace.tsx",
+      "bytes": 1672,
+      "sha256": "cf8a481d780e59da9556e8e30724d11155ced4a6cc9314f8f2fe1083974f09cf",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/hooks.ts",
+      "bytes": 905,
+      "sha256": "82528115636d4982dcbde811afbb19e860416339553ad242f88577505ff384ba",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/layouts/AppShell.tsx",
+      "bytes": 10367,
+      "sha256": "af63e9ff97e5a06e5eaf29741d829dec060276706f7aa88bfdefa9abb6b18ea8",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/main.tsx",
+      "bytes": 809,
+      "sha256": "cb45d156f04aaf13175d9fbe3767c9f0b9281e727f56915fe3a4b1cd41f57281",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/mock/geneHunterLevels.ts",
+      "bytes": 3655,
+      "sha256": "df81eef3bb8221be451f0c719b1562e3e92ef3a1f150cb5201f1ccfc3d3049d8",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/pages/AboutPage.tsx",
+      "bytes": 3020,
+      "sha256": "c6fbaf48eb45edff1373a4357b5cd2ca10a4a86bd0d6d771547f3e4fa4500ef7",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/pages/DashboardPage.tsx",
+      "bytes": 6483,
+      "sha256": "9adf886475cc5142ebf77699752fa2a84ba47cec3317a59630fff811666497df",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/pages/DatasetPage.tsx",
+      "bytes": 6217,
+      "sha256": "1417797f853bbd01d407035880160fb1282adabf862ab1bcecc8d8cf16683570",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/pages/FeaturesPage.tsx",
+      "bytes": 6879,
+      "sha256": "1b40a909862e4f5d79717afa094df174378c50d36dc3aa6c2e405a29f105b3c5",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/pages/FormalV2Page.tsx",
+      "bytes": 12498,
+      "sha256": "f79edf73f54a50e886c5ee060bf27e88b7bad44733dcaa7ffdd80581d997f0ed",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/pages/FusionPage.tsx",
+      "bytes": 7721,
+      "sha256": "9b1a892bdf8ef287e9cfa46d20515a35f48732b38fc9ae5004f9a2b7ce755bdc",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/pages/LabPage.tsx",
+      "bytes": 18132,
+      "sha256": "32ed84824a9958cdadbb5285e23169ea333375b53b9e2057dbd9801fb996d1f8",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/pages/ModelsPage.tsx",
+      "bytes": 9746,
+      "sha256": "e70c5c700aa4ba92263f3c77c809f86d0fdd4b8cb72d03a602c653d97ea30309",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/pages/PlatformPages.tsx",
+      "bytes": 674,
+      "sha256": "4de1b6011b88ffe6827ca53cf572e30efe4036c5b878b86f87714dd22cf535c6",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/pages/PredictionPage.tsx",
+      "bytes": 6211,
+      "sha256": "b830880f9b7316b850f24a589bd7530c965ac7feec6751fc26719a11b3b91bef",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/pages/RobustnessPage.tsx",
+      "bytes": 15478,
+      "sha256": "65dc84633895b2ead5ecf77615ab89ba298fcf4f54f7a817f375a7056eeba0df",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/pages/workspace/ComparisonPage.tsx",
+      "bytes": 6871,
+      "sha256": "50763fe0a1fde532a26e12d7fe4b81df9bcad5135c5b3ab7941f0c9c675e8801",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/pages/workspace/DatasetsPage.tsx",
+      "bytes": 9816,
+      "sha256": "23714367e5f8af05cd8d9539082e7223a64a15ab23595812b982393ed28d6b61",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/pages/workspace/ExperimentsPage.tsx",
+      "bytes": 3094,
+      "sha256": "036b67cd3a9e961d5e38370f4145c01821c584cb0fd06a4310e9e1fcbf9cee49",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/pages/workspace/FeaturesPage.tsx",
+      "bytes": 7932,
+      "sha256": "acee236b862a671599545939a73d02435e9408a0add19c652252075b1d7282b4",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/pages/workspace/ModelLabPage.tsx",
+      "bytes": 12779,
+      "sha256": "207d72a1b034be3974423fd6866e14153263170841d4969e70f5916cab7f85bf",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/pages/workspace/MonitoringPage.tsx",
+      "bytes": 8519,
+      "sha256": "809b5bfa00fc84af984d9174f0aba81361abb807fb8eb27ba79a95b4f3e376af",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/pages/workspace/OverviewPage.tsx",
+      "bytes": 5359,
+      "sha256": "73280c78af1a33e9eb2e88f640e04d347c84cd2be23d2a5d7648695dcf680cb6",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/pages/workspace/PredictionPage.tsx",
+      "bytes": 8713,
+      "sha256": "5f8d77321e7e8193ccf8a5cb91fbdd2fbc31fac76884d5e0bc56aa2259f75688",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/pages/workspace/ResearchResourcesPage.tsx",
+      "bytes": 2852,
+      "sha256": "14441cb0113c9d6cff68e5cfd29336a703df6e352467dd837f9697b4f5e237f3",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/pages/workspace/SettingsPage.tsx",
+      "bytes": 2714,
+      "sha256": "1b5d53ebe76372849a48ec345505e1a236e5c47b5c08685b65b89f1be3f5396c",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/styles/bio-theme.less",
+      "bytes": 51397,
+      "sha256": "879285bd30f07f10551aa98b4f51e6cfce30b91b31f5215e10514152203a15b8",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/styles/formal-v2.less",
+      "bytes": 2096,
+      "sha256": "084f59360eacc55f3a04df8ab1f314318846f226461cf718834eef7fd14fef43",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/styles/global.less",
+      "bytes": 31926,
+      "sha256": "585b0d07678c71398f3fa18166c626018edf4cf5b184ed6e1680c34ca7c30eba",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/styles/research-dashboard.less",
+      "bytes": 27244,
+      "sha256": "00a6eba593cfd62607b103dcbf3125b02f56c102ae52237d17fa7132d120ed6a",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/styles/robustness.less",
+      "bytes": 3129,
+      "sha256": "d05408a17519d3818a24c68f13d21b23a019a1b385c06e806a5327d0bba3ca07",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/styles/visual-refinement.less",
+      "bytes": 17609,
+      "sha256": "f79d2647785ca96b1dbb199224926bf9cc69a904f4f75bc26ca31e5472a1cff5",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/types/api.ts",
+      "bytes": 3889,
+      "sha256": "d711a829cac3979e304a3214cc6429ad5dbeaa6a0c2b5441eb61cbc2dcd151ce",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/types/lab.ts",
+      "bytes": 1580,
+      "sha256": "adb98af5f697c7a01ff055871e009491bad14a7d032b94daf980c2a3bbaf6fc3",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/utils/dashboard.ts",
+      "bytes": 1392,
+      "sha256": "6bd1cd0ffbffac4c05da70fbb693a634d5acdb1c715603b2948d640bd033c8d0",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/utils/experiment.ts",
+      "bytes": 2670,
+      "sha256": "e6f52c00a7002d2442c16c93e67f8334b113b01aa1f8eb41f7e1440860944bfe",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/utils/platform.ts",
+      "bytes": 1490,
+      "sha256": "8dce4f391632e78131a8c06f380031c25b2bb9bdafc039dde46ed15d3ae06f36",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/utils/predictionCsv.ts",
+      "bytes": 2581,
+      "sha256": "2ad2c209f6079809bc86d4cbaa4f3bff7a14bae432af55b66bef9d13e9961998",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/utils/presentation.ts",
+      "bytes": 220,
+      "sha256": "09348df2bc366c9149b4eacdc6c2d763339882d06ef754405c7d9509742be1d2",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/utils/taskStages.ts",
+      "bytes": 1048,
+      "sha256": "f8296876513fc348b70a59a54e872e8b3b993474dcf2a121df186d8b0df9258a",
+      "symbols": []
+    },
+    {
+      "path": "frontend/src/vite-env.d.ts",
+      "bytes": 160,
+      "sha256": "ca8fa22b19b0855fb2f6759803e6acb3cc8fe8a47df2179d054775157a113986",
+      "symbols": []
+    },
+    {
+      "path": "full_feature_ablation.py",
+      "bytes": 15034,
+      "sha256": "5ddba95063c7313cc842000a68760c141ae6b683340603ff35d42a4d2fbc657a",
+      "symbols": [
+        {
+          "name": "hardware",
+          "kind": "FunctionDef",
+          "line": 32
+        },
+        {
+          "name": "log",
+          "kind": "FunctionDef",
+          "line": 47
+        },
+        {
+          "name": "fit_with_cache",
+          "kind": "FunctionDef",
+          "line": 54
+        },
+        {
+          "name": "run_experiment",
+          "kind": "FunctionDef",
+          "line": 60
+        },
+        {
+          "name": "Status",
+          "kind": "ClassDef",
+          "line": 36
+        }
+      ]
+    },
+    {
+      "path": "fusion_analysis.py",
+      "bytes": 28939,
+      "sha256": "31ffc63302c95f007047ef4433631b727bed26cda8bb0609240d2409ad5af7fe",
+      "symbols": [
+        {
+          "name": "contrasts",
+          "kind": "FunctionDef",
+          "line": 20
+        },
+        {
+          "name": "analyze",
+          "kind": "FunctionDef",
+          "line": 34
+        },
+        {
+          "name": "write_index",
+          "kind": "FunctionDef",
+          "line": 218
+        },
+        {
+          "name": "finite",
+          "kind": "FunctionDef",
+          "line": 123
+        }
+      ]
+    },
+    {
+      "path": "fusion_results.py",
+      "bytes": 14421,
+      "sha256": "37c0b56fda3d48feac4f85a9de84ae483a81209b18b1d6c9d9bee0d0d883dfdb",
+      "symbols": [
+        {
+          "name": "statistics",
+          "kind": "FunctionDef",
+          "line": 18
+        },
+        {
+          "name": "aggregate",
+          "kind": "FunctionDef",
+          "line": 25
+        },
+        {
+          "name": "stability_analysis",
+          "kind": "FunctionDef",
+          "line": 127
+        }
+      ]
+    },
+    {
+      "path": "fusion_selection.py",
+      "bytes": 12636,
+      "sha256": "ca25558d28a69fb39899fd827569cc880beddf956ce62383c04e3db59156f2cf",
+      "symbols": [
+        {
+          "name": "Scheme",
+          "kind": "ClassDef",
+          "line": 26
+        },
+        {
+          "name": "schemes",
+          "kind": "FunctionDef",
+          "line": 35
+        },
+        {
+          "name": "choose_features",
+          "kind": "FunctionDef",
+          "line": 51
+        },
+        {
+          "name": "training_digest",
+          "kind": "FunctionDef",
+          "line": 91
+        },
+        {
+          "name": "prepare_scores",
+          "kind": "FunctionDef",
+          "line": 99
+        },
+        {
+          "name": "FusionSelector",
+          "kind": "ClassDef",
+          "line": 121
+        },
+        {
+          "name": "make_pipeline",
+          "kind": "FunctionDef",
+          "line": 155
+        },
+        {
+          "name": "fit_task",
+          "kind": "FunctionDef",
+          "line": 161
+        },
+        {
+          "name": "__init__",
+          "kind": "FunctionDef",
+          "line": 123
+        },
+        {
+          "name": "fit",
+          "kind": "FunctionDef",
+          "line": 127
+        },
+        {
+          "name": "_get_support_mask",
+          "kind": "FunctionDef",
+          "line": 150
+        }
+      ]
+    },
+    {
+      "path": "fusion_visualization.py",
+      "bytes": 10452,
+      "sha256": "80f4e333d5afd27d4e285e86f0d7fbacf5eb5c819dc055dc9ebcf2afca0f8dd3",
+      "symbols": [
+        {
+          "name": "plot_all",
+          "kind": "FunctionDef",
+          "line": 22
+        }
+      ]
+    },
+    {
+      "path": "genescope.py",
+      "bytes": 9833,
+      "sha256": "9a8c0885c9c5191f27fc6becc475963c64f40362f08024abf9b02e90ef39c4e4",
+      "symbols": [
+        {
+          "name": "environment_python",
+          "kind": "FunctionDef",
+          "line": 23
+        },
+        {
+          "name": "execute",
+          "kind": "FunctionDef",
+          "line": 28
+        },
+        {
+          "name": "check_install_path",
+          "kind": "FunctionDef",
+          "line": 33
+        },
+        {
+          "name": "setup",
+          "kind": "FunctionDef",
+          "line": 52
+        },
+        {
+          "name": "dependency_status",
+          "kind": "FunctionDef",
+          "line": 85
+        },
+        {
+          "name": "runtime_python",
+          "kind": "FunctionDef",
+          "line": 106
+        },
+        {
+          "name": "open_when_ready",
+          "kind": "FunctionDef",
+          "line": 116
+        },
+        {
+          "name": "run",
+          "kind": "FunctionDef",
+          "line": 131
+        },
+        {
+          "name": "main",
+          "kind": "FunctionDef",
+          "line": 161
+        }
+      ]
+    },
+    {
+      "path": "hard_voting.py",
+      "bytes": 25162,
+      "sha256": "e946b3d6052150f7403112102daa9e71dac587ff49395b09eaefdfa9a5f6a9b9",
+      "symbols": [
+        {
+          "name": "vote_labels",
+          "kind": "FunctionDef",
+          "line": 42
+        },
+        {
+          "name": "ThreeModelHardVotingClassifier",
+          "kind": "ClassDef",
+          "line": 56
+        },
+        {
+          "name": "fast_scores",
+          "kind": "FunctionDef",
+          "line": 88
+        },
+        {
+          "name": "log",
+          "kind": "FunctionDef",
+          "line": 102
+        },
+        {
+          "name": "latest",
+          "kind": "FunctionDef",
+          "line": 111
+        },
+        {
+          "name": "definitions",
+          "kind": "FunctionDef",
+          "line": 115
+        },
+        {
+          "name": "pipelines_record",
+          "kind": "FunctionDef",
+          "line": 123
+        },
+        {
+          "name": "require",
+          "kind": "FunctionDef",
+          "line": 128
+        },
+        {
+          "name": "check_fit_audit",
+          "kind": "FunctionDef",
+          "line": 133
+        },
+        {
+          "name": "verify_source",
+          "kind": "FunctionDef",
+          "line": 150
+        },
+        {
+          "name": "verify_budget_source",
+          "kind": "FunctionDef",
+          "line": 198
+        },
+        {
+          "name": "execute",
+          "kind": "FunctionDef",
+          "line": 209
+        },
+        {
+          "name": "main",
+          "kind": "FunctionDef",
+          "line": 371
+        },
+        {
+          "name": "__init__",
+          "kind": "FunctionDef",
+          "line": 62
+        },
+        {
+          "name": "fit",
+          "kind": "FunctionDef",
+          "line": 65
+        },
+        {
+          "name": "predict_members",
+          "kind": "FunctionDef",
+          "line": 79
+        },
+        {
+          "name": "predict",
+          "kind": "FunctionDef",
+          "line": 84
+        }
+      ]
+    },
+    {
+      "path": "main.py",
+      "bytes": 8569,
+      "sha256": "9784daba788eb14241dfe4cf278adb4a1fcded265e78e5f7f27431f722fafbdb",
+      "symbols": [
+        {
+          "name": "environment_record",
+          "kind": "FunctionDef",
+          "line": 29
+        },
+        {
+          "name": "run_stage1",
+          "kind": "FunctionDef",
+          "line": 36
+        },
+        {
+          "name": "main",
+          "kind": "FunctionDef",
+          "line": 100
+        }
+      ]
+    },
+    {
+      "path": "README.md",
+      "bytes": 17329,
+      "sha256": "479d134bc8ea9b34ff96b987e16a7072e9c24d1203fe6f7f3bcd919a8c1b5b61",
+      "symbols": []
+    },
+    {
+      "path": "repeated_cv.py",
+      "bytes": 21404,
+      "sha256": "370cbc6e35fe2aa39a3d7645a46d8185a0e259f3abb50660a8e01249cc32bd48",
+      "symbols": [
+        {
+          "name": "descriptive",
+          "kind": "FunctionDef",
+          "line": 25
+        },
+        {
+          "name": "_read_json",
+          "kind": "FunctionDef",
+          "line": 38
+        },
+        {
+          "name": "_parent_baseline",
+          "kind": "FunctionDef",
+          "line": 42
+        },
+        {
+          "name": "permute_development_labels",
+          "kind": "FunctionDef",
+          "line": 60
+        },
+        {
+          "name": "_write_tables",
+          "kind": "FunctionDef",
+          "line": 81
+        },
+        {
+          "name": "_first_round_comparison",
+          "kind": "FunctionDef",
+          "line": 147
+        },
+        {
+          "name": "run_repeated_experiment",
+          "kind": "FunctionDef",
+          "line": 166
+        }
+      ]
+    },
+    {
+      "path": "research_extensions/stable_robust_fs/revision_v2/src/analyze_results.py",
+      "bytes": 21767,
+      "sha256": "d550dc04214f0b6c9cb3b150f1574a5e9e7e4ff80af79da7ba5094099190d014",
+      "symbols": [
+        {
+          "name": "tab",
+          "kind": "FunctionDef",
+          "line": 11
+        },
+        {
+          "name": "main",
+          "kind": "FunctionDef",
+          "line": 18
+        },
+        {
+          "name": "pick",
+          "kind": "FunctionDef",
+          "line": 117
+        }
+      ]
+    },
+    {
+      "path": "research_extensions/stable_robust_fs/revision_v2/src/compile_delivery.py",
+      "bytes": 15033,
+      "sha256": "93c9b4d24eb87d78f609cd6b8965f5e5f3b739a5f7c0b50c3049f424e6118d5f",
+      "symbols": [
+        {
+          "name": "table",
+          "kind": "FunctionDef",
+          "line": 9
+        },
+        {
+          "name": "main",
+          "kind": "FunctionDef",
+          "line": 16
+        }
+      ]
+    },
+    {
+      "path": "research_extensions/stable_robust_fs/revision_v2/src/diagnose_original.py",
+      "bytes": 9112,
+      "sha256": "a39c79ebf01a0c9b76d3ee047ea22674d4b3c2cbaabf1e56fe4a28e684b6e1e3",
+      "symbols": [
+        {
+          "name": "greedy",
+          "kind": "FunctionDef",
+          "line": 12
+        },
+        {
+          "name": "diagnose",
+          "kind": "FunctionDef",
+          "line": 22
+        }
+      ]
+    },
+    {
+      "path": "research_extensions/stable_robust_fs/revision_v2/src/methods.py",
+      "bytes": 6627,
+      "sha256": "3f6ffb237d02bcc523cd4fdc133dbe1d6a15a23947491fa27df903c1d0a6c62c",
+      "symbols": [
+        {
+          "name": "anova_order",
+          "kind": "FunctionDef",
+          "line": 9
+        },
+        {
+          "name": "frequency_k",
+          "kind": "FunctionDef",
+          "line": 18
+        },
+        {
+          "name": "greedy",
+          "kind": "FunctionDef",
+          "line": 26
+        },
+        {
+          "name": "discretize",
+          "kind": "FunctionDef",
+          "line": 37
+        },
+        {
+          "name": "empirical_mi",
+          "kind": "FunctionDef",
+          "line": 44
+        },
+        {
+          "name": "mi_statistics",
+          "kind": "FunctionDef",
+          "line": 53
+        },
+        {
+          "name": "mrmr_greedy",
+          "kind": "FunctionDef",
+          "line": 60
+        },
+        {
+          "name": "RevisedSRGSelector",
+          "kind": "ClassDef",
+          "line": 72
+        },
+        {
+          "name": "__init__",
+          "kind": "FunctionDef",
+          "line": 73
+        },
+        {
+          "name": "fit",
+          "kind": "FunctionDef",
+          "line": 76
+        },
+        {
+          "name": "transform",
+          "kind": "FunctionDef",
+          "line": 92
+        },
+        {
+          "name": "get_support",
+          "kind": "FunctionDef",
+          "line": 96
+        },
+        {
+          "name": "get_feature_names_out",
+          "kind": "FunctionDef",
+          "line": 100
+        }
+      ]
+    },
+    {
+      "path": "research_extensions/stable_robust_fs/revision_v2/src/run_revision.py",
+      "bytes": 15849,
+      "sha256": "c42f2a9a256d8d830b825b1553ffcecf24de74c9a6af3f7d3bd193fd03852df1",
+      "symbols": [
+        {
+          "name": "dump",
+          "kind": "FunctionDef",
+          "line": 21
+        },
+        {
+          "name": "sha",
+          "kind": "FunctionDef",
+          "line": 22
+        },
+        {
+          "name": "peak_working_set",
+          "kind": "FunctionDef",
+          "line": 23
+        },
+        {
+          "name": "metric",
+          "kind": "FunctionDef",
+          "line": 33
+        },
+        {
+          "name": "main",
+          "kind": "FunctionDef",
+          "line": 40
+        },
+        {
+          "name": "Memory",
+          "kind": "ClassDef",
+          "line": 26
+        }
+      ]
+    },
+    {
+      "path": "research_extensions/stable_robust_fs/revision_v2/src/verify_results.py",
+      "bytes": 9102,
+      "sha256": "3d515eff2106a839b53b41345f520a9ea5eeefcc038260b2083da30c781ba3fb",
+      "symbols": [
+        {
+          "name": "digest",
+          "kind": "FunctionDef",
+          "line": 15
+        },
+        {
+          "name": "scores",
+          "kind": "FunctionDef",
+          "line": 19
+        },
+        {
+          "name": "verify",
+          "kind": "FunctionDef",
+          "line": 37
+        },
+        {
+          "name": "confusion",
+          "kind": "FunctionDef",
+          "line": 20
+        },
+        {
+          "name": "macro",
+          "kind": "FunctionDef",
+          "line": 25
+        }
+      ]
+    },
+    {
+      "path": "research_extensions/stable_robust_fs/src/plot.py",
+      "bytes": 5534,
+      "sha256": "b1998fef496e61421c693a24caf3350c57973dcff0d6a0805436393c8dfe7f49",
+      "symbols": [
+        {
+          "name": "save",
+          "kind": "FunctionDef",
+          "line": 12
+        },
+        {
+          "name": "lines",
+          "kind": "FunctionDef",
+          "line": 15
+        },
+        {
+          "name": "main",
+          "kind": "FunctionDef",
+          "line": 18
+        }
+      ]
+    },
+    {
+      "path": "research_extensions/stable_robust_fs/src/run.py",
+      "bytes": 10870,
+      "sha256": "df4006e0da59c9c197f6683a2866eb681cfdde8c7aa00e0479981ff45b44f8ed",
+      "symbols": [
+        {
+          "name": "dump",
+          "kind": "FunctionDef",
+          "line": 22
+        },
+        {
+          "name": "sha",
+          "kind": "FunctionDef",
+          "line": 23
+        },
+        {
+          "name": "greedy",
+          "kind": "FunctionDef",
+          "line": 24
+        },
+        {
+          "name": "main",
+          "kind": "FunctionDef",
+          "line": 31
+        }
+      ]
+    },
+    {
+      "path": "research_extensions/stable_robust_fs/src/selector.py",
+      "bytes": 5021,
+      "sha256": "23bc18bea0b3aaaeab533fe74ddd0f642ce07e54a20613a85d3446776af0e136",
+      "symbols": [
+        {
+          "name": "rank_score",
+          "kind": "FunctionDef",
+          "line": 10
+        },
+        {
+          "name": "SRGSelector",
+          "kind": "ClassDef",
+          "line": 17
+        },
+        {
+          "name": "__init__",
+          "kind": "FunctionDef",
+          "line": 18
+        },
+        {
+          "name": "fit",
+          "kind": "FunctionDef",
+          "line": 24
+        },
+        {
+          "name": "transform",
+          "kind": "FunctionDef",
+          "line": 74
+        },
+        {
+          "name": "get_support",
+          "kind": "FunctionDef",
+          "line": 80
+        },
+        {
+          "name": "get_feature_names_out",
+          "kind": "FunctionDef",
+          "line": 85
+        }
+      ]
+    },
+    {
+      "path": "research_extensions/stable_robust_fs/src/snapshot.py",
+      "bytes": 1952,
+      "sha256": "1fe283bbe549bd3ebcd53fe491e45caa9d81f3347529afacda98733996537e71",
+      "symbols": []
+    },
+    {
+      "path": "research_extensions/stable_robust_fs/src/summarize.py",
+      "bytes": 8373,
+      "sha256": "ba7354d2bb5a40b3ca8c794aee5cd39041c2690ed3505da8696f7d0deb25ca1c",
+      "symbols": [
+        {
+          "name": "table",
+          "kind": "FunctionDef",
+          "line": 7
+        },
+        {
+          "name": "main",
+          "kind": "FunctionDef",
+          "line": 9
+        }
+      ]
+    },
+    {
+      "path": "research_extensions/stable_robust_fs/src/verify.py",
+      "bytes": 3295,
+      "sha256": "a1ecda7401f4d79f9bed8247915b5bcfcc3aeb68d613445fd1ac6159de5fff9e",
+      "symbols": [
+        {
+          "name": "main",
+          "kind": "FunctionDef",
+          "line": 8
+        }
+      ]
+    },
+    {
+      "path": "stability.py",
+      "bytes": 3816,
+      "sha256": "630a212521e951d536881fc953f559f32f6e58939fcc9d2ebf1df3f05343e08b",
+      "symbols": [
+        {
+          "name": "make_subsample_indices",
+          "kind": "FunctionDef",
+          "line": 19
+        },
+        {
+          "name": "rank_subsample_features",
+          "kind": "FunctionDef",
+          "line": 26
+        },
+        {
+          "name": "mean_pairwise_jaccard",
+          "kind": "FunctionDef",
+          "line": 53
+        },
+        {
+          "name": "selection_frequencies",
+          "kind": "FunctionDef",
+          "line": 60
+        }
+      ]
+    },
+    {
+      "path": "top50_comparison.py",
+      "bytes": 17864,
+      "sha256": "d3cd00a1c4b450ab3552554f2031e4f0c7950433a9441e0a3b68cae43e9276db",
+      "symbols": [
+        {
+          "name": "read_json",
+          "kind": "FunctionDef",
+          "line": 34
+        },
+        {
+          "name": "build_comparison_pipelines",
+          "kind": "FunctionDef",
+          "line": 38
+        },
+        {
+          "name": "training_statistics",
+          "kind": "FunctionDef",
+          "line": 45
+        },
+        {
+          "name": "confirm_baseline",
+          "kind": "FunctionDef",
+          "line": 63
+        },
+        {
+          "name": "fit_one",
+          "kind": "FunctionDef",
+          "line": 87
+        },
+        {
+          "name": "run",
+          "kind": "FunctionDef",
+          "line": 183
+        },
+        {
+          "name": "report",
+          "kind": "FunctionDef",
+          "line": 206
+        },
+        {
+          "name": "checkpoint",
+          "kind": "FunctionDef",
+          "line": 213
+        }
+      ]
+    },
+    {
+      "path": "top50_results.py",
+      "bytes": 22536,
+      "sha256": "00a4440174e4badd0dc2020c7db84de1cecc493020b33a931ef1ec3408b4c6a4",
+      "symbols": [
+        {
+          "name": "save",
+          "kind": "FunctionDef",
+          "line": 18
+        },
+        {
+          "name": "summarize_results",
+          "kind": "FunctionDef",
+          "line": 22
+        },
+        {
+          "name": "write_report",
+          "kind": "FunctionDef",
+          "line": 188
+        },
+        {
+          "name": "per_class",
+          "kind": "FunctionDef",
+          "line": 33
+        }
+      ]
+    },
+    {
+      "path": "top50_visualization.py",
+      "bytes": 7558,
+      "sha256": "3f33125740eda6472c580607ae32d434a6db44d0b77e969aca0c5ac16efa2dc8",
+      "symbols": [
+        {
+          "name": "_distribution",
+          "kind": "FunctionDef",
+          "line": 16
+        },
+        {
+          "name": "plot_all",
+          "kind": "FunctionDef",
+          "line": 34
+        }
+      ]
+    },
+    {
+      "path": "variance_topk.py",
+      "bytes": 1955,
+      "sha256": "b7063f3aa45b6ee7ef7046ee587305d5117f79a677f944b2a0215cccf4608a37",
+      "symbols": [
+        {
+          "name": "VarianceTopK",
+          "kind": "ClassDef",
+          "line": 11
+        },
+        {
+          "name": "__init__",
+          "kind": "FunctionDef",
+          "line": 18
+        },
+        {
+          "name": "fit",
+          "kind": "FunctionDef",
+          "line": 21
+        },
+        {
+          "name": "_get_support_mask",
+          "kind": "FunctionDef",
+          "line": 40
+        }
+      ]
+    },
+    {
+      "path": "verify_development_heatmaps.py",
+      "bytes": 11116,
+      "sha256": "b5f1c005648979f31597a4de888322c91d2f335587472b1ff0ec538509544d75",
+      "symbols": [
+        {
+          "name": "verify",
+          "kind": "FunctionDef",
+          "line": 20
+        },
+        {
+          "name": "check",
+          "kind": "FunctionDef",
+          "line": 24
+        },
+        {
+          "name": "close",
+          "kind": "FunctionDef",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "path": "verify_dynamic_arbitration.py",
+      "bytes": 12108,
+      "sha256": "4f276811dceb7d1fc7b143899392461fe4a6f9c9b4c8af770265a5167babbab6",
+      "symbols": [
+        {
+          "name": "_check",
+          "kind": "FunctionDef",
+          "line": 20
+        },
+        {
+          "name": "verify_run",
+          "kind": "FunctionDef",
+          "line": 25
+        }
+      ]
+    },
+    {
+      "path": "verify_feature_fusion.py",
+      "bytes": 13148,
+      "sha256": "6e5d3f34ada254918638be0086d1a8d4dd1fa2e60365e380e4ca2d4a844a7548",
+      "symbols": [
+        {
+          "name": "scores",
+          "kind": "FunctionDef",
+          "line": 20
+        },
+        {
+          "name": "reference_selection",
+          "kind": "FunctionDef",
+          "line": 35
+        },
+        {
+          "name": "verify",
+          "kind": "FunctionDef",
+          "line": 68
+        },
+        {
+          "name": "check",
+          "kind": "FunctionDef",
+          "line": 70
+        }
+      ]
+    },
+    {
+      "path": "verify_full_feature_ablation.py",
+      "bytes": 11299,
+      "sha256": "b9fa7d64f38d6d7f46bbe27e3015e11ff2d2f6f1245ae8e2012503dea2d959f0",
+      "symbols": [
+        {
+          "name": "verify",
+          "kind": "FunctionDef",
+          "line": 21
+        },
+        {
+          "name": "check",
+          "kind": "FunctionDef",
+          "line": 23
+        }
+      ]
+    },
+    {
+      "path": "verify_hard_voting.py",
+      "bytes": 12724,
+      "sha256": "91601df3ae66f67b59a34a994cf29da491ac8014a4e220ac29dbbf1dc94a5b0b",
+      "symbols": [
+        {
+          "name": "verify",
+          "kind": "FunctionDef",
+          "line": 20
+        },
+        {
+          "name": "check",
+          "kind": "FunctionDef",
+          "line": 25
+        },
+        {
+          "name": "close",
+          "kind": "FunctionDef",
+          "line": 31
+        },
+        {
+          "name": "independent_scores",
+          "kind": "FunctionDef",
+          "line": 34
+        }
+      ]
+    },
+    {
+      "path": "verify_repeated_cv.py",
+      "bytes": 13496,
+      "sha256": "87465a19474b0640cc6503e97dad6ffb9dd4c90cb0488afcd0124020dea120ac",
+      "symbols": [
+        {
+          "name": "verify",
+          "kind": "FunctionDef",
+          "line": 21
+        },
+        {
+          "name": "check",
+          "kind": "FunctionDef",
+          "line": 26
+        },
+        {
+          "name": "close",
+          "kind": "FunctionDef",
+          "line": 31
+        }
+      ]
+    },
+    {
+      "path": "verify_stage1.py",
+      "bytes": 8271,
+      "sha256": "b46a341b97cc4707c0a3bb0f03f50682bdc99f4059ee30209a7a637a27f96ee7",
+      "symbols": [
+        {
+          "name": "main",
+          "kind": "FunctionDef",
+          "line": 24
+        },
+        {
+          "name": "check",
+          "kind": "FunctionDef",
+          "line": 34
+        }
+      ]
+    },
+    {
+      "path": "verify_top50_comparison.py",
+      "bytes": 15379,
+      "sha256": "89d018d523cd48a022900fee96e97f78862b3553ead7a1a3cf2ab71ff8563ada",
+      "symbols": [
+        {
+          "name": "verify",
+          "kind": "FunctionDef",
+          "line": 22
+        },
+        {
+          "name": "check",
+          "kind": "FunctionDef",
+          "line": 27
+        },
+        {
+          "name": "close",
+          "kind": "FunctionDef",
+          "line": 32
+        }
+      ]
+    },
+    {
+      "path": "visualization.py",
+      "bytes": 9604,
+      "sha256": "75c7e3cdd4f126e6311073fecc9f7d995440cccde80dfe4f7d45b6fe5326b8bf",
+      "symbols": [
+        {
+          "name": "configure_fonts",
+          "kind": "FunctionDef",
+          "line": 15
+        },
+        {
+          "name": "_save",
+          "kind": "FunctionDef",
+          "line": 29
+        },
+        {
+          "name": "plot_baseline_cv",
+          "kind": "FunctionDef",
+          "line": 36
+        },
+        {
+          "name": "plot_development_confusion",
+          "kind": "FunctionDef",
+          "line": 59
+        },
+        {
+          "name": "plot_repeated_cv",
+          "kind": "FunctionDef",
+          "line": 76
+        },
+        {
+          "name": "plot_k_performance",
+          "kind": "FunctionDef",
+          "line": 119
+        },
+        {
+          "name": "plot_stability_curve",
+          "kind": "FunctionDef",
+          "line": 137
+        },
+        {
+          "name": "plot_performance_stability",
+          "kind": "FunctionDef",
+          "line": 151
+        }
+      ]
+    }
+  ]
+}

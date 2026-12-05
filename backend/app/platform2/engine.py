@@ -88,7 +88,12 @@ def pipeline(config, algorithm):
         'logistic_regression':lambda:LogisticRegression(C=config.c, max_iter=5000, random_state=config.seed),
         'random_forest':lambda:RandomForestClassifier(n_estimators=config.n_estimators, max_depth=config.max_depth, n_jobs=1, random_state=config.seed),
         'rbf_svm':lambda:SVC(C=config.c, gamma=config.gamma, kernel='rbf', probability=False, cache_size=128, random_state=config.seed)}
-    steps = [] if config.selection == 'none' else [('select',FoldSelector(config.selection,config.k,config.seed))]
+    if config.selection in {'srg', 'srg_v2', 'mrmr'}:
+        from backend.app.agent.selectors import ResearchSelector
+        selector = ResearchSelector(config.selection, config.k, config.seed)
+    else:
+        selector = FoldSelector(config.selection,config.k,config.seed)
+    steps = [] if config.selection == 'none' else [('select',selector)]
     if algorithm != 'random_forest':
         steps.append(('scale', StandardScaler()))
     return Pipeline([*steps, ('model',classifiers[algorithm]())])
@@ -120,6 +125,7 @@ def train(dataset, config, directory, publish, registry_root):
     atomic_json(directory/'split_indices.json', [{'repeat':r,'fold':f,'train':tr.tolist(),'validation':va.tolist()} for r,f,tr,va in indices])
     split_sha=digest(directory/'split_indices.json')
     folds, results, models=[],[],[]
+    selection_sets=[]
     labels=sorted(set(dataset.y))
     for algorithm in config.algorithms:
         selections=[]
@@ -135,6 +141,8 @@ def train(dataset, config, directory, publish, registry_root):
             selector=model.named_steps.get('select')
             support=selector.get_support() if selector else np.ones(dataset.X.shape[1],dtype=bool)
             selections.append(set(np.flatnonzero(support).tolist()))
+            selection_sets.append({'algorithm':algorithm,'repeat':repeat,'fold':fold,'indices':np.flatnonzero(support).tolist()})
+            atomic_json(directory/'selection_sets.json',selection_sets)
             # Saved fit audit binds preprocessing to each training fold.
             scaler=model.named_steps.get('scale')
             if scaler is not None and int(scaler.n_samples_seen_) != len(train_idx):
@@ -144,6 +152,10 @@ def train(dataset, config, directory, publish, registry_root):
                  'fit_seconds':seconds,'n_features':int(support.sum()),'train_samples':len(train_idx),'validation_samples':len(valid_idx),
                  'scaler_samples_seen':int(scaler.n_samples_seen_) if scaler is not None else None,'group_overlap':0}
             folds.append(row)
+            if config.selection != 'none' and support.sum() <= 500:
+                corr=np.atleast_2d(np.corrcoef(dataset.X[train_idx][:,support],rowvar=False))
+                pairs=np.abs(corr[np.triu_indices(int(support.sum()),1)])
+                row['mean_abs_correlation']=float(np.mean(pairs)) if len(pairs) else 0.
             per_truth.extend(dataset.y[valid_idx]); per_pred.extend(predicted)
             atomic_json(directory/'folds.json', folds)
             publish(folds=folds,completed_folds=len(folds),progress=round(90*len(folds)/(len(indices)*len(config.algorithms)),2))
@@ -159,6 +171,8 @@ def train(dataset, config, directory, publish, registry_root):
                 'jaccard_mean':float(np.mean(jaccard)) if jaccard else None,
                 'selection_frequency':[{'feature':dataset.feature_names[i],'count':int(counts[i]),'frequency':float(counts[i]/len(indices))} for i in np.argsort(-counts,kind='stable') if counts[i]>0],
                 'statistics_scope':'折均值±样本标准差，仅描述性统计；重复CV的折相关，不作独立显著性检验'}
+        red=[v['mean_abs_correlation'] for v in folds if v['algorithm']==algorithm and 'mean_abs_correlation' in v]
+        result['mean_abs_correlation']=float(np.mean(red)) if red else None
         publish(current_stage=f'{ALGORITHMS[algorithm]}：CV完成，拟合独立注册模型')
         fitted=pipeline(config,algorithm)
         with threadpool_limits(limits=1):

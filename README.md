@@ -1,4 +1,54 @@
-# GeneScope 2.0
+# GeneScope 3.0 — Autonomous Bioinformatics Research Agent
+
+自然语言科研目标 → 结构化计划 → 真实工具 → 开发集实验 → 反馈调整 → 可追溯科研报告。
+
+默认首页为浅色三栏 Agent 工作台。保留数据集中心、实验工作台、模型预测、科研档案、账户和基因猎手，原平台总览位于 `/overview`。
+
+## 本地启动
+
+```powershell
+python genescope.py setup
+.\start_agent.cmd
+```
+
+Linux/macOS：`sh start_agent.sh`。默认访问 http://127.0.0.1:8787 。已有运行环境与前端成品时直接启动。数据需从合法官方来源另行导入，首次安装不会生成模拟科研结果。
+
+## 3.0 已实现
+
+- Agent 主控、任务理解、结构化工具选择、结果评价、自适应计划、科研记忆、证据与报告模块。
+- 18 个严格参数工具，复用原受监督计算进程、四数据集、四分类器和折内验证。
+- ANOVA、Variance、线性系数、SRG 原版/修订版、经验互信息 MID mRMR；真实训练侧冗余、验证侧噪声和缺失扰动。
+- 性能/特征/稳定性/冗余/鲁棒性约束，实验次数、时间、工具调用和拟合预算；暂停、恢复、取消和历史计划。
+- SQLite 会话/项目记忆、按数据版本/配置/源码摘要复用实验、SHA-256 证据、Markdown 报告和 ZIP 工件。
+- SSE 真实事件、流式模型决策、实时工具/折状态、ECharts 对比、表达热图、报告预览下载与上下文追问。
+
+## 模型配置
+
+后端支持 OpenAI-compatible `/chat/completions` 流式函数调用。设置 `GENESCOPE_AGENT_PROVIDER=openai`、`GENESCOPE_AGENT_BASE_URL`、`GENESCOPE_AGENT_MODEL`、`GENESCOPE_AGENT_API_KEY`，见 [环境示例](config/agent.env.example)。密钥只放本机环境或服务密钥管理。
+
+未配置模型时明确使用 `adaptive-policy (无LLM)`，支持离线真实实验和固定工作流对照。本次交付经用户确认先完成离线真实实验与模型接口契约测试，供应商 LLM 联调待后续配置。
+
+## 工程交付与使用
+
+|内容|入口|
+|---|---|
+|仓库审查与能力映射|[REPOSITORY_AUDIT](docs/agent3/REPOSITORY_AUDIT.md)|
+|系统架构与生命周期|[ARCHITECTURE](docs/agent3/ARCHITECTURE.md)|
+|Tool Registry|[TOOLS](docs/agent3/TOOLS.md) · [JSON Schema](docs/agent3/tool-registry.json)|
+|Agent API|[API](docs/agent3/API.md)|
+|数据库迁移/环境/更新|[DEPLOYMENT](docs/agent3/DEPLOYMENT.md)|
+|科研与教学指南|[USER_GUIDE](docs/agent3/USER_GUIDE.md)|
+|测试和真实运行记录|[VALIDATION](docs/agent3/VALIDATION.md) · [真实场景](reports/agent3/acceptance.json)|
+|完整任务演示|[实际录屏](reports/agent3/GeneScope3_demo.webm)|
+|服务器更新 ZIP|[GeneScope3_Agent_20261205.zip](server_updates/GeneScope3_Agent_20261205.zip) · [SHA-256](server_updates/GeneScope3_Agent_20261205.zip.sha256)|
+
+![GeneScope 3.0 工作台](docs/screenshots/genescope3-workbench.png)
+
+自动搜索仅用开发集内部验证，不读取 PANCAN 161 例保留值。搜索后的最优分数仍需冻结方案后的独立评价；不能据此作临床结论。本版是本机单用户科研工作区，沿用现有回环写保护与网关部署边界。
+
+---
+
+## 2.x 原平台说明与历史记录
 
 **面向科研与教学，把基因表达数据、机器学习实验、结果解释与互动学习连成完整流程。**
 

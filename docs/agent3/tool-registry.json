@@ -1,0 +1,502 @@
+{
+  "tools": [
+    {
+      "name": "list_datasets",
+      "description": "列出真实数据集及导入状态",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {},
+        "title": "Empty",
+        "type": "object"
+      }
+    },
+    {
+      "name": "inspect_dataset",
+      "description": "读取版本、来源、标签和验证协议",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "dataset_id": {
+            "enum": [
+              "pancan",
+              "gse4290",
+              "gse44076",
+              "gse45827"
+            ],
+            "title": "Dataset Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "dataset_id"
+        ],
+        "title": "DatasetArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "import_dataset",
+      "description": "通过已有适配器导入本地官方数据或下载 GEO 矩阵",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "dataset_id": {
+            "enum": [
+              "pancan",
+              "gse4290",
+              "gse44076",
+              "gse45827"
+            ],
+            "title": "Dataset Id",
+            "type": "string"
+          },
+          "download": {
+            "default": false,
+            "title": "Download",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "dataset_id"
+        ],
+        "title": "ImportArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "analyze_data_quality",
+      "description": "核验表达矩阵摘要并返回真实质量统计",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "dataset_id": {
+            "enum": [
+              "pancan",
+              "gse4290",
+              "gse44076",
+              "gse45827"
+            ],
+            "title": "Dataset Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "dataset_id"
+        ],
+        "title": "DatasetArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "analyze_gene_expression",
+      "description": "生成开发集高方差表达热图，仅用于探索",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "dataset_id": {
+            "enum": [
+              "pancan",
+              "gse4290",
+              "gse44076",
+              "gse45827"
+            ],
+            "title": "Dataset Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "dataset_id"
+        ],
+        "title": "DatasetArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "select_features",
+      "description": "执行开发集探索性选择；验证性能应使用 create_experiment",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "dataset_id": {
+            "enum": [
+              "pancan",
+              "gse4290",
+              "gse44076",
+              "gse45827"
+            ],
+            "title": "Dataset Id",
+            "type": "string"
+          },
+          "selection": {
+            "default": "anova",
+            "enum": [
+              "anova",
+              "variance",
+              "coefficient",
+              "srg",
+              "srg_v2",
+              "mrmr"
+            ],
+            "title": "Selection",
+            "type": "string"
+          },
+          "k": {
+            "default": 50,
+            "maximum": 500,
+            "minimum": 1,
+            "title": "K",
+            "type": "integer"
+          },
+          "seed": {
+            "default": 42,
+            "maximum": 2147483647,
+            "minimum": 0,
+            "title": "Seed",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "dataset_id"
+        ],
+        "title": "SelectArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "create_experiment",
+      "description": "创建并等待真实开发集CV实验；参数受任务预算和固定数据版本约束",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "dataset_id": {
+            "enum": [
+              "pancan",
+              "gse4290",
+              "gse44076",
+              "gse45827"
+            ],
+            "title": "Dataset Id",
+            "type": "string"
+          },
+          "algorithms": {
+            "default": [
+              "linear_svc"
+            ],
+            "items": {
+              "enum": [
+                "linear_svc",
+                "logistic_regression",
+                "random_forest",
+                "rbf_svm"
+              ],
+              "type": "string"
+            },
+            "maxItems": 4,
+            "minItems": 1,
+            "title": "Algorithms",
+            "type": "array"
+          },
+          "selection": {
+            "default": "anova",
+            "enum": [
+              "anova",
+              "variance",
+              "coefficient",
+              "srg",
+              "srg_v2",
+              "mrmr"
+            ],
+            "title": "Selection",
+            "type": "string"
+          },
+          "k": {
+            "default": 50,
+            "maximum": 500,
+            "minimum": 1,
+            "title": "K",
+            "type": "integer"
+          },
+          "folds": {
+            "default": 5,
+            "maximum": 10,
+            "minimum": 2,
+            "title": "Folds",
+            "type": "integer"
+          },
+          "seed": {
+            "default": 42,
+            "maximum": 2147483647,
+            "minimum": 0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "repeats": {
+            "default": 1,
+            "maximum": 5,
+            "minimum": 1,
+            "title": "Repeats",
+            "type": "integer"
+          },
+          "c": {
+            "default": 1.0,
+            "maximum": 100,
+            "minimum": 0.001,
+            "title": "C",
+            "type": "number"
+          },
+          "gamma": {
+            "default": "scale",
+            "enum": [
+              "scale",
+              "auto"
+            ],
+            "title": "Gamma",
+            "type": "string"
+          },
+          "n_estimators": {
+            "default": 100,
+            "maximum": 300,
+            "minimum": 10,
+            "title": "N Estimators",
+            "type": "integer"
+          },
+          "max_depth": {
+            "anyOf": [
+              {
+                "maximum": 30,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": 10,
+            "title": "Max Depth"
+          }
+        },
+        "required": [
+          "dataset_id"
+        ],
+        "title": "ExperimentArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_experiment_status",
+      "description": "读取真实实验任务状态",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "experiment_id": {
+            "pattern": "^[a-f0-9]{32}$",
+            "title": "Experiment Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "experiment_id"
+        ],
+        "title": "TaskArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_experiment_results",
+      "description": "读取已完成实验的真实结果及工件",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "experiment_id": {
+            "pattern": "^[a-f0-9]{32}$",
+            "title": "Experiment Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "experiment_id"
+        ],
+        "title": "TaskArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "compare_experiments",
+      "description": "比较同数据版本、同CV协议的实验",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "experiment_ids": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 12,
+            "minItems": 1,
+            "title": "Experiment Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "experiment_ids"
+        ],
+        "title": "CompareArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "analyze_feature_stability",
+      "description": "返回CV训练折名单频率与Jaccard；折相关，描述性统计",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "experiment_id": {
+            "pattern": "^[a-f0-9]{32}$",
+            "title": "Experiment Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "experiment_id"
+        ],
+        "title": "TaskArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "analyze_feature_redundancy",
+      "description": "读取各CV训练折选中特征平均绝对Pearson相关",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "experiment_id": {
+            "pattern": "^[a-f0-9]{32}$",
+            "title": "Experiment Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "experiment_id"
+        ],
+        "title": "TaskArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "evaluate_robustness",
+      "description": "相同CV折重新拟合并执行验证侧噪声与缺失扰动",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "experiment_id": {
+            "pattern": "^[a-f0-9]{32}$",
+            "title": "Experiment Id",
+            "type": "string"
+          },
+          "strengths": {
+            "default": [
+              0.05,
+              0.1,
+              0.2
+            ],
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 5,
+            "minItems": 1,
+            "title": "Strengths",
+            "type": "array"
+          }
+        },
+        "required": [
+          "experiment_id"
+        ],
+        "title": "RobustnessArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "list_registered_models",
+      "description": "读取可信注册模型",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {},
+        "title": "Empty",
+        "type": "object"
+      }
+    },
+    {
+      "name": "predict_sample",
+      "description": "用可信模型预测同尺度完整特征的单样本CSV",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "dataset_id": {
+            "enum": [
+              "pancan",
+              "gse4290",
+              "gse44076",
+              "gse45827"
+            ],
+            "title": "Dataset Id",
+            "type": "string"
+          },
+          "model_id": {
+            "pattern": "^[a-f0-9]{32}$",
+            "title": "Model Id",
+            "type": "string"
+          },
+          "csv": {
+            "maxLength": 5242880,
+            "minLength": 3,
+            "title": "Csv",
+            "type": "string"
+          }
+        },
+        "required": [
+          "dataset_id",
+          "model_id",
+          "csv"
+        ],
+        "title": "PredictArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "search_research_archive",
+      "description": "搜索当前项目历史任务与开发实验",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "default": "",
+            "maxLength": 100,
+            "title": "Query",
+            "type": "string"
+          }
+        },
+        "title": "SearchArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "generate_research_report",
+      "description": "生成带真实实验与工件摘要引用的Markdown报告",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {},
+        "title": "Empty",
+        "type": "object"
+      }
+    },
+    {
+      "name": "export_research_artifacts",
+      "description": "导出绑定工件和SHA-256清单ZIP",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {},
+        "title": "Empty",
+        "type": "object"
+      }
+    }
+  ]
+}

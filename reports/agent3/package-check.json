@@ -1,0 +1,15 @@
+{
+  "unsafe_paths": false,
+  "source_matrices_included": false,
+  "fresh_install_smoke": {
+    "version": "3.0.0",
+    "datasets_pending": 4,
+    "tools": 18,
+    "openapi_paths": 64,
+    "integrity": {
+      "bundle": true,
+      "version": "3.0.0"
+    }
+  },
+  "zip_entries_sha256_verified": true
+}

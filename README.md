@@ -24,9 +24,9 @@ Linux/macOS：`sh start_agent.sh`。默认访问 http://127.0.0.1:8787 。已有
 
 ## 模型配置
 
-后端支持 OpenAI-compatible `/chat/completions` 流式函数调用。设置 `GENESCOPE_AGENT_PROVIDER=openai`、`GENESCOPE_AGENT_BASE_URL`、`GENESCOPE_AGENT_MODEL`、`GENESCOPE_AGENT_API_KEY`，见 [环境示例](config/agent.env.example)。密钥只放本机环境或服务密钥管理。
+后端支持 OpenAI-compatible `/chat/completions` 流式函数调用。设置 `GENESCOPE_AGENT_PROVIDER=openai`、`GENESCOPE_AGENT_BASE_URL`、`GENESCOPE_AGENT_MODEL`、`GENESCOPE_AGENT_API_KEY`，见 [环境示例](config/agent.env.example)。密钥只放本机环境、项目根目录未跟踪的 `.env.agent.local` 或服务密钥管理。
 
-未配置模型时明确使用 `adaptive-policy (无LLM)`，支持离线真实实验和固定工作流对照。本次交付经用户确认先完成离线真实实验与模型接口契约测试，供应商 LLM 联调待后续配置。
+未配置模型时明确使用 `adaptive-policy (无LLM)`，支持离线真实实验和固定工作流对照。已完成 DeepSeek `deepseek-flash` 真实流式工具调用及完整科研任务联调：6 次工具调用、1 次真实实验、报告和工件均完成，见 [联调记录](reports/agent3/deepseek-live.json)。
 
 ## 工程交付与使用
 

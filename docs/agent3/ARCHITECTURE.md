@@ -67,8 +67,10 @@ SQLite schema v1 位于 `research_memory/research.sqlite3`，包含 sessions、m
 
 ## 模型与部署范围
 
-`GENESCOPE_AGENT_PROVIDER=openai` 启用 OpenAI-compatible 流式函数调用。未配置模型时为明确标注的 `adaptive-policy (无LLM)`。模型只接收任务约束、数据集元数据和有界工具摘要；表达热图、完整选择频率与原矩阵保留在本地。密钥从不写入前端、科研记忆或报告。
+`GENESCOPE_AGENT_PROVIDER=openai` 启用 OpenAI-compatible 流式函数调用。未配置模型时为明确标注的 `adaptive-policy (无LLM)`。模型只接收任务约束、数据集元数据和有界工具摘要；表达热图、完整选择频率与原矩阵保留在本地。密钥从环境变量或 Git 忽略的 `.env.agent.local` 读取，从不写入前端、科研记忆或报告；环境变量优先。
 
 沿用原本机研究工具的信任边界：写 API 只接受回环客户端和明确来源。账户功能继续可用；科研任务按本机项目/会话分组，尚未实现账户级多租户隔离。公网部署需保留网关认证和来源限制，不可把本机写权限直接放开。
 
 2026-12-05 交付范围经用户确认：代码、离线真实实验验收和模型接口契约测试；实际供应商 LLM 联调在之后配置服务时进行。
+
+后续联调：2026-12-05 用户提供 DeepSeek 测试凭据后，`deepseek-flash` 真实流式工具调用、一次真实开发集分类实验和报告工件导出均通过。原离线记录仍保留其无 LLM 标签，新增记录见 `reports/agent3/deepseek-live.json`。

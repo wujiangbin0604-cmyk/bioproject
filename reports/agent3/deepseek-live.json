@@ -1,0 +1,150 @@
+{
+  "at": "2026-12-05T03:19:59.630176+00:00",
+  "task_id": "c831223ba320403e9380ddf52fd97482",
+  "provider": "openai-compatible",
+  "model": "deepseek-flash",
+  "status": "completed",
+  "error": null,
+  "runtime_seconds": 30.504600300002494,
+  "experiment_count": 1,
+  "tool_calls": [
+    {
+      "name": "inspect_dataset",
+      "status": "completed",
+      "arguments": {
+        "dataset_id": "gse45827"
+      },
+      "error": null
+    },
+    {
+      "name": "analyze_data_quality",
+      "status": "completed",
+      "arguments": {
+        "dataset_id": "gse45827"
+      },
+      "error": null
+    },
+    {
+      "name": "create_experiment",
+      "status": "completed",
+      "arguments": {
+        "dataset_id": "gse45827",
+        "selection": "anova",
+        "k": 20,
+        "algorithms": [
+          "linear_svc"
+        ],
+        "folds": 3,
+        "repeats": 1,
+        "seed": 42
+      },
+      "error": null
+    },
+    {
+      "name": "get_experiment_results",
+      "status": "completed",
+      "arguments": {
+        "experiment_id": "73125337c0f147bcb810d96f287a72da"
+      },
+      "error": null
+    },
+    {
+      "name": "generate_research_report",
+      "status": "completed",
+      "arguments": {},
+      "error": null
+    },
+    {
+      "name": "export_research_artifacts",
+      "status": "completed",
+      "arguments": {},
+      "error": null
+    }
+  ],
+  "experiments": [
+    {
+      "experiment_id": "73125337c0f147bcb810d96f287a72da",
+      "dataset_id": "gse45827",
+      "dataset_version": "214fa88857063900",
+      "configuration": {
+        "dataset_id": "gse45827",
+        "algorithms": [
+          "linear_svc"
+        ],
+        "selection": "anova",
+        "k": 20,
+        "folds": 3,
+        "seed": 42,
+        "repeats": 1,
+        "c": 1.0,
+        "gamma": "scale",
+        "n_estimators": 100,
+        "max_depth": 10
+      },
+      "split_sha256": "77022ce376f7ef7f5f3f0864e49f7c7585df4cb47a37411125414b1b74c03471",
+      "results": [
+        {
+          "algorithm": "linear_svc",
+          "macro_f1": 0.9516801262415298,
+          "macro_f1_std": 0.045954343221087136,
+          "n_features": 20,
+          "jaccard_mean": 0.36507936507936506,
+          "mean_abs_correlation": 0.5788649046375118,
+          "fit_seconds": 0.33295619999989867,
+          "model_id": "58f17cbdb1db48ae9890dc878e26df8a"
+        }
+      ],
+      "reused": false,
+      "fingerprint": "808cf8d091c0aa970a0561af3f4a7a3e0b61172ff984dfd3f123ef6690cb0d93"
+    }
+  ],
+  "evaluation": {
+    "target_met": true,
+    "best": {
+      "algorithm": "linear_svc",
+      "macro_f1": 0.9516801262415298,
+      "macro_f1_std": 0.045954343221087136,
+      "n_features": 20,
+      "jaccard_mean": 0.36507936507936506,
+      "mean_abs_correlation": 0.5788649046375118,
+      "fit_seconds": 0.33295619999989867,
+      "model_id": "58f17cbdb1db48ae9890dc878e26df8a",
+      "experiment_id": "73125337c0f147bcb810d96f287a72da",
+      "checks": {
+        "performance": true,
+        "features": true,
+        "stability": true,
+        "redundancy": true,
+        "robustness": true
+      },
+      "target_met": true,
+      "worst_mean_drop": null
+    },
+    "candidates": [
+      {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.9516801262415298,
+        "macro_f1_std": 0.045954343221087136,
+        "n_features": 20,
+        "jaccard_mean": 0.36507936507936506,
+        "mean_abs_correlation": 0.5788649046375118,
+        "fit_seconds": 0.33295619999989867,
+        "model_id": "58f17cbdb1db48ae9890dc878e26df8a",
+        "experiment_id": "73125337c0f147bcb810d96f287a72da",
+        "checks": {
+          "performance": true,
+          "features": true,
+          "stability": true,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": true,
+        "worst_mean_drop": null
+      }
+    ],
+    "scope": "开发集内部验证；0.005 F1 档内按特征数、冗余和成本排序；无独立保留集分数"
+  },
+  "report": "research_memory/artifacts/c831223ba320403e9380ddf52fd97482/report.md",
+  "evidence_count": 12,
+  "credentials_logged": false
+}

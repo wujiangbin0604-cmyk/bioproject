@@ -24,10 +24,10 @@ def tools(request:Request):
     return {'items':service(request).executor.registry.descriptions()}
 
 @router.get('/capabilities')
-def capabilities():
-    import os
-    mode=os.getenv('GENESCOPE_AGENT_PROVIDER','openai' if os.getenv('GENESCOPE_AGENT_MODEL') else 'adaptive')
-    return {'provider':mode,'model':os.getenv('GENESCOPE_AGENT_MODEL') or None,'llm_configured':bool(os.getenv('GENESCOPE_AGENT_MODEL')),
+def capabilities(request:Request):
+    from .settings import agent_settings
+    config=agent_settings(service(request).project)
+    return {'provider':config['GENESCOPE_AGENT_PROVIDER'],'model':config['GENESCOPE_AGENT_MODEL'] or None,'llm_configured':bool(config['GENESCOPE_AGENT_MODEL']),
             'validation_scope':'development_only','single_user_local':True,'schema_version':1}
 
 @router.post('/tasks',status_code=202)

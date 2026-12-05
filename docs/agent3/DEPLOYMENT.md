@@ -9,7 +9,7 @@ python genescope.py setup
 .\start_agent.cmd --no-browser
 ```
 
-Linux/macOS：`sh start_agent.sh --no-browser`。默认 `http://127.0.0.1:8787`。已有 `.venv-local` 与前端成品时直接启动。双终端开发继续使用原 WEB_DEVELOPMENT.md。模型配置示例在 `config/agent.env.example`；启动脚本继承环境变量，不自动执行 .env 中的命令。
+Linux/macOS：`sh start_agent.sh --no-browser`。默认 `http://127.0.0.1:8787`。已有 `.venv-local` 与前端成品时直接启动。双终端开发继续使用原 WEB_DEVELOPMENT.md。模型配置示例在 `config/agent.env.example`；后端自动读取项目根目录 `.env.agent.local`，显式环境变量优先。文件按纯 KEY=VALUE 读取，不执行命令，也不展开变量。该文件被 Git 和发布打包器排除。
 
 ```powershell
 $env:GENESCOPE_AGENT_PROVIDER='openai'
@@ -19,7 +19,7 @@ $env:GENESCOPE_AGENT_API_KEY='在本机填入密钥'
 .\start_agent.cmd
 ```
 
-供应商须支持 `/chat/completions`、函数工具和 SSE `stream=true`。地址为带 `/v1` 的 API 基址。允许 HTTPS 和本机 HTTP。无密钥本机服务可留空密钥。不能连接时任务明确失败，不回退伪造模型回答。`GENESCOPE_AGENT_PROVIDER=adaptive` 显式启用无需模型的可复现策略；未配置模型时默认此模式。
+供应商须支持 `/chat/completions`、函数工具和 SSE `stream=true`。地址使用供应商指定的 API 基址；OpenAI 示例带 `/v1`，DeepSeek 官方地址可直接使用 `https://api.deepseek.com`。允许 HTTPS 和本机 HTTP。无密钥本机服务可留空密钥。不能连接时任务明确失败，不回退伪造模型回答。`GENESCOPE_AGENT_PROVIDER=adaptive` 显式启用无需模型的可复现策略；未配置模型时默认此模式。
 
 ## 数据库迁移
 
@@ -58,3 +58,7 @@ npm test
 ```
 
 浏览器脚本使用已安装 Chrome 与 Playwright ffmpeg；没有这些组件时按 Playwright 提示安装。真实场景会实际消耗计算和生成新任务；测试用 iris 数据只位于隔离临时目录，不能当作 GEO 结果。
+
+## DeepSeek 配置
+
+本机 `.env.agent.local` 可设置 `GENESCOPE_AGENT_PROVIDER=openai`、`GENESCOPE_AGENT_BASE_URL=https://api.deepseek.com`、`GENESCOPE_AGENT_MODEL=deepseek-flash`、`GENESCOPE_AGENT_THINKING=disabled` 和私有密钥。`deepseek-v4-pro` 可通过模型名切换。当前接入使用 Chat Completions 协议。参考 [官方接口](https://api-docs.deepseek.com/) 与 [工具调用说明](https://api-docs.deepseek.com/guides/tool_calls/)。

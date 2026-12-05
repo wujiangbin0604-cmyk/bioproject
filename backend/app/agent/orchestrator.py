@@ -46,7 +46,7 @@ class AgentOrchestrator:
 
     def create(self,request):
         request=understand(request)
-        provider=configured_provider() # validate environment before creating a task
+        provider=configured_provider(self.project) # validate environment before creating a task
         with self.lock:
             guard=self.leases._acquire()
             try:
@@ -67,7 +67,7 @@ class AgentOrchestrator:
             state=self.memory.get(key)
             if state['status']!='paused' or key in self.threads:
                 raise TaskConflict('只有已暂停且计算停止的任务可以恢复')
-            provider=configured_provider()
+            provider=configured_provider(self.project)
             guard=self.leases._acquire()
             self.memory.patch(key,status='queued',error=None)
             self._launch(key,guard,provider)

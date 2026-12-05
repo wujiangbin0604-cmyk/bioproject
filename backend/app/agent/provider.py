@@ -1,16 +1,20 @@
 """Configurable OpenAI-compatible chat/tool streaming; credentials never enter research memory."""
 import json
-import os
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
+from .settings import agent_settings
 
 class OpenAICompatibleProvider:
     name='openai-compatible'
 
-    def __init__(self):
-        self.model=os.getenv('GENESCOPE_AGENT_MODEL','')
-        self.base=os.getenv('GENESCOPE_AGENT_BASE_URL','https://api.openai.com/v1').rstrip('/')
-        self.key=os.getenv('GENESCOPE_AGENT_API_KEY','')
+    def __init__(self, project=None):
+        settings=agent_settings(project)
+        self.model=settings['GENESCOPE_AGENT_MODEL']
+        self.base=settings['GENESCOPE_AGENT_BASE_URL'].rstrip('/')
+        self.key=settings['GENESCOPE_AGENT_API_KEY']
+        self.thinking=settings['GENESCOPE_AGENT_THINKING']
+        if self.thinking not in {'','enabled','disabled'}:
+            raise ValueError('GENESCOPE_AGENT_THINKING 只支持 enabled/disabled 或留空')
         if not self.model:
             raise ValueError('请设置 GENESCOPE_AGENT_MODEL；离线验收可显式使用 GENESCOPE_AGENT_PROVIDER=adaptive')
         if not self.base.startswith(('https://','http://127.0.0.1:','http://localhost:')):
@@ -37,6 +41,8 @@ class OpenAICompatibleProvider:
         messages.append({'role':'user','content':json.dumps(prompt,ensure_ascii=False)})
         payload={'model':self.model,'messages':messages,'tools':[{'type':'function','function':t} for t in tools],
                  'tool_choice':'auto','parallel_tool_calls':False,'stream':True,'max_tokens':1500}
+        if self.thinking:
+            payload['thinking']={'type':self.thinking}
         headers={'Content-Type':'application/json','Accept':'text/event-stream'}
         if self.key:
             headers['Authorization']='Bearer '+self.key
@@ -69,10 +75,10 @@ class OpenAICompatibleProvider:
             return {'name':c['name'],'arguments':json.loads(c['arguments'] or '{}'),'reason':''.join(content) or '根据工具结果继续实验计划'}
         return {'name':None,'arguments':{},'reason':''.join(content)}
 
-def configured_provider():
-    mode=os.getenv('GENESCOPE_AGENT_PROVIDER','openai' if os.getenv('GENESCOPE_AGENT_MODEL') else 'adaptive')
+def configured_provider(project=None):
+    mode=agent_settings(project)['GENESCOPE_AGENT_PROVIDER']
     if mode=='adaptive':
         return None
     if mode=='openai':
-        return OpenAICompatibleProvider()
+        return OpenAICompatibleProvider(project)
     raise ValueError('GENESCOPE_AGENT_PROVIDER 只支持 openai/adaptive')

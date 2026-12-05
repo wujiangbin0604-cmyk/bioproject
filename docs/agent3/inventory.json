@@ -1,5 +1,5 @@
 {
-  "files_read": 219,
+  "files_read": 220,
   "files": [
     {
       "path": "ablation_engine.py",
@@ -670,8 +670,8 @@
     },
     {
       "path": "backend/app/agent/orchestrator.py",
-      "bytes": 10290,
-      "sha256": "61b5f110dbb7bb03037729ae0459878e337f93b16cc3e2ca21306544dcf748e7",
+      "bytes": 10314,
+      "sha256": "a1d6fcc85bdc4f21a7a572c1536999b17517c74a73a37de94d8e9cc917a7dd23",
       "symbols": [
         {
           "name": "BudgetExceeded",
@@ -784,8 +784,8 @@
     },
     {
       "path": "backend/app/agent/provider.py",
-      "bytes": 5134,
-      "sha256": "da8a6b4dd6896fa0cd6214e5f5d2b03c7546bbc32a49be91dfe88fe1b9c888ce",
+      "bytes": 5442,
+      "sha256": "7de5a9cd4aabf86ccfacde9b0c200374aacb0874eb4e0ef56b543f00e0e34cb1",
       "symbols": [
         {
           "name": "OpenAICompatibleProvider",
@@ -795,7 +795,7 @@
         {
           "name": "configured_provider",
           "kind": "FunctionDef",
-          "line": 72
+          "line": 78
         },
         {
           "name": "__init__",
@@ -805,7 +805,7 @@
         {
           "name": "decide",
           "kind": "FunctionDef",
-          "line": 19
+          "line": 23
         }
       ]
     },
@@ -910,8 +910,8 @@
     },
     {
       "path": "backend/app/agent/routes.py",
-      "bytes": 5007,
-      "sha256": "0463f95e532b4ee950e040cdef77288b3bc8302d665b501cfe83831cd7089405",
+      "bytes": 5015,
+      "sha256": "f65b0a713fc98531eaaef6906104c5ed0fcd80bb99bcb05ac3e7e2a08e53d97b",
       "symbols": [
         {
           "name": "service",
@@ -1096,6 +1096,18 @@
           "name": "get_support",
           "kind": "FunctionDef",
           "line": 43
+        }
+      ]
+    },
+    {
+      "path": "backend/app/agent/settings.py",
+      "bytes": 1304,
+      "sha256": "cc4a7b317cc23f08d53120b6e7c24883422d25d7021384c0747dbd73a58d1a96",
+      "symbols": [
+        {
+          "name": "agent_settings",
+          "kind": "FunctionDef",
+          "line": 8
         }
       ]
     },
@@ -3839,8 +3851,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 17329,
-      "sha256": "479d134bc8ea9b34ff96b987e16a7072e9c24d1203fe6f7f3bcd919a8c1b5b61",
+      "bytes": 17470,
+      "sha256": "3fdef792bf9d70318e58ac5e956f5169eeb589323bf37e8e9c2959041d10bd66",
       "symbols": []
     },
     {

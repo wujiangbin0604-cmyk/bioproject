@@ -146,6 +146,8 @@ def test_openai_streaming_tool_arguments_and_error_feedback(monkeypatch):
     server=HTTPServer(('127.0.0.1',0),Handler); thread=threading.Thread(target=server.serve_forever,daemon=True); thread.start()
     monkeypatch.setenv('GENESCOPE_AGENT_MODEL','contract-test-model')
     monkeypatch.setenv('GENESCOPE_AGENT_BASE_URL',f'http://127.0.0.1:{server.server_port}/v1')
+    monkeypatch.setenv('GENESCOPE_AGENT_API_KEY','contract-test-key')
+    monkeypatch.setenv('GENESCOPE_AGENT_THINKING','')
     try:
         deltas=[]
         choice=OpenAICompatibleProvider().decide({'request':{},'dataset_id':None,'dataset_version':None,'evaluation':None,
@@ -154,3 +156,19 @@ def test_openai_streaming_tool_arguments_and_error_feedback(monkeypatch):
         assert len(received[0]['tools'])==18 and received[0]['stream'] is True
     finally:
         server.shutdown(); server.server_close()
+
+def test_local_settings_are_data_and_environment_overrides(tmp_path, monkeypatch):
+    from backend.app.agent.settings import agent_settings, NAMES
+    for name in NAMES:
+        monkeypatch.delenv(name, raising=False)
+    (tmp_path/'.env.agent.local').write_text(
+        '# local only\nGENESCOPE_AGENT_MODEL="test-model"\nGENESCOPE_AGENT_API_KEY=local-test-key\n'
+        'GENESCOPE_AGENT_BASE_URL=https://api.deepseek.com\nGENESCOPE_AGENT_THINKING=disabled\n'
+        'UNRELATED=ignored\n', encoding='utf-8')
+    settings=agent_settings(tmp_path)
+    assert settings['GENESCOPE_AGENT_PROVIDER']=='openai'
+    assert settings['GENESCOPE_AGENT_MODEL']=='test-model'
+    assert settings['GENESCOPE_AGENT_API_KEY']=='local-test-key'
+    monkeypatch.setenv('GENESCOPE_AGENT_API_KEY','environment-test-key')
+    assert agent_settings(tmp_path)['GENESCOPE_AGENT_API_KEY']=='environment-test-key'
+    assert agent_settings(tmp_path/'empty')['GENESCOPE_AGENT_MODEL']==''

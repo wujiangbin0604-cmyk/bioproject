@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-05T03:17:38.592944+00:00",
+  "base_url": "https://api.deepseek.com",
+  "model": "deepseek-flash",
+  "credentials_logged": false,
+  "authentication_http": 200,
+  "available_models": [
+    "deepseek-flash",
+    "deepseek-v4-pro"
+  ],
+  "streaming_tool_call": {
+    "name": "list_datasets",
+    "arguments": {},
+    "public_summary": "根据工具结果继续实验计划"
+  },
+  "stream_content_chunks": 0,
+  "success": true
+}

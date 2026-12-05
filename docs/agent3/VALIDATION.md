@@ -61,3 +61,7 @@
 - 稳定性为 CV 训练名单描述性 Jaccard；只接入噪声与整列缺失两类扰动，未迁入所有离线论文消融。
 - 搜索复用内部验证，最佳分数存在选择乐观偏差；最终保留/外部数据必须冻结方案后独立评价。
 - 保留原 Arco/ECharts 共享 chunk 大于 500kB 的构建体积提示；不影响构建或本次浏览器验收。
+
+## DeepSeek 后续真实联调
+
+2026-12-05，用户提供官方服务配置后完成真实 `deepseek-flash` 测试。鉴权返回 HTTP 200；流式函数调用正确；任务 `c831223ba320403e9380ddf52fd97482` 经 6 次工具调用完成 1 次新实验，达到目标并生成报告和工件。科学指标来自实际 GSE45827 3 折验证。记录见 `reports/agent3/deepseek-connection.json`、`deepseek-live.json` 与 `deepseek-live-report.md`。私有密钥未写入这些记录。配置加载及本地启动回归见 `reports/agent3/deepseek-tests.xml`。

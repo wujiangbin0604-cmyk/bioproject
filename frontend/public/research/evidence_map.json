@@ -1,0 +1,90 @@
+{
+  "base_sha256": "bdc807e140e53c6649ab43cd4d14f67b92f64fe70e4d41a282348a7555667baf",
+  "source": "paper/genescope3_20261206/base_20261118.md",
+  "citation_number_map": {
+    "1": 1,
+    "2": 2,
+    "4": 3,
+    "5": 4,
+    "6": 5,
+    "7": 6,
+    "8": 7,
+    "9": 8,
+    "10": 9,
+    "11": 10,
+    "12": 11,
+    "15": 12,
+    "16": 13,
+    "3": 14,
+    "17": 15,
+    "13": 16,
+    "14": 17,
+    "18": 18
+  },
+  "authorization": "结合 GeneScope 3.0 和 DeepSeek 实验升级论文，并清理防御性措辞",
+  "structural_revision": true,
+  "sources": {
+    "reports/agent3/acceptance.json": "0861d7bcedd0c3807433fabae3124c5032bf2e229651a90c5c8ab178be7b75c4",
+    "reports/agent3/deepseek-live.json": "6555b10949adc05462c3c81e520361e388a59ec2e2945d6d724129d7f3085b13",
+    "reports/agent3/summary.json": "53d7b9e3c05642c328a6bec878385ec1ef920f4acce6e862d6c635c6d0b11088"
+  },
+  "method_records": [
+    {
+      "algorithm": "linear_svc",
+      "macro_f1": 0.9516801262415298,
+      "macro_f1_std": 0.045954343221087136,
+      "n_features": 20,
+      "jaccard_mean": 0.36507936507936506,
+      "mean_abs_correlation": 0.5788649046375118,
+      "fit_seconds": 0.33546519999799784,
+      "model_id": "87fa3a80f0944da1b51ea6123eadcefc",
+      "label": "ANOVA"
+    },
+    {
+      "algorithm": "linear_svc",
+      "macro_f1": 0.9253643367678456,
+      "macro_f1_std": 0.04522699291561969,
+      "n_features": 10,
+      "jaccard_mean": 0.27777777777777773,
+      "mean_abs_correlation": 0.5618649323880193,
+      "fit_seconds": 0.3301022999949055,
+      "model_id": "8ff5ecd7c8cb4a1ab87cc90a22685a38",
+      "label": "ANOVA"
+    },
+    {
+      "algorithm": "linear_svc",
+      "macro_f1": 0.9428099114889621,
+      "macro_f1_std": 0.040313881694101085,
+      "n_features": 20,
+      "jaccard_mean": 0.39804171988080034,
+      "mean_abs_correlation": 0.5643427135527594,
+      "fit_seconds": 3.268401699999231,
+      "model_id": "4dc04ba154d4499aa4ce7e05a4da64b9",
+      "label": "SRG-R"
+    },
+    {
+      "algorithm": "linear_svc",
+      "macro_f1": 0.9047721055460993,
+      "macro_f1_std": 0.014422575453679053,
+      "n_features": 20,
+      "jaccard_mean": 0.16526610644257703,
+      "mean_abs_correlation": 0.5738451056610826,
+      "fit_seconds": 6.080376000001706,
+      "model_id": "803be91a16b34ab98b3654e2ddc04277",
+      "label": "mRMR MID"
+    },
+    {
+      "algorithm": "linear_svc",
+      "macro_f1": 0.7780801615709626,
+      "macro_f1_std": 0.06894653870067864,
+      "n_features": 20,
+      "jaccard_mean": 0.7943409247757073,
+      "mean_abs_correlation": 0.3505913943064991,
+      "fit_seconds": 0.1924356999952579,
+      "model_id": "2f4446fe2445441997daf4775572ebb2",
+      "label": "Variance"
+    }
+  ],
+  "live_task": "c831223ba320403e9380ddf52fd97482",
+  "live_experiment": "73125337c0f147bcb810d96f287a72da"
+}

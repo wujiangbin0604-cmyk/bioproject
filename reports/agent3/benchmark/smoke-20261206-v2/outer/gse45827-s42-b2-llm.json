@@ -1,0 +1,44 @@
+{
+  "macro_f1": 1.0,
+  "balanced_accuracy": 1.0,
+  "confusion_matrix": [
+    [
+      10,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      8,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      7,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      8
+    ]
+  ],
+  "labels": [
+    "Basal/TN",
+    "HER2",
+    "Luminal A",
+    "Luminal B"
+  ],
+  "samples": 33,
+  "prediction_sha256": "fdb2bb0a30c158e45fbc25081987fe74df6353728f2e8e3497d6d4a7f1a96d82",
+  "model_artifact_sha256": "377f076b7b504f7cbbcaff5507834c1c2270c244fc8622794ae6b6ebc19de4d5",
+  "experiment_id": "8302fce6448749dc847216287e9c3345",
+  "task_id": "3e021cedd25344f78424e9447a0ffdbe",
+  "selected_k": 20,
+  "partition_sha256": "91ee51d5d76270430f252b17c310aa435e78467edbc11519bcb2efa5c837fc26",
+  "source_version": "214fa88857063900"
+}

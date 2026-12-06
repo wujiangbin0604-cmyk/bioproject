@@ -1,0 +1,14 @@
+{
+  "os": "Windows-11-10.0.26300-SP0",
+  "architecture": "AMD64",
+  "processor": "AMD64 Family 25 Model 116 Stepping 1, AuthenticAMD",
+  "python": "3.14.0",
+  "physical_cpu_cores": 8,
+  "logical_cpu_cores": 16,
+  "ram_bytes": 16312553472,
+  "numerical_threads_per_worker": 1,
+  "compute_concurrency": 1,
+  "minimum_available_memory_mb": 512,
+  "single_job_memory_limit_mb": 2048,
+  "timing": "interactive local Windows environment; same sequential compute lease across all arms"
+}

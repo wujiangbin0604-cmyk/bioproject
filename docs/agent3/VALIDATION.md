@@ -1,5 +1,15 @@
 # GeneScope 3.0 验收记录
 
+## 2026-12-06 多数据集对照
+
+GSE4290、GSE44076、GSE45827，3 个种子、2 档实验预算、3 种策略，共 54 个真实任务全部完成。搜索共 144 次新实验，最终配置另行重算 18 次，全部精确复现。开发搜索完成并封存后统一计算 54 个冻结方案的保留结果，GSE44076 按患者划分。
+
+全部开发目标达成数为 fixed 10/18、adaptive 8/18、DeepSeek 6/18。DeepSeek 对固定流程的保留 Macro-F1 配对胜/平/负为 2/10/6，等权队列均值差 -0.03189。137 次实际模型请求均返回 token 用量，合计 862,312 tokens。
+
+本轮 132 项后端回归通过；独立核对完成 3,027 项源码、数据、分组、工件和预测检查。测试包含原 Agent、实验引擎、API、账户、扰动、公开研究、本地运行及新增评测。记录见 [结果解读](../../reports/agent3/benchmark/md-20261206-final/ANALYSIS.md)、[执行指南](BENCHMARK.md)与 `reports/agent3/benchmark-tests.xml`。
+
+## 2026-12-05 初始交付
+
 日期：2026-12-05（Asia/Shanghai）。代码位于 feature/genescope-agent。
 
 后端 117 项回归通过，前端 26 项测试通过，TypeScript 与 Vite 生产构建通过。覆盖 Agent、原实验引擎、API、账户、旧实验室、历史研究与本地运行。JUnit 见 reports/agent3/backend-tests.xml。

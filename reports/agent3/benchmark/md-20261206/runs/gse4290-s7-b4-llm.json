@@ -1,0 +1,73 @@
+{
+  "case_id": "gse4290-s7-b4-llm",
+  "cell": "gse4290-s7-b4",
+  "dataset_id": "gse4290",
+  "seed": 7,
+  "budget": 4,
+  "arm": "llm",
+  "task_id": "eebc49904aa94679b48a5c2a20a71ef3",
+  "status": "failed",
+  "error": "ValueError: 模型必须每轮只调用一个工具",
+  "provider": "openai-compatible",
+  "target_met": false,
+  "best": null,
+  "experiments": [],
+  "tool_calls": 0,
+  "failed_tool_calls": 0,
+  "tools": [],
+  "experiment_count": 0,
+  "candidate_count": 0,
+  "used_fits": 0,
+  "runtime_seconds": 0.9296044000075199,
+  "wall_seconds": 1.309571899997536,
+  "decisions": [],
+  "plan": [],
+  "protocol_valid": true,
+  "report_verified": true,
+  "artifacts_verified": true,
+  "evidence": [
+    {
+      "path": "workspaces/gse4290-s7-b4-llm/research_memory/artifacts/eebc49904aa94679b48a5c2a20a71ef3/report.md",
+      "sha256": "6b27a6fc78a2f03e42435467a71bf029f4f6d0e6db598e8ef2a2272f2a24a50f",
+      "bytes": 2212
+    },
+    {
+      "path": "workspaces/gse4290-s7-b4-llm/research_memory/artifacts/eebc49904aa94679b48a5c2a20a71ef3/research_artifacts.zip",
+      "sha256": "c80c09e1ca412d2bce9184ac3d5730b393415abcd0309e9dc913fc6529a6d08b",
+      "bytes": 3274
+    }
+  ],
+  "state_sha256": "f2871fbd87aa470bbfcb324500593216b6303336ab23cbf2e1327bc3fbe93e60",
+  "state_path": "states/gse4290-s7-b4-llm.json",
+  "provider_requests": [
+    {
+      "request": 1,
+      "requested_model": "deepseek-flash",
+      "status": "failed",
+      "error_type": "ValueError",
+      "seconds": 0.8694375000050059,
+      "usage": {
+        "prompt_tokens": 3045,
+        "completion_tokens": 74,
+        "total_tokens": 3119,
+        "prompt_tokens_details": {
+          "cached_tokens": 2432
+        },
+        "prompt_cache_hit_tokens": 2432,
+        "prompt_cache_miss_tokens": 613
+      },
+      "response_model": "deepseek-flash"
+    }
+  ],
+  "usage": {
+    "requests": 1,
+    "reported_requests": 1,
+    "model_seconds": 0.8694375000050059,
+    "prompt_tokens": 3045,
+    "completion_tokens": 74,
+    "total_tokens": 3119,
+    "prompt_cache_hit_tokens": 2432,
+    "prompt_cache_miss_tokens": 613
+  },
+  "research_completed": false
+}

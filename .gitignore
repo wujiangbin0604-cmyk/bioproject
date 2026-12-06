@@ -89,3 +89,6 @@ Thumbs.db
 /server_updates/GeneScope3*.zip
 
 /reports/agent3/video/
+
+# Isolated real-data benchmark matrices, models and task databases.
+/benchmark_runs/

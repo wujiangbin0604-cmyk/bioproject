@@ -1,0 +1,60 @@
+{
+  "expected_tasks": 1,
+  "recorded_tasks": 1,
+  "completed_tasks": 0,
+  "research_completed_tasks": 0,
+  "goal_achieved_tasks": 1,
+  "protocol_valid_tasks": 1,
+  "artifact_verified_tasks": 1,
+  "experiments": 1,
+  "used_fits": 4,
+  "tool_calls": 5,
+  "model_usage": {
+    "requests": 6,
+    "reported_requests": 6,
+    "model_seconds": 10.679208900008234,
+    "prompt_tokens": 34508,
+    "completion_tokens": 1090,
+    "total_tokens": 35598,
+    "prompt_cache_hit_tokens": 15744,
+    "prompt_cache_miss_tokens": 18764
+  },
+  "replays": 1,
+  "exact_replays": 1,
+  "groups": [
+    {
+      "dataset_id": "gse45827",
+      "budget": 2,
+      "arm": "llm",
+      "tasks": 1,
+      "completion_rate": 0,
+      "research_completion_rate": 0,
+      "goal_rate": 1,
+      "outer_f1_mean": 1.0,
+      "outer_f1_std": null,
+      "inner_f1_mean": 0.9248141564318035,
+      "k_mean": 20,
+      "tool_calls_mean": 5,
+      "experiments_mean": 1,
+      "used_fits_mean": 4,
+      "runtime_seconds_mean": 14.556723099987721,
+      "model_requests": 6,
+      "total_tokens": 35598,
+      "token_usage_reported_requests": 6
+    }
+  ],
+  "comparisons": [
+    {
+      "arm": "llm",
+      "matched_pairs": 0,
+      "dataset_mean_deltas": {
+        "gse45827": null
+      },
+      "equal_weight_dataset_delta": null,
+      "wins": 0,
+      "ties": 0,
+      "losses": 0
+    }
+  ],
+  "paired_results": []
+}

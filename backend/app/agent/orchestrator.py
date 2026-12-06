@@ -19,9 +19,10 @@ class Stopped(Exception):
 TERMINAL={'completed','failed','cancelled','budget_exhausted','paused'}
 
 class AgentOrchestrator:
-    def __init__(self,project,datasets,jobs):
+    def __init__(self,project,datasets,jobs,provider_factory=None):
         self.project=Path(project)
         self.datasets,self.jobs=datasets,jobs
+        self.provider_factory=provider_factory or configured_provider
         self.memory=ResearchMemory(self.project/'research_memory')
         self.evidence=EvidenceManager(self.project,self.memory)
         self.reports=ReportGenerator(self.project,self.memory,self.evidence)
@@ -46,7 +47,7 @@ class AgentOrchestrator:
 
     def create(self,request):
         request=understand(request)
-        provider=configured_provider(self.project) # validate environment before creating a task
+        provider=None if request.mode=='fixed' else self.provider_factory(self.project)
         with self.lock:
             guard=self.leases._acquire()
             try:
@@ -67,7 +68,7 @@ class AgentOrchestrator:
             state=self.memory.get(key)
             if state['status']!='paused' or key in self.threads:
                 raise TaskConflict('只有已暂停且计算停止的任务可以恢复')
-            provider=configured_provider(self.project)
+            provider=None if state['request']['mode']=='fixed' else self.provider_factory(self.project)
             guard=self.leases._acquire()
             self.memory.patch(key,status='queued',error=None)
             self._launch(key,guard,provider)
@@ -135,7 +136,7 @@ class AgentOrchestrator:
                     choice=provider.decide(state,self.executor.registry.descriptions(),self.memory.history(state['session_id']),
                                            delta,state['request']['constraints']['max_seconds']-state['elapsed_seconds'])
                     if not choice['name']:
-                        if not state['experiments'] or not state['report']:
+                        if len(state['experiments'])<state['request']['constraints'].get('min_candidates',1) or not state['report']:
                             raise ValueError('模型未完成实验与报告便结束任务')
                         break
                 else:
@@ -176,8 +177,8 @@ class AgentOrchestrator:
                     status='paused' if final['status']=='pause_requested' else 'cancelled'
                 self.memory.patch(key,evaluation=self.evaluator.evaluate(final))
                 if status not in {'paused','cancelled'}:
-                    if not final['experiments'] and status=='completed':
-                        status='failed'; error='没有实验成功完成'
+                    if len(final['experiments'])<final['request']['constraints'].get('min_candidates',1) and status=='completed':
+                        status='failed'; error='实际完成候选数低于任务要求'
                         self.memory.patch(key,error=error)
                     # Finalization is mandatory even when compute/tool budgets have expired.
                     path=self.reports.generate(key)

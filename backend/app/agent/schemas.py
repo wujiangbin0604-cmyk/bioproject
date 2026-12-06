@@ -1,5 +1,5 @@
 from typing import Literal
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 from backend.app.platform2.engine import ExperimentConfig
 
 DatasetID = Literal['pancan', 'gse4290', 'gse44076', 'gse45827']
@@ -15,9 +15,16 @@ class Constraints(Strict):
     max_redundancy: float | None = Field(None, ge=0, le=1)
     max_robustness_drop: float | None = Field(None, ge=0, le=1)
     max_experiments: int = Field(4, ge=1, le=20)
+    min_candidates: int = Field(1, ge=1, le=20)
     max_seconds: int = Field(900, ge=10, le=7200)
     max_tool_calls: int = Field(60, ge=8, le=200)
     max_fits: int = Field(200, ge=3, le=1000)
+
+    @model_validator(mode='after')
+    def candidate_budget(self):
+        if self.min_candidates > self.max_experiments:
+            raise ValueError('最少候选数超过实验次数预算')
+        return self
 
 class ResearchRequest(Strict):
     goal: str = Field(min_length=2, max_length=4000)

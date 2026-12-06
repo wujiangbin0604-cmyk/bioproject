@@ -1,0 +1,2 @@
+﻿case_id,dataset_id,seed,budget,arm,task_id,status,research_completed,target_met,protocol_valid,tool_calls,failed_tool_calls,experiment_count,used_fits,runtime_seconds,inner_f1,selected_k,outer_f1,model_requests,total_tokens
+gse45827-s42-b2-llm,gse45827,42,2,llm,3e021cedd25344f78424e9447a0ffdbe,failed,False,True,True,5,0,1,4,14.556723099987721,0.9248141564318035,20,1.0,6,35598

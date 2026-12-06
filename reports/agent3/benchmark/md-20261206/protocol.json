@@ -1,0 +1,616 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-06T02:35:20Z",
+  "datasets": {
+    "gse4290": {
+      "dataset_id": "gse4290",
+      "version": "410d2c8985e7737e",
+      "samples": 176,
+      "features": 54613,
+      "classes": 4,
+      "class_counts": {
+        "胶质母细胞瘤": 77,
+        "少突胶质细胞瘤": 50,
+        "星形细胞瘤": 26,
+        "非肿瘤": 23
+      },
+      "matrix_sha256": "34ef59e8424761fe07196cecd2bc54d653c5708c77b7e6415a75ce6933cd5bf0",
+      "samples_sha256": "2e294e65bf3711cbb0a502313511533d7ab1b9b83020fbba75c663e9d8827400",
+      "split_protocol": "独立分层交叉验证；每折重拟合Pipeline"
+    },
+    "gse44076": {
+      "dataset_id": "gse44076",
+      "version": "3e91c92c4a1e9493",
+      "samples": 246,
+      "features": 49386,
+      "classes": 3,
+      "class_counts": {
+        "癌旁": 98,
+        "肿瘤": 98,
+        "健康供者": 50
+      },
+      "matrix_sha256": "cfbb6d4efdd2fbf2669f3760afe77e28e7dc0212ebd80f58048419ac9b794681",
+      "samples_sha256": "c69fc63f11a28352f72830acd2bf84d4eb3f15b4bc2366ec503e122a410f9f97",
+      "split_protocol": "按官方individual id进行StratifiedGroupKFold，患者不跨折"
+    },
+    "gse45827": {
+      "dataset_id": "gse45827",
+      "version": "214fa88857063900",
+      "samples": 130,
+      "features": 29873,
+      "classes": 4,
+      "class_counts": {
+        "Basal/TN": 41,
+        "HER2": 30,
+        "Luminal B": 30,
+        "Luminal A": 29
+      },
+      "matrix_sha256": "971ad219b59abd88ee0072932c6ba6149c1cbe18ec0620913c880e65d9f6d79a",
+      "samples_sha256": "9c67dcbb80e2bd7dbdbe0de7a1799221d9bf145ce29c114b5af2534e9651b70d",
+      "split_protocol": "分层CV；源数据技术重复已取均值；来源批次校正/表达过滤已在整队列执行，评价为探索性内部CV"
+    }
+  },
+  "seeds": [
+    7,
+    42,
+    2026
+  ],
+  "budgets": [
+    2,
+    4
+  ],
+  "arms": [
+    "fixed",
+    "adaptive",
+    "llm"
+  ],
+  "methods": [
+    "anova",
+    "variance",
+    "srg_v2",
+    "mrmr"
+  ],
+  "model": "configured OpenAI-compatible provider",
+  "runtime": {
+    "python": "3.14.0",
+    "numpy": "2.4.2",
+    "scikit-learn": "1.8.0",
+    "joblib": "1.5.3"
+  },
+  "folds": 3,
+  "constraints": {
+    "target_macro_f1": 0.85,
+    "min_stability": 0.25,
+    "max_redundancy": 0.65,
+    "max_features": 20,
+    "max_seconds": 360,
+    "max_tool_calls": 24
+  },
+  "outer_evaluation": "All search tasks are frozen before holdout prediction; quarter holdout per seed",
+  "evaluation_unit": "paired dataset/seed/budget; aggregate within dataset before equal-weight dataset means",
+  "sources": {
+    "backend/agent_benchmark.py": "e6653dfd9ca8f977a1204d22859f91fb5af5b84ec99282e5eb3763fe4fe77599",
+    "backend/app/agent/__init__.py": "9b7e656d5216ff15b2a09c8391ca594a06605810406e60dff19ecfd18885a76b",
+    "backend/app/agent/analysis.py": "b189414b22641b50d04b96d1012f1044ac353d8148214377ded59d0ff0da447c",
+    "backend/app/agent/evaluator.py": "01f32c7d8fcc0230e47eb5aef9252b6a1ec23df7987d76903de7729a6b7f7530",
+    "backend/app/agent/evidence.py": "5322ce7c9f31bb9a5211328f309728f47c7243f7bcc5d2f4693a7f4b8a19f681",
+    "backend/app/agent/memory.py": "566be30172316404f9e2787ada90166d3d5bfc714dbaf655d910616a1077621a",
+    "backend/app/agent/orchestrator.py": "77e2688c41780e911a37465bfd2a0867eb9a998bce8f57fe3f0e90b2329f6ea4",
+    "backend/app/agent/planner.py": "077631237b278b1d173697dc0b297ccfccc69bbea3244982f183c27229633a8e",
+    "backend/app/agent/provider.py": "7f9f06081f3edb5876c388a127fe61a957d547665ea88d6525e156a6b8c6fe9f",
+    "backend/app/agent/report.py": "92e7cb2986578945b53c1628aff4a2435719da6baef5bebae85ea9f9571953f4",
+    "backend/app/agent/research_methods.py": "3f6ffb237d02bcc523cd4fdc133dbe1d6a15a23947491fa27df903c1d0a6c62c",
+    "backend/app/agent/routes.py": "f65b0a713fc98531eaaef6906104c5ed0fcd80bb99bcb05ac3e7e2a08e53d97b",
+    "backend/app/agent/schemas.py": "dff4ab80e7bcba030e9a07b84b150ef96779efe21e4770caceb7a53345bf49f9",
+    "backend/app/agent/selectors.py": "71558c17bba1eb42ff249da7c2f4364be234bed082000b62981e4ba1714c1918",
+    "backend/app/agent/settings.py": "cc4a7b317cc23f08d53120b6e7c24883422d25d7021384c0747dbd73a58d1a96",
+    "backend/app/agent/srg_original.py": "23bc18bea0b3aaaeab533fe74ddd0f642ce07e54a20613a85d3446776af0e136",
+    "backend/app/agent/tools.py": "06ffa6d66fedfedcf2ad06a8795c08245b4c4c460d1ee5aa5c75f41f9fba4de0",
+    "backend/app/platform2/__init__.py": "a0b5ab5655bd84090a3e7288cfd74aab2e76812d5542755e59f101e5766d1e1d",
+    "backend/app/platform2/data.py": "e61e84612b7146c4a750e286e34448cb5441a3a9dd9b62c6072d1a6eeab6a6a1",
+    "backend/app/platform2/engine.py": "b5e6e049e59ce074599cbc6109a8f1d6b2e6149bdf4d304c40c52a9b4af73eea",
+    "backend/app/platform2/jobs.py": "fe87421605d61b3252df6d20ba4cdb972574909adf6bddc0971cde60cd86b265",
+    "backend/app/platform2/models.py": "21d4770a68075bb69a3820904698afe937823cd465df0596e4097796e15d6b56",
+    "backend/app/platform2/routes.py": "f50efe0795364276fcf699d08363cdcc2904bd3e7b4eed8a2cf72ab232991f99",
+    "backend/app/platform2/worker.py": "4ccacf09bc380f87fc3899258c3b8c10b52426c35b9420d214066f7dff7b572d"
+  },
+  "cases": [
+    {
+      "case_id": "gse4290-s7-b4-fixed",
+      "cell": "gse4290-s7-b4",
+      "dataset_id": "gse4290",
+      "seed": 7,
+      "budget": 4,
+      "arm": "fixed"
+    },
+    {
+      "case_id": "gse4290-s7-b4-adaptive",
+      "cell": "gse4290-s7-b4",
+      "dataset_id": "gse4290",
+      "seed": 7,
+      "budget": 4,
+      "arm": "adaptive"
+    },
+    {
+      "case_id": "gse4290-s7-b4-llm",
+      "cell": "gse4290-s7-b4",
+      "dataset_id": "gse4290",
+      "seed": 7,
+      "budget": 4,
+      "arm": "llm"
+    },
+    {
+      "case_id": "gse44076-s2026-b4-adaptive",
+      "cell": "gse44076-s2026-b4",
+      "dataset_id": "gse44076",
+      "seed": 2026,
+      "budget": 4,
+      "arm": "adaptive"
+    },
+    {
+      "case_id": "gse44076-s2026-b4-llm",
+      "cell": "gse44076-s2026-b4",
+      "dataset_id": "gse44076",
+      "seed": 2026,
+      "budget": 4,
+      "arm": "llm"
+    },
+    {
+      "case_id": "gse44076-s2026-b4-fixed",
+      "cell": "gse44076-s2026-b4",
+      "dataset_id": "gse44076",
+      "seed": 2026,
+      "budget": 4,
+      "arm": "fixed"
+    },
+    {
+      "case_id": "gse45827-s42-b2-llm",
+      "cell": "gse45827-s42-b2",
+      "dataset_id": "gse45827",
+      "seed": 42,
+      "budget": 2,
+      "arm": "llm"
+    },
+    {
+      "case_id": "gse45827-s42-b2-fixed",
+      "cell": "gse45827-s42-b2",
+      "dataset_id": "gse45827",
+      "seed": 42,
+      "budget": 2,
+      "arm": "fixed"
+    },
+    {
+      "case_id": "gse45827-s42-b2-adaptive",
+      "cell": "gse45827-s42-b2",
+      "dataset_id": "gse45827",
+      "seed": 42,
+      "budget": 2,
+      "arm": "adaptive"
+    },
+    {
+      "case_id": "gse45827-s2026-b4-fixed",
+      "cell": "gse45827-s2026-b4",
+      "dataset_id": "gse45827",
+      "seed": 2026,
+      "budget": 4,
+      "arm": "fixed"
+    },
+    {
+      "case_id": "gse45827-s2026-b4-adaptive",
+      "cell": "gse45827-s2026-b4",
+      "dataset_id": "gse45827",
+      "seed": 2026,
+      "budget": 4,
+      "arm": "adaptive"
+    },
+    {
+      "case_id": "gse45827-s2026-b4-llm",
+      "cell": "gse45827-s2026-b4",
+      "dataset_id": "gse45827",
+      "seed": 2026,
+      "budget": 4,
+      "arm": "llm"
+    },
+    {
+      "case_id": "gse45827-s7-b4-adaptive",
+      "cell": "gse45827-s7-b4",
+      "dataset_id": "gse45827",
+      "seed": 7,
+      "budget": 4,
+      "arm": "adaptive"
+    },
+    {
+      "case_id": "gse45827-s7-b4-llm",
+      "cell": "gse45827-s7-b4",
+      "dataset_id": "gse45827",
+      "seed": 7,
+      "budget": 4,
+      "arm": "llm"
+    },
+    {
+      "case_id": "gse45827-s7-b4-fixed",
+      "cell": "gse45827-s7-b4",
+      "dataset_id": "gse45827",
+      "seed": 7,
+      "budget": 4,
+      "arm": "fixed"
+    },
+    {
+      "case_id": "gse45827-s42-b4-llm",
+      "cell": "gse45827-s42-b4",
+      "dataset_id": "gse45827",
+      "seed": 42,
+      "budget": 4,
+      "arm": "llm"
+    },
+    {
+      "case_id": "gse45827-s42-b4-fixed",
+      "cell": "gse45827-s42-b4",
+      "dataset_id": "gse45827",
+      "seed": 42,
+      "budget": 4,
+      "arm": "fixed"
+    },
+    {
+      "case_id": "gse45827-s42-b4-adaptive",
+      "cell": "gse45827-s42-b4",
+      "dataset_id": "gse45827",
+      "seed": 42,
+      "budget": 4,
+      "arm": "adaptive"
+    },
+    {
+      "case_id": "gse44076-s42-b4-fixed",
+      "cell": "gse44076-s42-b4",
+      "dataset_id": "gse44076",
+      "seed": 42,
+      "budget": 4,
+      "arm": "fixed"
+    },
+    {
+      "case_id": "gse44076-s42-b4-adaptive",
+      "cell": "gse44076-s42-b4",
+      "dataset_id": "gse44076",
+      "seed": 42,
+      "budget": 4,
+      "arm": "adaptive"
+    },
+    {
+      "case_id": "gse44076-s42-b4-llm",
+      "cell": "gse44076-s42-b4",
+      "dataset_id": "gse44076",
+      "seed": 42,
+      "budget": 4,
+      "arm": "llm"
+    },
+    {
+      "case_id": "gse4290-s2026-b2-adaptive",
+      "cell": "gse4290-s2026-b2",
+      "dataset_id": "gse4290",
+      "seed": 2026,
+      "budget": 2,
+      "arm": "adaptive"
+    },
+    {
+      "case_id": "gse4290-s2026-b2-llm",
+      "cell": "gse4290-s2026-b2",
+      "dataset_id": "gse4290",
+      "seed": 2026,
+      "budget": 2,
+      "arm": "llm"
+    },
+    {
+      "case_id": "gse4290-s2026-b2-fixed",
+      "cell": "gse4290-s2026-b2",
+      "dataset_id": "gse4290",
+      "seed": 2026,
+      "budget": 2,
+      "arm": "fixed"
+    },
+    {
+      "case_id": "gse44076-s7-b4-llm",
+      "cell": "gse44076-s7-b4",
+      "dataset_id": "gse44076",
+      "seed": 7,
+      "budget": 4,
+      "arm": "llm"
+    },
+    {
+      "case_id": "gse44076-s7-b4-fixed",
+      "cell": "gse44076-s7-b4",
+      "dataset_id": "gse44076",
+      "seed": 7,
+      "budget": 4,
+      "arm": "fixed"
+    },
+    {
+      "case_id": "gse44076-s7-b4-adaptive",
+      "cell": "gse44076-s7-b4",
+      "dataset_id": "gse44076",
+      "seed": 7,
+      "budget": 4,
+      "arm": "adaptive"
+    },
+    {
+      "case_id": "gse4290-s7-b2-fixed",
+      "cell": "gse4290-s7-b2",
+      "dataset_id": "gse4290",
+      "seed": 7,
+      "budget": 2,
+      "arm": "fixed"
+    },
+    {
+      "case_id": "gse4290-s7-b2-adaptive",
+      "cell": "gse4290-s7-b2",
+      "dataset_id": "gse4290",
+      "seed": 7,
+      "budget": 2,
+      "arm": "adaptive"
+    },
+    {
+      "case_id": "gse4290-s7-b2-llm",
+      "cell": "gse4290-s7-b2",
+      "dataset_id": "gse4290",
+      "seed": 7,
+      "budget": 2,
+      "arm": "llm"
+    },
+    {
+      "case_id": "gse4290-s42-b4-adaptive",
+      "cell": "gse4290-s42-b4",
+      "dataset_id": "gse4290",
+      "seed": 42,
+      "budget": 4,
+      "arm": "adaptive"
+    },
+    {
+      "case_id": "gse4290-s42-b4-llm",
+      "cell": "gse4290-s42-b4",
+      "dataset_id": "gse4290",
+      "seed": 42,
+      "budget": 4,
+      "arm": "llm"
+    },
+    {
+      "case_id": "gse4290-s42-b4-fixed",
+      "cell": "gse4290-s42-b4",
+      "dataset_id": "gse4290",
+      "seed": 42,
+      "budget": 4,
+      "arm": "fixed"
+    },
+    {
+      "case_id": "gse44076-s7-b2-llm",
+      "cell": "gse44076-s7-b2",
+      "dataset_id": "gse44076",
+      "seed": 7,
+      "budget": 2,
+      "arm": "llm"
+    },
+    {
+      "case_id": "gse44076-s7-b2-fixed",
+      "cell": "gse44076-s7-b2",
+      "dataset_id": "gse44076",
+      "seed": 7,
+      "budget": 2,
+      "arm": "fixed"
+    },
+    {
+      "case_id": "gse44076-s7-b2-adaptive",
+      "cell": "gse44076-s7-b2",
+      "dataset_id": "gse44076",
+      "seed": 7,
+      "budget": 2,
+      "arm": "adaptive"
+    },
+    {
+      "case_id": "gse4290-s2026-b4-fixed",
+      "cell": "gse4290-s2026-b4",
+      "dataset_id": "gse4290",
+      "seed": 2026,
+      "budget": 4,
+      "arm": "fixed"
+    },
+    {
+      "case_id": "gse4290-s2026-b4-adaptive",
+      "cell": "gse4290-s2026-b4",
+      "dataset_id": "gse4290",
+      "seed": 2026,
+      "budget": 4,
+      "arm": "adaptive"
+    },
+    {
+      "case_id": "gse4290-s2026-b4-llm",
+      "cell": "gse4290-s2026-b4",
+      "dataset_id": "gse4290",
+      "seed": 2026,
+      "budget": 4,
+      "arm": "llm"
+    },
+    {
+      "case_id": "gse45827-s7-b2-adaptive",
+      "cell": "gse45827-s7-b2",
+      "dataset_id": "gse45827",
+      "seed": 7,
+      "budget": 2,
+      "arm": "adaptive"
+    },
+    {
+      "case_id": "gse45827-s7-b2-llm",
+      "cell": "gse45827-s7-b2",
+      "dataset_id": "gse45827",
+      "seed": 7,
+      "budget": 2,
+      "arm": "llm"
+    },
+    {
+      "case_id": "gse45827-s7-b2-fixed",
+      "cell": "gse45827-s7-b2",
+      "dataset_id": "gse45827",
+      "seed": 7,
+      "budget": 2,
+      "arm": "fixed"
+    },
+    {
+      "case_id": "gse45827-s2026-b2-llm",
+      "cell": "gse45827-s2026-b2",
+      "dataset_id": "gse45827",
+      "seed": 2026,
+      "budget": 2,
+      "arm": "llm"
+    },
+    {
+      "case_id": "gse45827-s2026-b2-fixed",
+      "cell": "gse45827-s2026-b2",
+      "dataset_id": "gse45827",
+      "seed": 2026,
+      "budget": 2,
+      "arm": "fixed"
+    },
+    {
+      "case_id": "gse45827-s2026-b2-adaptive",
+      "cell": "gse45827-s2026-b2",
+      "dataset_id": "gse45827",
+      "seed": 2026,
+      "budget": 2,
+      "arm": "adaptive"
+    },
+    {
+      "case_id": "gse44076-s2026-b2-fixed",
+      "cell": "gse44076-s2026-b2",
+      "dataset_id": "gse44076",
+      "seed": 2026,
+      "budget": 2,
+      "arm": "fixed"
+    },
+    {
+      "case_id": "gse44076-s2026-b2-adaptive",
+      "cell": "gse44076-s2026-b2",
+      "dataset_id": "gse44076",
+      "seed": 2026,
+      "budget": 2,
+      "arm": "adaptive"
+    },
+    {
+      "case_id": "gse44076-s2026-b2-llm",
+      "cell": "gse44076-s2026-b2",
+      "dataset_id": "gse44076",
+      "seed": 2026,
+      "budget": 2,
+      "arm": "llm"
+    },
+    {
+      "case_id": "gse44076-s42-b2-adaptive",
+      "cell": "gse44076-s42-b2",
+      "dataset_id": "gse44076",
+      "seed": 42,
+      "budget": 2,
+      "arm": "adaptive"
+    },
+    {
+      "case_id": "gse44076-s42-b2-llm",
+      "cell": "gse44076-s42-b2",
+      "dataset_id": "gse44076",
+      "seed": 42,
+      "budget": 2,
+      "arm": "llm"
+    },
+    {
+      "case_id": "gse44076-s42-b2-fixed",
+      "cell": "gse44076-s42-b2",
+      "dataset_id": "gse44076",
+      "seed": 42,
+      "budget": 2,
+      "arm": "fixed"
+    },
+    {
+      "case_id": "gse4290-s42-b2-llm",
+      "cell": "gse4290-s42-b2",
+      "dataset_id": "gse4290",
+      "seed": 42,
+      "budget": 2,
+      "arm": "llm"
+    },
+    {
+      "case_id": "gse4290-s42-b2-fixed",
+      "cell": "gse4290-s42-b2",
+      "dataset_id": "gse4290",
+      "seed": 42,
+      "budget": 2,
+      "arm": "fixed"
+    },
+    {
+      "case_id": "gse4290-s42-b2-adaptive",
+      "cell": "gse4290-s42-b2",
+      "dataset_id": "gse4290",
+      "seed": 42,
+      "budget": 2,
+      "arm": "adaptive"
+    }
+  ],
+  "partitions": {
+    "gse4290-s7": {
+      "sha256": "12aaf19a0d935c7cf1fbf1bf8a015255f5611dc1252c49617118a30b263de487",
+      "development_samples": 132,
+      "holdout_samples": 44,
+      "group_overlap": 0,
+      "splitter": "StratifiedShuffleSplit/0.25"
+    },
+    "gse4290-s42": {
+      "sha256": "48ddc49cfa970eb8b10b779ee3f55d8e79dbad209735c5a17590ec73a5ac9147",
+      "development_samples": 132,
+      "holdout_samples": 44,
+      "group_overlap": 0,
+      "splitter": "StratifiedShuffleSplit/0.25"
+    },
+    "gse4290-s2026": {
+      "sha256": "6e813c137bcf00ec03931dc5936bda15bbd676851b6b2c4a687a139385a95cb2",
+      "development_samples": 132,
+      "holdout_samples": 44,
+      "group_overlap": 0,
+      "splitter": "StratifiedShuffleSplit/0.25"
+    },
+    "gse44076-s7": {
+      "sha256": "ea8bbf8f31aec7ac5ab14330bf69c35d3ebf04f956fbcefcda4fa16ad6c08344",
+      "development_samples": 184,
+      "holdout_samples": 62,
+      "group_overlap": 0,
+      "splitter": "StratifiedGroupKFold/4"
+    },
+    "gse44076-s42": {
+      "sha256": "8227434315ff7fa285b473bd820b54439dbf5c689d94552a4d9afa351bd53323",
+      "development_samples": 185,
+      "holdout_samples": 61,
+      "group_overlap": 0,
+      "splitter": "StratifiedGroupKFold/4"
+    },
+    "gse44076-s2026": {
+      "sha256": "835851da88c3555381d93878d706fd125addd61d32fd66ca8426dce5a7ba1b56",
+      "development_samples": 185,
+      "holdout_samples": 61,
+      "group_overlap": 0,
+      "splitter": "StratifiedGroupKFold/4"
+    },
+    "gse45827-s7": {
+      "sha256": "bb61246b316d25e8193dfac4a0072a7a8e0a776843a4d8e7fac028603cc5d35e",
+      "development_samples": 97,
+      "holdout_samples": 33,
+      "group_overlap": 0,
+      "splitter": "StratifiedShuffleSplit/0.25"
+    },
+    "gse45827-s42": {
+      "sha256": "91ee51d5d76270430f252b17c310aa435e78467edbc11519bcb2efa5c837fc26",
+      "development_samples": 97,
+      "holdout_samples": 33,
+      "group_overlap": 0,
+      "splitter": "StratifiedShuffleSplit/0.25"
+    },
+    "gse45827-s2026": {
+      "sha256": "c7556aca88e5107d64d9c4b6b6db9e947c177bc94e0310a2480eb249536a4d38",
+      "development_samples": 97,
+      "holdout_samples": 33,
+      "group_overlap": 0,
+      "splitter": "StratifiedShuffleSplit/0.25"
+    }
+  }
+}

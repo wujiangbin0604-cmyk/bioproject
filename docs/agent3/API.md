@@ -37,6 +37,7 @@
     "max_redundancy": 0.70,
     "max_robustness_drop": 0.15,
     "max_experiments": 4,
+    "min_candidates": 2,
     "max_seconds": 900,
     "max_tool_calls": 60,
     "max_fits": 200
@@ -46,7 +47,7 @@
 
 可选 dataset_id 为空时自主选择已导入、计算规模较小的数据集。约束以参数形式表达最精确；离线理解支持明确 accession、特征数、F1、Jaccard、冗余与退化要求，无法可靠理解的复杂要求应使用表单。自然语言只可收紧 API 的数值硬边界。
 
-`mode=fixed` 用于固定方法/K 对照；`adaptive` 使用当前选定提供商决策。`session_id` 可继承现有会话，必须匹配 project_id。状态是执行状态，`evaluation.target_met` 才表示科研目标是否达到；任务正常完成不保证目标满足。
+`mode=fixed` 始终执行固定方法/K 流程；`adaptive` 使用当前选定提供商决策。`min_candidates` 指定最少实际完成候选数，默认 1，上限为 `max_experiments`。模型每轮接收已完成工具和待完成要求，多工具提议按首项执行后重新规划。`session_id` 可继承现有会话，必须匹配 project_id。执行状态与 `evaluation.target_met` 分别表示流程完成和科研目标达成。
 
 SSE 的 `research_event` 包含持久事件 id/kind/时间和修订号；`snapshot` 包含最新完整任务。模型文本分片写入 `assistant_stream` 后触发 `message_delta` 事件；工具启动/完成、真实折进度和计划修订均触发快照。重连首先补持久事件，再发送当前快照；前端不依赖虚构计时进度。
 

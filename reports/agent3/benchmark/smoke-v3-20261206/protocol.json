@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-06T02:42:10Z",
+  "datasets": {
+    "gse45827": {
+      "dataset_id": "gse45827",
+      "version": "214fa88857063900",
+      "samples": 130,
+      "features": 29873,
+      "classes": 4,
+      "class_counts": {
+        "Basal/TN": 41,
+        "HER2": 30,
+        "Luminal B": 30,
+        "Luminal A": 29
+      },
+      "matrix_sha256": "971ad219b59abd88ee0072932c6ba6149c1cbe18ec0620913c880e65d9f6d79a",
+      "samples_sha256": "9c67dcbb80e2bd7dbdbe0de7a1799221d9bf145ce29c114b5af2534e9651b70d",
+      "split_protocol": "分层CV；源数据技术重复已取均值；来源批次校正/表达过滤已在整队列执行，评价为探索性内部CV"
+    }
+  },
+  "seeds": [
+    42
+  ],
+  "budgets": [
+    2
+  ],
+  "arms": [
+    "llm"
+  ],
+  "methods": [
+    "anova",
+    "variance",
+    "srg_v2",
+    "mrmr"
+  ],
+  "model": "configured OpenAI-compatible provider",
+  "runtime": {
+    "python": "3.14.0",
+    "numpy": "2.4.2",
+    "scikit-learn": "1.8.0",
+    "joblib": "1.5.3"
+  },
+  "folds": 3,
+  "classifier_parameters": {
+    "c": 1.0
+  },
+  "worker_limits": {
+    "max_concurrent_tasks": 1,
+    "numeric_threads": 1,
+    "timeout_seconds": 900,
+    "memory_limit_mb": 2048,
+    "minimum_available_memory_mb": 512,
+    "max_saved_tasks": 100,
+    "n_splits": 5,
+    "n_repeats": 20,
+    "random_state": 42
+  },
+  "constraints": {
+    "target_macro_f1": 0.85,
+    "min_stability": 0.25,
+    "max_redundancy": 0.65,
+    "max_features": 20,
+    "min_candidates": 2,
+    "max_seconds": 360,
+    "max_tool_calls": 24
+  },
+  "outer_evaluation": "All search tasks are frozen before holdout prediction; quarter holdout per seed",
+  "evaluation_unit": "paired dataset/seed/budget; aggregate within dataset before equal-weight dataset means",
+  "sources": {
+    "backend/agent_benchmark.py": "a4d1e0a2a14f4012a8742ea97b4332a57db4ce0aa98b0d334a825fdd0c4d7516",
+    "backend/app/agent/__init__.py": "9b7e656d5216ff15b2a09c8391ca594a06605810406e60dff19ecfd18885a76b",
+    "backend/app/agent/analysis.py": "b189414b22641b50d04b96d1012f1044ac353d8148214377ded59d0ff0da447c",
+    "backend/app/agent/evaluator.py": "01f32c7d8fcc0230e47eb5aef9252b6a1ec23df7987d76903de7729a6b7f7530",
+    "backend/app/agent/evidence.py": "5322ce7c9f31bb9a5211328f309728f47c7243f7bcc5d2f4693a7f4b8a19f681",
+    "backend/app/agent/memory.py": "566be30172316404f9e2787ada90166d3d5bfc714dbaf655d910616a1077621a",
+    "backend/app/agent/orchestrator.py": "9e87080187da556426c69976c42e1974494b36bf472eaedcf5665d936538a25c",
+    "backend/app/agent/planner.py": "077631237b278b1d173697dc0b297ccfccc69bbea3244982f183c27229633a8e",
+    "backend/app/agent/provider.py": "691170f1e9b296fd0264fc7305656b0e0ec1c9315da24bb63a1e114d092c0e10",
+    "backend/app/agent/report.py": "92e7cb2986578945b53c1628aff4a2435719da6baef5bebae85ea9f9571953f4",
+    "backend/app/agent/research_methods.py": "3f6ffb237d02bcc523cd4fdc133dbe1d6a15a23947491fa27df903c1d0a6c62c",
+    "backend/app/agent/routes.py": "f65b0a713fc98531eaaef6906104c5ed0fcd80bb99bcb05ac3e7e2a08e53d97b",
+    "backend/app/agent/schemas.py": "3c02455f7aaeeb01c800695ba9d22e9ac9720713bd41b4de0ff41685c40c84b2",
+    "backend/app/agent/selectors.py": "71558c17bba1eb42ff249da7c2f4364be234bed082000b62981e4ba1714c1918",
+    "backend/app/agent/settings.py": "cc4a7b317cc23f08d53120b6e7c24883422d25d7021384c0747dbd73a58d1a96",
+    "backend/app/agent/srg_original.py": "23bc18bea0b3aaaeab533fe74ddd0f642ce07e54a20613a85d3446776af0e136",
+    "backend/app/agent/tools.py": "06ffa6d66fedfedcf2ad06a8795c08245b4c4c460d1ee5aa5c75f41f9fba4de0",
+    "backend/app/platform2/__init__.py": "a0b5ab5655bd84090a3e7288cfd74aab2e76812d5542755e59f101e5766d1e1d",
+    "backend/app/platform2/data.py": "e61e84612b7146c4a750e286e34448cb5441a3a9dd9b62c6072d1a6eeab6a6a1",
+    "backend/app/platform2/engine.py": "b5e6e049e59ce074599cbc6109a8f1d6b2e6149bdf4d304c40c52a9b4af73eea",
+    "backend/app/platform2/jobs.py": "fe87421605d61b3252df6d20ba4cdb972574909adf6bddc0971cde60cd86b265",
+    "backend/app/platform2/models.py": "21d4770a68075bb69a3820904698afe937823cd465df0596e4097796e15d6b56",
+    "backend/app/platform2/routes.py": "f50efe0795364276fcf699d08363cdcc2904bd3e7b4eed8a2cf72ab232991f99",
+    "backend/app/platform2/worker.py": "4ccacf09bc380f87fc3899258c3b8c10b52426c35b9420d214066f7dff7b572d"
+  },
+  "cases": [
+    {
+      "case_id": "gse45827-s42-b2-llm",
+      "cell": "gse45827-s42-b2",
+      "dataset_id": "gse45827",
+      "seed": 42,
+      "budget": 2,
+      "arm": "llm"
+    }
+  ],
+  "partitions": {
+    "gse45827-s42": {
+      "sha256": "91ee51d5d76270430f252b17c310aa435e78467edbc11519bcb2efa5c837fc26",
+      "development_samples": 97,
+      "holdout_samples": 33,
+      "group_overlap": 0,
+      "splitter": "StratifiedShuffleSplit/0.25"
+    }
+  }
+}

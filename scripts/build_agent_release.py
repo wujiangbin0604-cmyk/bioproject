@@ -14,7 +14,7 @@ def safe(name):
         return False
     if name=='reports/agent3/release.json':
         return False
-    if any(p in {'.git','node_modules','__pycache__','research_memory','experiment_runs','model_registry','account_data','account_delivery','results','research_extensions'} or p.startswith(('.venv','.vendor','.env')) for p in parts):
+    if any(p in {'.git','node_modules','__pycache__','research_memory','benchmark_runs','experiment_runs','model_registry','account_data','account_delivery','results','research_extensions'} or p.startswith(('.venv','.vendor','.env')) for p in parts):
         return False
     if name.startswith(('deployment/reports/','final_delivery/','server_updates/GeneScope3')) or name.endswith(('.zip','.log','.pyc','.sqlite3','.sqlite3-wal','.sqlite3-shm','.tar','.tar.gz')):
         return False

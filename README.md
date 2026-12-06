@@ -39,6 +39,7 @@ Linux/macOS：`sh start_agent.sh`。默认访问 http://127.0.0.1:8787 。已有
 |数据库迁移/环境/更新|[DEPLOYMENT](docs/agent3/DEPLOYMENT.md)|
 |科研与教学指南|[USER_GUIDE](docs/agent3/USER_GUIDE.md)|
 |测试和真实运行记录|[VALIDATION](docs/agent3/VALIDATION.md) · [真实场景](reports/agent3/acceptance.json)|
+|多数据集 Agent 对照|[设计与运行](docs/agent3/BENCHMARK.md) · [54 任务结果](reports/agent3/benchmark/md-20261206-final/ANALYSIS.md) · [CSV](reports/agent3/benchmark/md-20261206-final/results.csv)|
 |完整任务演示|[实际录屏](reports/agent3/GeneScope3_demo.webm)|
 |服务器更新 ZIP|[GeneScope3_Agent_20261205.zip](server_updates/GeneScope3_Agent_20261205.zip) · [SHA-256](server_updates/GeneScope3_Agent_20261205.zip.sha256)|
 

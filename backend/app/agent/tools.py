@@ -158,6 +158,8 @@ class ToolExecutor:
                 raise ValueError('数据版本已变化')
             return self.datasets.summary(args['dataset_id'])
         if name=='create_experiment':
+            if args['selection'] not in req['methods'] or not set(args['algorithms']).issubset(req['algorithms']):
+                raise ValueError('实验方法和分类器必须来自任务指定的候选集合')
             if args['folds']!=req['folds'] or args['seed']!=req['seed'] or args['repeats']!=1:
                 raise ValueError('自动搜索必须使用同一折数、种子与单次CV重复协议')
             meta=self.datasets.load(args['dataset_id'],s['dataset_version']).metadata

@@ -19,7 +19,7 @@ def public_path(relative):
         return False
     if any(p in {'.git', 'node_modules', '__pycache__', 'wheelhouse', 'local_dist', 'experiment_runs', 'model_registry'} or p.startswith(('.venv', '.vendor', '.env')) for p in part.parts):
         return False
-    if part.parts[0] in {'results', 'reports', 'design-reference', 'final_delivery', 'paper', 'account_data', 'account_delivery'}:
+    if part.parts[0] in {'results', 'reports', 'design-reference', 'final_delivery', 'paper', 'account_data', 'account_delivery', 'benchmark_runs', 'research_memory'}:
         return False
     if part.parts[0] == 'datasets' and relative != 'datasets/registry.json':
         return False

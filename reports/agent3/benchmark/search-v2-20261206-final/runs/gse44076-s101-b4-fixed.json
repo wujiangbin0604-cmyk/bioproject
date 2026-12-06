@@ -1,0 +1,628 @@
+{
+  "case_id": "gse44076-s101-b4-fixed",
+  "cell": "gse44076-s101-b4",
+  "dataset_id": "gse44076",
+  "seed": 101,
+  "budget": 4,
+  "arm": "fixed",
+  "task_id": "5f3c634bda3b49c9b8c8a87c48a1b7b3",
+  "status": "completed",
+  "error": null,
+  "provider": "adaptive-policy (无LLM)",
+  "target_met": false,
+  "best": {
+    "algorithm": "linear_svc",
+    "macro_f1": 0.8750876440774528,
+    "macro_f1_std": 0.02134931048102533,
+    "n_features": 20,
+    "jaccard_mean": 0.5794871794871795,
+    "mean_abs_correlation": 0.905984729833483,
+    "fit_seconds": 0.4662688999378588,
+    "model_id": "bd21a1119a184f60842a86cde25ab15e",
+    "experiment_id": "c474f9cd0aa3414f8f31c013ed1bc6b6",
+    "checks": {
+      "performance": true,
+      "features": true,
+      "stability": true,
+      "redundancy": false,
+      "robustness": true
+    },
+    "target_met": false,
+    "worst_mean_drop": null
+  },
+  "experiments": [
+    {
+      "experiment_id": "c474f9cd0aa3414f8f31c013ed1bc6b6",
+      "dataset_id": "gse44076",
+      "dataset_version": "6aa60cf839acc25f",
+      "configuration": {
+        "dataset_id": "gse44076",
+        "algorithms": [
+          "linear_svc"
+        ],
+        "selection": "anova",
+        "k": 20,
+        "folds": 3,
+        "seed": 101,
+        "repeats": 1,
+        "c": 1.0,
+        "gamma": "scale",
+        "n_estimators": 100,
+        "max_depth": 10
+      },
+      "split_sha256": "1c1e2bda6be2d4bb2ce1028a3dfc77e3f9d5b063ac3bb58d38a5057e3ae5bd51",
+      "results": [
+        {
+          "algorithm": "linear_svc",
+          "macro_f1": 0.8750876440774528,
+          "macro_f1_std": 0.02134931048102533,
+          "n_features": 20,
+          "jaccard_mean": 0.5794871794871795,
+          "mean_abs_correlation": 0.905984729833483,
+          "fit_seconds": 0.4662688999378588,
+          "model_id": "bd21a1119a184f60842a86cde25ab15e"
+        }
+      ],
+      "reused": false,
+      "fingerprint": "602892b9e2533ed0a5dc32528ea1de202c1e2ed8a1bd5f309d9fdeac700f38b1"
+    },
+    {
+      "experiment_id": "de8150a6309944d9af840e830ef7b01c",
+      "dataset_id": "gse44076",
+      "dataset_version": "6aa60cf839acc25f",
+      "configuration": {
+        "dataset_id": "gse44076",
+        "algorithms": [
+          "linear_svc"
+        ],
+        "selection": "variance",
+        "k": 20,
+        "folds": 3,
+        "seed": 101,
+        "repeats": 1,
+        "c": 1.0,
+        "gamma": "scale",
+        "n_estimators": 100,
+        "max_depth": 10
+      },
+      "split_sha256": "1c1e2bda6be2d4bb2ce1028a3dfc77e3f9d5b063ac3bb58d38a5057e3ae5bd51",
+      "results": [
+        {
+          "algorithm": "linear_svc",
+          "macro_f1": 0.8446960969027243,
+          "macro_f1_std": 0.0899949299897977,
+          "n_features": 20,
+          "jaccard_mean": 0.7918313570487484,
+          "mean_abs_correlation": 0.6179863865804903,
+          "fit_seconds": 0.26567960003740154,
+          "model_id": "73c639e8a2b8496ba0cf1346768ef7f3"
+        }
+      ],
+      "reused": false,
+      "fingerprint": "ed095fd1a77af5ee8bc815ded494748cc1b1f126ae952a5c736d542b5e6268ae"
+    },
+    {
+      "experiment_id": "b2739fbfc5fc491fae6163a77218e64d",
+      "dataset_id": "gse44076",
+      "dataset_version": "6aa60cf839acc25f",
+      "configuration": {
+        "dataset_id": "gse44076",
+        "algorithms": [
+          "linear_svc"
+        ],
+        "selection": "srg_v2",
+        "k": 20,
+        "folds": 3,
+        "seed": 101,
+        "repeats": 1,
+        "c": 1.0,
+        "gamma": "scale",
+        "n_estimators": 100,
+        "max_depth": 10
+      },
+      "split_sha256": "1c1e2bda6be2d4bb2ce1028a3dfc77e3f9d5b063ac3bb58d38a5057e3ae5bd51",
+      "results": [
+        {
+          "algorithm": "linear_svc",
+          "macro_f1": 0.872471655328798,
+          "macro_f1_std": 0.023251112881650278,
+          "n_features": 20,
+          "jaccard_mean": 0.5589743589743589,
+          "mean_abs_correlation": 0.9059333638606347,
+          "fit_seconds": 5.295384099968942,
+          "model_id": "cb5eb11061b641968e3ae9cd1ebc299c"
+        }
+      ],
+      "reused": false,
+      "fingerprint": "916417877261453843b6e7eae380c55a7e3d4955724e7492b17a6a80396284be"
+    },
+    {
+      "experiment_id": "c72ab619fc8049de8cfb5ebb5190841d",
+      "dataset_id": "gse44076",
+      "dataset_version": "6aa60cf839acc25f",
+      "configuration": {
+        "dataset_id": "gse44076",
+        "algorithms": [
+          "linear_svc"
+        ],
+        "selection": "mrmr",
+        "k": 20,
+        "folds": 3,
+        "seed": 101,
+        "repeats": 1,
+        "c": 1.0,
+        "gamma": "scale",
+        "n_estimators": 100,
+        "max_depth": 10
+      },
+      "split_sha256": "1c1e2bda6be2d4bb2ce1028a3dfc77e3f9d5b063ac3bb58d38a5057e3ae5bd51",
+      "results": [
+        {
+          "algorithm": "linear_svc",
+          "macro_f1": 0.9862784147475415,
+          "macro_f1_std": 0.011891620201156809,
+          "n_features": 20,
+          "jaccard_mean": 0.21212121212121213,
+          "mean_abs_correlation": 0.7288223257769214,
+          "fit_seconds": 5.879641400009859,
+          "model_id": "e7fce86b4d0045b4bbb1d6ae65838794"
+        }
+      ],
+      "reused": false,
+      "fingerprint": "9e7b7de82dbf77c108b496d38f61676f5faf7bbc5f073e26aa2afdca6dd96f89"
+    }
+  ],
+  "tool_calls": 13,
+  "failed_tool_calls": 0,
+  "tools": [
+    {
+      "name": "list_datasets",
+      "arguments": {},
+      "status": "completed",
+      "elapsed_seconds": 0.026803399989148602,
+      "error": null
+    },
+    {
+      "name": "inspect_dataset",
+      "arguments": {
+        "dataset_id": "gse44076"
+      },
+      "status": "completed",
+      "elapsed_seconds": 0.030782099987845868,
+      "error": null
+    },
+    {
+      "name": "analyze_data_quality",
+      "arguments": {
+        "dataset_id": "gse44076"
+      },
+      "status": "completed",
+      "elapsed_seconds": 0.07274750000215136,
+      "error": null
+    },
+    {
+      "name": "analyze_gene_expression",
+      "arguments": {
+        "dataset_id": "gse44076"
+      },
+      "status": "completed",
+      "elapsed_seconds": 0.1407737000263296,
+      "error": null
+    },
+    {
+      "name": "create_experiment",
+      "arguments": {
+        "dataset_id": "gse44076",
+        "selection": "anova",
+        "k": 20,
+        "folds": 3,
+        "seed": 101,
+        "algorithms": [
+          "linear_svc"
+        ]
+      },
+      "status": "completed",
+      "elapsed_seconds": 3.833591800008435,
+      "error": null
+    },
+    {
+      "name": "create_experiment",
+      "arguments": {
+        "dataset_id": "gse44076",
+        "selection": "variance",
+        "k": 20,
+        "folds": 3,
+        "seed": 101,
+        "algorithms": [
+          "linear_svc"
+        ]
+      },
+      "status": "completed",
+      "elapsed_seconds": 3.317345799994655,
+      "error": null
+    },
+    {
+      "name": "create_experiment",
+      "arguments": {
+        "dataset_id": "gse44076",
+        "selection": "srg_v2",
+        "k": 20,
+        "folds": 3,
+        "seed": 101,
+        "algorithms": [
+          "linear_svc"
+        ]
+      },
+      "status": "completed",
+      "elapsed_seconds": 10.577796799974749,
+      "error": null
+    },
+    {
+      "name": "create_experiment",
+      "arguments": {
+        "dataset_id": "gse44076",
+        "selection": "mrmr",
+        "k": 20,
+        "folds": 3,
+        "seed": 101,
+        "algorithms": [
+          "linear_svc"
+        ]
+      },
+      "status": "completed",
+      "elapsed_seconds": 11.008404599997448,
+      "error": null
+    },
+    {
+      "name": "compare_experiments",
+      "arguments": {
+        "experiment_ids": [
+          "c474f9cd0aa3414f8f31c013ed1bc6b6",
+          "de8150a6309944d9af840e830ef7b01c",
+          "b2739fbfc5fc491fae6163a77218e64d",
+          "c72ab619fc8049de8cfb5ebb5190841d"
+        ]
+      },
+      "status": "completed",
+      "elapsed_seconds": 0.06588119998923503,
+      "error": null
+    },
+    {
+      "name": "analyze_feature_stability",
+      "arguments": {
+        "experiment_id": "c474f9cd0aa3414f8f31c013ed1bc6b6"
+      },
+      "status": "completed",
+      "elapsed_seconds": 0.03505939999013208,
+      "error": null
+    },
+    {
+      "name": "analyze_feature_redundancy",
+      "arguments": {
+        "experiment_id": "c474f9cd0aa3414f8f31c013ed1bc6b6"
+      },
+      "status": "completed",
+      "elapsed_seconds": 0.03809679998084903,
+      "error": null
+    },
+    {
+      "name": "generate_research_report",
+      "arguments": {},
+      "status": "completed",
+      "elapsed_seconds": 0.07940459999372251,
+      "error": null
+    },
+    {
+      "name": "export_research_artifacts",
+      "arguments": {},
+      "status": "completed",
+      "elapsed_seconds": 0.15753009999752976,
+      "error": null
+    }
+  ],
+  "experiment_count": 4,
+  "candidate_count": 4,
+  "used_fits": 16,
+  "runtime_seconds": 30.682365100015886,
+  "wall_seconds": 31.21388019999722,
+  "resource_wait_seconds": 0.16292560001602396,
+  "cache_trims": 0,
+  "decisions": [
+    "检查可用数据集与真实导入状态",
+    "绑定来源、版本与验证协议",
+    "核验矩阵完整性与样本质量",
+    "查看真实开发集表达结构",
+    "固定工作流：按预先列出的方法执行相同特征预算",
+    "固定工作流：按预先列出的方法执行相同特征预算",
+    "固定工作流：按预先列出的方法执行相同特征预算",
+    "固定工作流：按预先列出的方法执行相同特征预算",
+    "在相同开发划分比较所有候选",
+    "核对候选的稳定性与冗余证据",
+    "核对候选的稳定性与冗余证据",
+    "汇总真实指标、未达目标与工件引用",
+    "导出可复核证据与校验清单"
+  ],
+  "plan": [
+    {
+      "name": "list_datasets",
+      "arguments": {}
+    },
+    {
+      "name": "inspect_dataset",
+      "arguments": {
+        "dataset_id": "gse44076"
+      }
+    },
+    {
+      "name": "analyze_data_quality",
+      "arguments": {
+        "dataset_id": "gse44076"
+      }
+    },
+    {
+      "name": "analyze_gene_expression",
+      "arguments": {
+        "dataset_id": "gse44076"
+      }
+    },
+    {
+      "name": "create_experiment",
+      "arguments": {
+        "dataset_id": "gse44076",
+        "selection": "anova",
+        "k": 20,
+        "folds": 3,
+        "seed": 101,
+        "algorithms": [
+          "linear_svc"
+        ]
+      }
+    },
+    {
+      "name": "create_experiment",
+      "arguments": {
+        "dataset_id": "gse44076",
+        "selection": "variance",
+        "k": 20,
+        "folds": 3,
+        "seed": 101,
+        "algorithms": [
+          "linear_svc"
+        ]
+      }
+    },
+    {
+      "name": "create_experiment",
+      "arguments": {
+        "dataset_id": "gse44076",
+        "selection": "srg_v2",
+        "k": 20,
+        "folds": 3,
+        "seed": 101,
+        "algorithms": [
+          "linear_svc"
+        ]
+      }
+    },
+    {
+      "name": "create_experiment",
+      "arguments": {
+        "dataset_id": "gse44076",
+        "selection": "mrmr",
+        "k": 20,
+        "folds": 3,
+        "seed": 101,
+        "algorithms": [
+          "linear_svc"
+        ]
+      }
+    },
+    {
+      "name": "compare_experiments",
+      "arguments": {
+        "experiment_ids": [
+          "c474f9cd0aa3414f8f31c013ed1bc6b6",
+          "de8150a6309944d9af840e830ef7b01c",
+          "b2739fbfc5fc491fae6163a77218e64d",
+          "c72ab619fc8049de8cfb5ebb5190841d"
+        ]
+      }
+    },
+    {
+      "name": "analyze_feature_stability",
+      "arguments": {
+        "experiment_id": "c474f9cd0aa3414f8f31c013ed1bc6b6"
+      }
+    },
+    {
+      "name": "analyze_feature_redundancy",
+      "arguments": {
+        "experiment_id": "c474f9cd0aa3414f8f31c013ed1bc6b6"
+      }
+    },
+    {
+      "name": "generate_research_report",
+      "arguments": {}
+    },
+    {
+      "name": "export_research_artifacts",
+      "arguments": {}
+    }
+  ],
+  "search_guidance": null,
+  "planning_rejections": [],
+  "protocol_valid": true,
+  "report_verified": true,
+  "artifacts_verified": true,
+  "evidence": [
+    {
+      "path": "workspaces/gse44076-s101-b4-fixed/research_memory/artifacts/5f3c634bda3b49c9b8c8a87c48a1b7b3/d409dd4743ec4ad5940e3e7a76e906fd.json",
+      "sha256": "e4fe1d77cce5bb0a4ecba7bb3f146b9c52afbc48c839d1763475d385d99c2b22",
+      "bytes": 6116
+    },
+    {
+      "path": "workspaces/gse44076-s101-b4-fixed/research_memory/artifacts/5f3c634bda3b49c9b8c8a87c48a1b7b3/2b671f9fd87449348dd0f883c00caa9b.json",
+      "sha256": "543b4af4e38e6505b00ace94ca861bc48d0eee90e2d226c106a3287f6ffb3419",
+      "bytes": 2213
+    },
+    {
+      "path": "workspaces/gse44076-s101-b4-fixed/research_memory/artifacts/5f3c634bda3b49c9b8c8a87c48a1b7b3/89e978ba4c25419e90617f4ee9e442c2.json",
+      "sha256": "5d2235e85e5f08030e843721594deff25758f76bfc6fe14f83bffaf53b7e480a",
+      "bytes": 1142
+    },
+    {
+      "path": "workspaces/gse44076-s101-b4-fixed/research_memory/artifacts/5f3c634bda3b49c9b8c8a87c48a1b7b3/450a0ebbdeca42fb81c40a1dace61a77.json",
+      "sha256": "b875314c5f45965b8f741a057236ab1dd1efb298c4338f809050e33f0487e9ef",
+      "bytes": 39903
+    },
+    {
+      "path": "workspaces/gse44076-s101-b4-fixed/research_memory/artifacts/5f3c634bda3b49c9b8c8a87c48a1b7b3/cf6b53b8ebaf4d609ad4676acb69afce.json",
+      "sha256": "82907306a0a4b4533bd51efb76ab9808e11cd3fbd0c09f5a4c4a2acdb4ea6e52",
+      "bytes": 978
+    },
+    {
+      "path": "workspaces/gse44076-s101-b4-fixed/experiment_runs/de8150a6309944d9af840e830ef7b01c/folds.json",
+      "sha256": "3e466d3a7a8f52a97d8ccd2b1a0abbc9f22a58bf1afaafa3b5c361f0e05fe634",
+      "bytes": 1277
+    },
+    {
+      "path": "workspaces/gse44076-s101-b4-fixed/experiment_runs/de8150a6309944d9af840e830ef7b01c/results.json",
+      "sha256": "4155b48fdbc03da4d8f33d7aed0fd22f9fa9e23812753b6ee8b5e1ec6141c2e7",
+      "bytes": 55544
+    },
+    {
+      "path": "workspaces/gse44076-s101-b4-fixed/experiment_runs/de8150a6309944d9af840e830ef7b01c/selection_sets.json",
+      "sha256": "c123c8af5fe97b41940f21054fb0ee404686fed01f3b43ca5b7da24fbf0511aa",
+      "bytes": 1128
+    },
+    {
+      "path": "workspaces/gse44076-s101-b4-fixed/experiment_runs/de8150a6309944d9af840e830ef7b01c/split_indices.json",
+      "sha256": "1c1e2bda6be2d4bb2ce1028a3dfc77e3f9d5b063ac3bb58d38a5057e3ae5bd51",
+      "bytes": 6582
+    },
+    {
+      "path": "workspaces/gse44076-s101-b4-fixed/research_memory/artifacts/5f3c634bda3b49c9b8c8a87c48a1b7b3/01c043e1fa454c9995c08d6dd8e549c3.json",
+      "sha256": "3599bfa408d3800ce267fdd7d2878de9a536ae8387102a7a701605987d43247e",
+      "bytes": 982
+    },
+    {
+      "path": "workspaces/gse44076-s101-b4-fixed/experiment_runs/b2739fbfc5fc491fae6163a77218e64d/folds.json",
+      "sha256": "6afa2e0f33cbaf4cbbb94d87d0fd8b49388e7f9935fb96e0ddb33e173754f6c1",
+      "bytes": 1273
+    },
+    {
+      "path": "workspaces/gse44076-s101-b4-fixed/experiment_runs/b2739fbfc5fc491fae6163a77218e64d/results.json",
+      "sha256": "829ed4cbdbaf32da8316bd0e563cc3fe3e5babe835a767ad82ce85620a9f1d87",
+      "bytes": 50041
+    },
+    {
+      "path": "workspaces/gse44076-s101-b4-fixed/experiment_runs/b2739fbfc5fc491fae6163a77218e64d/selection_sets.json",
+      "sha256": "67536e79965a2b65c0b58f2f51082055fb0e2960edaf44abee86579744d1e09c",
+      "bytes": 1122
+    },
+    {
+      "path": "workspaces/gse44076-s101-b4-fixed/experiment_runs/b2739fbfc5fc491fae6163a77218e64d/split_indices.json",
+      "sha256": "1c1e2bda6be2d4bb2ce1028a3dfc77e3f9d5b063ac3bb58d38a5057e3ae5bd51",
+      "bytes": 6582
+    },
+    {
+      "path": "workspaces/gse44076-s101-b4-fixed/research_memory/artifacts/5f3c634bda3b49c9b8c8a87c48a1b7b3/b3a603d26457447d9227bb88a6ac6cc9.json",
+      "sha256": "01f69df11b7eebdc64f5f42160152107e3b20d5e64ed1853e253f3a94d6ebdf7",
+      "bytes": 979
+    },
+    {
+      "path": "workspaces/gse44076-s101-b4-fixed/experiment_runs/c72ab619fc8049de8cfb5ebb5190841d/folds.json",
+      "sha256": "e0c3204327220af90bed9356f81c22318d9d6d5bf30bf1896bc3795ce33165ef",
+      "bytes": 1229
+    },
+    {
+      "path": "workspaces/gse44076-s101-b4-fixed/experiment_runs/c72ab619fc8049de8cfb5ebb5190841d/results.json",
+      "sha256": "3e961acc4378ce7d21bd7e2b50c976bd13bc829ef875b95c4f3c33649fbdd1d7",
+      "bytes": 51833
+    },
+    {
+      "path": "workspaces/gse44076-s101-b4-fixed/experiment_runs/c72ab619fc8049de8cfb5ebb5190841d/selection_sets.json",
+      "sha256": "8e2160c455e2fe99997a5e277cc5376c0ef09184a2635ea040a830cbb7f667a8",
+      "bytes": 1130
+    },
+    {
+      "path": "workspaces/gse44076-s101-b4-fixed/experiment_runs/c72ab619fc8049de8cfb5ebb5190841d/split_indices.json",
+      "sha256": "1c1e2bda6be2d4bb2ce1028a3dfc77e3f9d5b063ac3bb58d38a5057e3ae5bd51",
+      "bytes": 6582
+    },
+    {
+      "path": "workspaces/gse44076-s101-b4-fixed/research_memory/artifacts/5f3c634bda3b49c9b8c8a87c48a1b7b3/474a3ee0348247d8b56311e914433a14.json",
+      "sha256": "317f102bbf64f9f1d8e9f2f449105796c4a0a1376e7532dfdd5518f7edfb72c5",
+      "bytes": 979
+    },
+    {
+      "path": "workspaces/gse44076-s101-b4-fixed/research_memory/artifacts/5f3c634bda3b49c9b8c8a87c48a1b7b3/c560c1eb78a544d294ad9d47cd591c38.json",
+      "sha256": "71d836f7682789d2609c0a59ea0485cbb19adce647412f66012f75f3d33a4149",
+      "bytes": 4056
+    },
+    {
+      "path": "workspaces/gse44076-s101-b4-fixed/research_memory/artifacts/5f3c634bda3b49c9b8c8a87c48a1b7b3/9c6101ded3b945d4b007bea9b0969463.json",
+      "sha256": "55aea1cf038708e25ae45cd7a4c3f8d945489777f06973e5cc03d33e04054ce1",
+      "bytes": 3713
+    },
+    {
+      "path": "workspaces/gse44076-s101-b4-fixed/experiment_runs/c474f9cd0aa3414f8f31c013ed1bc6b6/folds.json",
+      "sha256": "07797a3d15e3c12b3956cc7c9641d202ff9fc3efcf9b8ef5cbe00bca98d2853d",
+      "bytes": 1276
+    },
+    {
+      "path": "workspaces/gse44076-s101-b4-fixed/experiment_runs/c474f9cd0aa3414f8f31c013ed1bc6b6/results.json",
+      "sha256": "63e58250e87b141e0d179a78270860a504ee3d4024b3cb83813a8a0c4a39516f",
+      "bytes": 56338
+    },
+    {
+      "path": "workspaces/gse44076-s101-b4-fixed/experiment_runs/c474f9cd0aa3414f8f31c013ed1bc6b6/selection_sets.json",
+      "sha256": "765c5522713fb498f58b49af05a5e9fa9fb6b389bb86bbb4fab284a3ca44efab",
+      "bytes": 1123
+    },
+    {
+      "path": "workspaces/gse44076-s101-b4-fixed/experiment_runs/c474f9cd0aa3414f8f31c013ed1bc6b6/split_indices.json",
+      "sha256": "1c1e2bda6be2d4bb2ce1028a3dfc77e3f9d5b063ac3bb58d38a5057e3ae5bd51",
+      "bytes": 6582
+    },
+    {
+      "path": "workspaces/gse44076-s101-b4-fixed/research_memory/artifacts/5f3c634bda3b49c9b8c8a87c48a1b7b3/c1b992e61f9c4cccb4391b95e43b781f.json",
+      "sha256": "79e53a0bda6fb40ea214f0b47127e6507afef6f84a1afef476b9f7f241fa330b",
+      "bytes": 267
+    },
+    {
+      "path": "workspaces/gse44076-s101-b4-fixed/research_memory/artifacts/5f3c634bda3b49c9b8c8a87c48a1b7b3/e3f45656c65f488ab7f82877e5bd0e46.json",
+      "sha256": "6ab9c0982659b00a35803593899350b301aa4d8a209f5c881dae121f6dea9f81",
+      "bytes": 327
+    },
+    {
+      "path": "workspaces/gse44076-s101-b4-fixed/research_memory/artifacts/5f3c634bda3b49c9b8c8a87c48a1b7b3/fc90ad6147274eb6b2e286f041208dab.json",
+      "sha256": "f2afb7f3a68fc19aa5c54935615810032d566fee0814dcc42ccf926bdc331f91",
+      "bytes": 354
+    },
+    {
+      "path": "workspaces/gse44076-s101-b4-fixed/research_memory/artifacts/5f3c634bda3b49c9b8c8a87c48a1b7b3/report.md",
+      "sha256": "307645460ec57c61a0ff03d88af424367e46b4f697de8731302897dec30e54af",
+      "bytes": 15936
+    },
+    {
+      "path": "workspaces/gse44076-s101-b4-fixed/research_memory/artifacts/5f3c634bda3b49c9b8c8a87c48a1b7b3/research_artifacts.zip",
+      "sha256": "0320a4e0fa844ae85d286f968e3d80d202959ef2c84b7f4d8f0dbf3150fe3dd3",
+      "bytes": 87825
+    }
+  ],
+  "state_sha256": "57872ad4cb0f42909c8ab29872e93fd0303c811686eee01d3259b1a729edbb1c",
+  "state_path": "states/gse44076-s101-b4-fixed-5f3c634bda3b49c9b8c8a87c48a1b7b3.json",
+  "provider_requests": [],
+  "usage": {
+    "requests": 0,
+    "reported_requests": 0,
+    "model_seconds": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0
+  },
+  "research_completed": true
+}

@@ -1,0 +1,44 @@
+{
+  "macro_f1": 0.597212543554007,
+  "balanced_accuracy": 0.6557017543859649,
+  "confusion_matrix": [
+    [
+      10,
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      0,
+      6,
+      0
+    ],
+    [
+      2,
+      1,
+      15,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      6
+    ]
+  ],
+  "labels": [
+    "少突胶质细胞瘤",
+    "星形细胞瘤",
+    "胶质母细胞瘤",
+    "非肿瘤"
+  ],
+  "samples": 44,
+  "prediction_sha256": "658b2fc0aaa43a303dc1d981136908e8334f6078d1ddf939146267af8a8c5b89",
+  "model_artifact_sha256": "2d5c8b33f54e30fe6334f43a3edf8bc81fe23b22f774c507a69cf056b360725d",
+  "experiment_id": "2b70d3b6b74c48efb28f306615f7d17f",
+  "task_id": "c075c21f4bd0464ba4f2204b8889aec5",
+  "selected_k": 20,
+  "partition_sha256": "7145331a9bda909f09a5c792c36a18945f66a32b6e80fb50018ca2e99c945f7d",
+  "source_version": "410d2c8985e7737e"
+}

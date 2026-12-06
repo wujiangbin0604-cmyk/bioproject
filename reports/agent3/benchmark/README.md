@@ -4,6 +4,10 @@
 
 |记录|内容|
 |---|---|
+|[search-v2-20261206-final/UPGRADE.md](search-v2-20261206-final/UPGRADE.md)|规划优化：新种子 13/101/2027，72 任务、36 次重算；新旧 DeepSeek 的直接配对|
+|[search-v2-20261206-final/results.csv](search-v2-20261206-final/results.csv)|四组策略逐任务数据|
+|[search-v2-20261206/RESOURCE_PREFLIGHT.md](search-v2-20261206/RESOURCE_PREFLIGHT.md)|可用内存下降时的资源诊断记录，保留原失败状态|
+|[smoke-policy-v2-20261206/REPORT.md](smoke-policy-v2-20261206/REPORT.md)|既有种子 7 上的新旧规划功能检查|
 |[md-20261206-final/ANALYSIS.md](md-20261206-final/ANALYSIS.md)|正式固定矩阵：3 队列、3 种子、2 档预算、3 策略；54 任务及 18 次冻结配置重算|
 |[md-20261206-final/REPORT.md](md-20261206-final/REPORT.md)|按队列、预算、策略分组的指标与成本|
 |[md-20261206-final/results.csv](md-20261206-final/results.csv)|逐任务结果，可用 Excel 打开|

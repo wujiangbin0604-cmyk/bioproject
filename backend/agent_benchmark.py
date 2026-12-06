@@ -28,9 +28,11 @@ from backend.app.platform2.engine import runtime
 from backend.app.platform2.jobs import Jobs
 from backend.app.platform2.models import Models
 from backend.app.services.lab_jobs import LabJobs
+from backend.agent_reference import reference_modules, SNAPSHOT
+from backend.benchmark_resources import BenchmarkJobs
 
 ROOT = Path(__file__).resolve().parents[1]
-ARMS = ('fixed', 'adaptive', 'llm')
+ARMS = ('fixed', 'adaptive', 'llm', 'llm_reference')
 METHODS = ['anova', 'variance', 'srg_v2', 'mrmr']
 SEEDS = [7, 42, 2026]
 BUDGETS = [2, 4]
@@ -85,12 +87,15 @@ def create_protocol(root, datasets, seeds, budgets, arms):
                                                'classes', 'class_counts', 'matrix_sha256', 'samples_sha256', 'split_protocol']}
         for seed in seeds:
             partitions[f'{key}-s{seed}'] = partition(data.y, data.groups, seed)
-    files = [ROOT / 'backend/agent_benchmark.py', *sorted((ROOT / 'backend/app/agent').glob('*.py')),
+    files = [ROOT / 'backend/agent_benchmark.py', ROOT / 'backend/agent_reference.py', ROOT/'backend/benchmark_resources.py', ROOT/'backend/reference/agent_v1_001.sql', *sorted((ROOT / 'backend/app/agent').glob('*.py')),
              *sorted((ROOT / 'backend/app/platform2').glob('*.py'))]
     return dict(schema_version=1, created_at=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
                 datasets=snapshots, seeds=seeds, budgets=budgets, arms=arms, methods=METHODS,
                 model='configured OpenAI-compatible provider', runtime=runtime(), folds=3,
                 classifier_parameters={'c':1.0}, worker_limits=limits(),
+                reference=dict(commit='f4668af', snapshot_sha256=digest(SNAPSHOT)) if 'llm_reference' in arms else None,
+                resource_queue=dict(minimum_available_mb=limits()['minimum_available_memory_mb'],margin_mb=64,
+                                    maximum_wait_seconds=90,trim='caller process working set only'),
                 constraints=dict(target_macro_f1=.85, min_stability=.25, max_redundancy=.65,
                                  max_features=20, min_candidates=2, max_seconds=360, max_tool_calls=24),
                 outer_evaluation='All search tasks are frozen before holdout prediction; quarter holdout per seed',
@@ -137,8 +142,9 @@ def prepare_workspace(work, protocol, case):
 class MeteredProvider:
     name = 'openai-compatible'
 
-    def __init__(self, root):
-        self.inner = OpenAICompatibleProvider(root)
+    def __init__(self, root, reference=False):
+        cls=reference_modules()[1] if reference else OpenAICompatibleProvider
+        self.inner = cls(root)
         self.requests = []
 
     def decide(self, *args):
@@ -162,11 +168,14 @@ class MeteredProvider:
             self.requests.append(entry)
 
 
-def service(workspace, provider):
-    jobs = Jobs(workspace)
+def service(workspace, provider, reference=False):
+    jobs = BenchmarkJobs(workspace)
     # Benchmark workers use the same compute lease as the interactive laboratory.
     jobs.shared_runner = LabJobs(ROOT / 'results/lab_experiments')
-    return AgentOrchestrator(workspace, Datasets(workspace), jobs, provider_factory=lambda _: provider)
+    cls=reference_modules()[0] if reference else AgentOrchestrator
+    engine=cls(workspace, Datasets(workspace), jobs, provider_factory=lambda _: provider)
+    jobs.check_wait=lambda:[engine.check(key) for key in list(engine.threads)]
+    return engine
 
 
 def usage_summary(requests):
@@ -180,14 +189,17 @@ def usage_summary(requests):
 
 def run_case(work, output, protocol, case):
     workspace = prepare_workspace(work, protocol, case)
-    provider = MeteredProvider(ROOT) if case['arm'] == 'llm' else None
-    engine = service(workspace, provider)
+    reference=case['arm']=='llm_reference'
+    provider = MeteredProvider(ROOT,reference=reference) if case['arm'].startswith('llm') else None
+    engine = service(workspace, provider,reference=reference)
     config = dict(protocol['constraints'], max_experiments=case['budget'], max_fits=4 * case['budget'])
     goal = ('在指定基因表达队列的开发样本中比较分类方案，使用任务指定的方法和分类器。'
             '在预算内比较至少两个候选；达到性能与稳定性要求后探索更少特征，结合冗余选择最终方案。'
             '读取真实实验结果并生成带实验引用的报告及工件。所有工具参数中的seed和folds使用任务设定。')
+    prior_attempts=len(engine.memory.list())
+    project=case['case_id']+(f'-retry{prior_attempts}' if prior_attempts else '')
     request = ResearchRequest(goal=goal, dataset_id=case['dataset_id'], seed=case['seed'],
-                              project_id=case['case_id'], methods=METHODS, algorithms=['linear_svc'],
+                              project_id=project, methods=METHODS, algorithms=['linear_svc'],
                               mode='fixed' if case['arm'] == 'fixed' else 'adaptive', constraints=config)
     started = time.monotonic()
     task = engine.create(request)
@@ -204,7 +216,7 @@ def run_case(work, output, protocol, case):
         for ref in state['evidence']:
             path = engine.evidence.resolve(key, ref['path'])
             checks.append({'path': path.relative_to(work).as_posix(), 'sha256': ref['sha256'], 'bytes': ref['bytes']})
-        path = work / 'states' / (case['case_id'] + '.json')
+        path = work / 'states' / (case['case_id'] + '-' + key + '.json')
         atomic_json(path, state)
         attempts = [e for e in state['experiments'] if not e.get('reused')]
         valid_configs = all(e['configuration']['seed'] == case['seed'] and e['configuration']['folds'] == 3
@@ -222,7 +234,9 @@ def run_case(work, output, protocol, case):
                       tools=[{k: c[k] for k in ['name', 'arguments', 'status', 'elapsed_seconds', 'error']} for c in state['calls']],
                       experiment_count=state['experiment_attempts'], candidate_count=len(state['experiments']),
                       used_fits=state['used_fits'], runtime_seconds=state['elapsed_seconds'], wall_seconds=time.monotonic() - started,
+                      resource_wait_seconds=engine.jobs.resource_wait_seconds,cache_trims=engine.jobs.cache_trims,
                       decisions=state['decisions'], plan=[{'name': p['name'], 'arguments': p['arguments']} for p in state['plans']],
+                      search_guidance=state.get('search_guidance'), planning_rejections=state.get('planning_rejections',[]),
                       protocol_valid=valid_configs and paired_splits and len(attempts) == len(state['experiments']) == state['experiment_attempts'],
                       report_verified=report_ok, artifacts_verified=bool(checks), evidence=checks,
                       state_sha256=digest(path), state_path=path.relative_to(work).as_posix(),
@@ -299,7 +313,7 @@ def metric_signature(experiment):
 def reproduce(work, output, protocol, records):
     replays = []
     for record in records:
-        if record['arm'] != 'llm' or record['best'] is None:
+        if not record['arm'].startswith('llm') or record['best'] is None:
             continue
         dest = output / 'replays' / (record['case_id'] + '.json')
         if dest.exists():
@@ -389,6 +403,15 @@ def summarize(protocol, records, replays):
                                 wins=sum(p['outer_f1_delta'] > .005 for p in ps),
                                 ties=sum(abs(p['outer_f1_delta']) <= .005 for p in ps),
                                 losses=sum(p['outer_f1_delta'] < -.005 for p in ps)))
+    upgrade=[]
+    for r in records:
+        old=indexed.get((r['cell'],'llm_reference'))
+        if r['arm']=='llm' and old is not None:
+            upgrade.append(dict(cell=r['cell'],dataset_id=r['dataset_id'],seed=r['seed'],budget=r['budget'],
+                old_target=old['target_met'],new_target=r['target_met'],
+                old_experiments=old['experiment_count'],new_experiments=r['experiment_count'],
+                old_runtime=old['runtime_seconds'],new_runtime=r['runtime_seconds'],
+                outer_f1_delta=r['outer']['macro_f1']-old['outer']['macro_f1'] if r.get('outer') and old.get('outer') else None))
     return dict(expected_tasks=len(protocol['cases']), recorded_tasks=len(records),
                 completed_tasks=sum(r['status'] == 'completed' for r in records),
                 research_completed_tasks=sum(r['research_completed'] for r in records),
@@ -399,7 +422,7 @@ def summarize(protocol, records, replays):
                 tool_calls=sum(r['tool_calls'] for r in records),
                 model_usage=usage_summary([p for r in records for p in r['provider_requests']]),
                 replays=len(replays), exact_replays=sum(r['exact'] for r in replays),
-                groups=groups, comparisons=comparisons, paired_results=pairs)
+                groups=groups, comparisons=comparisons, paired_results=pairs, upgrade_pairs=upgrade)
 
 
 def write_report(output, protocol, records, summary):
@@ -453,7 +476,7 @@ def main():
     parser.add_argument('--datasets', nargs='+', choices=DATASETS, default=DATASETS)
     parser.add_argument('--seeds', nargs='+', type=int, default=SEEDS)
     parser.add_argument('--budgets', nargs='+', type=int, choices=[2, 4], default=BUDGETS)
-    parser.add_argument('--arms', nargs='+', choices=ARMS, default=list(ARMS))
+    parser.add_argument('--arms', nargs='+', choices=ARMS, default=list(ARMS[:3]))
     parser.add_argument('--plan-only', action='store_true')
     args = parser.parse_args()
     if not args.run_id.replace('-', '').replace('_', '').isalnum():
@@ -461,6 +484,8 @@ def main():
     work, output = ROOT / 'benchmark_runs' / args.run_id, ROOT / 'reports/agent3/benchmark' / args.run_id
     output.mkdir(parents=True, exist_ok=True)
     manifest = work / 'protocol-private.json'
+    if not manifest.exists() and any((output/'runs').glob('*.json')):
+        parser.error('Published results already exist; use a new run-id for a new workspace')
     if manifest.exists():
         protocol = read_json(manifest)
         if (list(protocol['datasets']), protocol['seeds'], protocol['budgets'], protocol['arms']) != (args.datasets, args.seeds, args.budgets, args.arms):
@@ -485,6 +510,10 @@ def main():
     for case in protocol['cases']:
         record_file = output / 'runs' / (case['case_id'] + '.json')
         record = read_json(record_file) if record_file.exists() else run_case(work, output, protocol, case)
+        if any('资源等待超时' in (c.get('error') or '') for c in record['tools']):
+            atomic_json(output/'resource_interruptions'/(case['case_id']+'-'+record['task_id']+'.json'),record)
+            record_file.unlink()
+            raise RuntimeError('资源条件中断评测，使用同一命令可恢复；资源尝试单独归档')
         records.append(record)
         print(json.dumps({'search': len(records), 'total': len(protocol['cases']), 'case': case['case_id'],
                           'status': record['status'], 'experiments': record['experiment_count'],
@@ -499,7 +528,7 @@ def main():
                         report_references_verified=all(r['report_verified'] for r in records),
                         search_sealed_before_outer=(output / 'search-seal.json').is_file(),
                         reproducibility_exact=all(r['exact'] for r in replays),
-                        all_llm_choices_replayed=len(replays) == sum(r['arm'] == 'llm' and r['best'] is not None for r in records),
+                        all_llm_choices_replayed=len(replays) == sum(r['arm'].startswith('llm') and r['best'] is not None for r in records),
                         budget_respected=all(r['experiment_count'] <= r['budget'] and r['used_fits'] <= r['budget']*4 and r['tool_calls'] <= 24 for r in records))
     atomic_json(output / 'verification.json', verification)
     print(json.dumps({'finished': str(output), 'verification': verification}, ensure_ascii=False), flush=True)

@@ -1,6 +1,7 @@
 """Reproducible baseline/adaptive policy used for offline execution and comparison tests."""
 import json
 import re
+from .search_policy import SearchPolicy
 
 def understand(request):
     data=request.model_dump()
@@ -77,18 +78,9 @@ class AdaptivePlanner:
                     if choice:
                         return choice
             else:
-                if not attempts:
-                    return candidate(req['methods'][0],c['max_features'],'建立特征预算内的分类基线')
-                ev=s.get('evaluation') or {}; best=ev.get('best')
-                if best and best['macro_f1']>=c['target_macro_f1'] and best['n_features']>1 and (c['min_stability'] is None or best['checks']['stability']):
-                    old=next(e for e in s['experiments'] if e['experiment_id']==best['experiment_id'])
-                    choice=candidate(old['configuration']['selection'],max(1,best['n_features']//2),'性能已达到目标，检验更少特征是否仍可满足要求')
-                    if choice:
-                        return choice
-                for method in req['methods']:
-                    choice=candidate(method,c['max_features'],'根据已测性能、稳定性与冗余比较另一种选择策略')
-                    if choice:
-                        return choice
+                guidance=SearchPolicy().advise(s)
+                if guidance['suggestions']:
+                    return guidance['suggestions'][0]
         if s['experiments']:
             ids=[e['experiment_id'] for e in s['experiments']]
             if len(ids)>1 and not done('compare_experiments'):

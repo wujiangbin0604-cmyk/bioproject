@@ -1,0 +1,10 @@
+{
+  "all_cases_recorded": true,
+  "protocol_valid": true,
+  "artifact_digests_verified": true,
+  "report_references_verified": true,
+  "search_sealed_before_outer": true,
+  "reproducibility_exact": true,
+  "all_llm_choices_replayed": true,
+  "budget_respected": true
+}

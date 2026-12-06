@@ -12,3 +12,5 @@
 /deployment/models/*.metadata.json binary
 /deployment/lab_models/*.metadata.json binary
 /data/split_manifest.json binary
+# Frozen benchmark evidence retains the exact bytes referenced by SHA-256.
+/reports/agent3/benchmark/search-v2-20261206-final/** binary

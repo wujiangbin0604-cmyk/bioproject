@@ -25,6 +25,8 @@ class ReportGenerator:
                 fmt=lambda n:'未计算' if n is None else f'{n:.6f}'
                 lines.append(f"|{e['experiment_id']}|{e['configuration']['selection']}|{r['algorithm']}|{r['n_features']}|{fmt(r['macro_f1'])}|{fmt(r['jaccard_mean'])}|{fmt(r['mean_abs_correlation'])}|")
         lines+=['\n## 目标评价', '```json',json.dumps(s['evaluation'],ensure_ascii=False,indent=2),'```', '\n## 决策记录']
+        if s.get('search_guidance'):
+            lines+=['\n## 搜索阶段与预算', '```json',json.dumps(s['search_guidance'],ensure_ascii=False,indent=2),'```']
         lines += [f"- {d}" for d in s['decisions']]
         lines += ['\n## 扰动结果']
         for call in s['calls']:

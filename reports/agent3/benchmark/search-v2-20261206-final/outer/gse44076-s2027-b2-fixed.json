@@ -1,0 +1,34 @@
+{
+  "macro_f1": 0.8184092477570739,
+  "balanced_accuracy": 0.8258547008547009,
+  "confusion_matrix": [
+    [
+      10,
+      3,
+      0
+    ],
+    [
+      5,
+      18,
+      1
+    ],
+    [
+      0,
+      1,
+      23
+    ]
+  ],
+  "labels": [
+    "健康供者",
+    "癌旁",
+    "肿瘤"
+  ],
+  "samples": 61,
+  "prediction_sha256": "296fdb6300bdd2ce15a0402b977a209493372eea462de5a54a390507df3eb93d",
+  "model_artifact_sha256": "c2afb85c0c72596f0c9567247c358ffc66b226821c0aa337750c5a1c99c4d443",
+  "experiment_id": "408eff5346224385930ce6812d373320",
+  "task_id": "13db2d72c82844239d22c7a2bfe90263",
+  "selected_k": 20,
+  "partition_sha256": "07db8f2af681e18842d458f56ab8ad316aba70748857f64c1b78e4cb211e2107",
+  "source_version": "3e91c92c4a1e9493"
+}

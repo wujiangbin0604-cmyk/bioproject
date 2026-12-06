@@ -1,0 +1,3 @@
+﻿case_id,dataset_id,seed,budget,arm,task_id,status,research_completed,target_met,protocol_valid,tool_calls,failed_tool_calls,experiment_count,used_fits,runtime_seconds,inner_f1,selected_k,outer_f1,model_requests,total_tokens
+gse44076-s7-b4-llm,gse44076,7,4,llm,b9649a75beb047e190f0a31d986fb523,completed,True,True,True,8,0,4,16,49.390658799995435,0.8783699760097275,20,0.9452781112444978,9,35696
+gse44076-s7-b4-llm_reference,gse44076,7,4,llm_reference,7211bc6d17054bd8bc87a85ec5b00972,completed,True,False,True,7,0,2,8,34.30960230002529,0.9136528575181058,20,0.8993197278911564,8,51218

@@ -1,0 +1,65 @@
+{
+  "arms": {
+    "fixed": {
+      "tasks": 18,
+      "completed": 18,
+      "targets": 10,
+      "experiments": 54,
+      "mean_seconds": 19.452536861113103,
+      "premature": 0,
+      "requests": 0,
+      "tokens": 0,
+      "policy_rejections": 0,
+      "compact_tasks": 0
+    },
+    "adaptive": {
+      "tasks": 18,
+      "completed": 18,
+      "targets": 10,
+      "experiments": 54,
+      "mean_seconds": 15.989003805558443,
+      "premature": 0,
+      "requests": 0,
+      "tokens": 0,
+      "policy_rejections": 0,
+      "compact_tasks": 3
+    },
+    "llm_reference": {
+      "tasks": 18,
+      "completed": 18,
+      "targets": 7,
+      "experiments": 36,
+      "mean_seconds": 34.09365658889227,
+      "premature": 6,
+      "requests": 137,
+      "tokens": 846919,
+      "policy_rejections": 0,
+      "compact_tasks": 0
+    },
+    "llm": {
+      "tasks": 18,
+      "completed": 18,
+      "targets": 8,
+      "experiments": 54,
+      "mean_seconds": 38.38801787777306,
+      "premature": 0,
+      "requests": 144,
+      "tokens": 546343,
+      "policy_rejections": 0,
+      "compact_tasks": 3
+    }
+  },
+  "matched_tasks": 18,
+  "valid_outer_pairs": 18,
+  "goal_gains": 2,
+  "goal_losses": 1,
+  "outer_dataset_deltas": {
+    "gse4290": 0.003970185331911735,
+    "gse44076": -0.0017849935502241565,
+    "gse45827": 0.0056051587301587285
+  },
+  "equal_weight_outer_delta": 0.002596783503948769,
+  "wins": 4,
+  "ties": 10,
+  "losses": 4
+}

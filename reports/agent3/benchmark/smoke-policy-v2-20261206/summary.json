@@ -1,0 +1,91 @@
+{
+  "expected_tasks": 2,
+  "recorded_tasks": 2,
+  "completed_tasks": 2,
+  "research_completed_tasks": 2,
+  "goal_achieved_tasks": 1,
+  "protocol_valid_tasks": 2,
+  "artifact_verified_tasks": 2,
+  "experiments": 6,
+  "used_fits": 24,
+  "tool_calls": 15,
+  "model_usage": {
+    "requests": 17,
+    "reported_requests": 17,
+    "model_seconds": 36.705552500032354,
+    "prompt_tokens": 84817,
+    "completion_tokens": 2097,
+    "total_tokens": 86914,
+    "prompt_cache_hit_tokens": 23168,
+    "prompt_cache_miss_tokens": 61649
+  },
+  "replays": 2,
+  "exact_replays": 2,
+  "groups": [
+    {
+      "dataset_id": "gse44076",
+      "budget": 4,
+      "arm": "llm",
+      "tasks": 1,
+      "completion_rate": 1,
+      "research_completion_rate": 1,
+      "goal_rate": 1,
+      "outer_f1_mean": 0.9452781112444978,
+      "outer_f1_std": null,
+      "inner_f1_mean": 0.8783699760097275,
+      "k_mean": 20,
+      "tool_calls_mean": 8,
+      "experiments_mean": 4,
+      "used_fits_mean": 16,
+      "runtime_seconds_mean": 49.390658799995435,
+      "model_requests": 9,
+      "total_tokens": 35696,
+      "token_usage_reported_requests": 9
+    },
+    {
+      "dataset_id": "gse44076",
+      "budget": 4,
+      "arm": "llm_reference",
+      "tasks": 1,
+      "completion_rate": 1,
+      "research_completion_rate": 1,
+      "goal_rate": 0,
+      "outer_f1_mean": 0.8993197278911564,
+      "outer_f1_std": null,
+      "inner_f1_mean": 0.9136528575181058,
+      "k_mean": 20,
+      "tool_calls_mean": 7,
+      "experiments_mean": 2,
+      "used_fits_mean": 8,
+      "runtime_seconds_mean": 34.30960230002529,
+      "model_requests": 8,
+      "total_tokens": 51218,
+      "token_usage_reported_requests": 8
+    }
+  ],
+  "comparisons": [
+    {
+      "arm": "llm",
+      "matched_pairs": 0,
+      "dataset_mean_deltas": {
+        "gse44076": null
+      },
+      "equal_weight_dataset_delta": null,
+      "wins": 0,
+      "ties": 0,
+      "losses": 0
+    },
+    {
+      "arm": "llm_reference",
+      "matched_pairs": 0,
+      "dataset_mean_deltas": {
+        "gse44076": null
+      },
+      "equal_weight_dataset_delta": null,
+      "wins": 0,
+      "ties": 0,
+      "losses": 0
+    }
+  ],
+  "paired_results": []
+}

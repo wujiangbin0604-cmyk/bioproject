@@ -62,4 +62,6 @@ data: {"task_id":"...","status":"running","calls":[...], ...}
 
 工具调用统一记录：`call_id / name / arguments / status / started_at / elapsed_seconds / experiment_id / artifacts / output / error`。每个工件包含 `path / sha256 / bytes / experiment_id`。工具详情见 [TOOLS.md](TOOLS.md) 与 [tool-registry.json](tool-registry.json)。
 
+任务快照的 `search_guidance` 提供当前阶段、`deficits`、剩余实验/拟合/工具/时间预算、合法实验建议、停止原因及紧凑候选。`planning_rejections` 保存偏离当前议程的模型提议与反馈。模型获得本轮允许的工具及参数范围；执行层核对结束条件，并通过现有 SSE 修订事件通知客户端。搜索策略说明见 [SEARCH_OPTIMIZATION.md](SEARCH_OPTIMIZATION.md)。
+
 错误使用现有应用处理器：422 参数/服务配置不合法，403 非本机或来源不允许，404 任务/绑定工件不存在，409 并发冲突、状态不允许或摘要变化。昂贵工作异步执行，失败记录在任务和工具中，不补造数值。

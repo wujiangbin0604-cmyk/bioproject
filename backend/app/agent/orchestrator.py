@@ -9,6 +9,7 @@ from .evaluator import ResultEvaluator
 from .tools import ToolExecutor
 from .planner import AdaptivePlanner, understand
 from .provider import configured_provider
+from .search_policy import SearchPolicy
 
 class BudgetExceeded(Exception):
     pass
@@ -29,6 +30,7 @@ class AgentOrchestrator:
         self.evaluator=ResultEvaluator()
         self.executor=ToolExecutor(self)
         self.planner=AdaptivePlanner()
+        self.search_policy=SearchPolicy()
         self.lock=threading.RLock()
         self.threads={}; self.clocks={}
         self.leases=LabJobs(self.memory.root)
@@ -107,6 +109,7 @@ class AgentOrchestrator:
         state=self.memory.get(key)
         self.clocks[key]=(time.monotonic(),state['elapsed_seconds'])
         status='completed'; error=None
+        rejected=0
         self.memory.update(key,'started',lambda s:s.update(status='running' if s['status']=='queued' else s['status'],assistant_stream=''))
         try:
             # Reconcile completed child jobs from interrupted calls before planning another experiment.
@@ -129,12 +132,28 @@ class AgentOrchestrator:
                 self.memory.patch(key,evaluation=evaluation)
                 state=self.memory.get(key)
                 if provider:
+                    guidance=self.search_policy.advise(state)
+                    self.memory.patch(key,search_guidance=guidance)
+                    state=self.memory.get(key)
                     self.memory.patch(key,assistant_stream='')
                     def delta(text):
                         self.check(key)
                         self.memory.update(key,'message_delta',lambda s:s.update(assistant_stream=s.get('assistant_stream','')+text))
                     choice=provider.decide(state,self.executor.registry.descriptions(),self.memory.history(state['session_id']),
                                            delta,state['request']['constraints']['max_seconds']-state['elapsed_seconds'])
+                    if not self.search_policy.validate(guidance,choice):
+                        rejected+=1
+                        feedback=f"当前阶段为{guidance['phase']}：{guidance['reason']}；请从建议实验及允许工具继续"
+                        self.memory.patch(key,planning_feedback=feedback)
+                        def reject(s):
+                            s['decisions'].append(feedback)
+                            s.setdefault('planning_rejections',[]).append(dict(choice=choice,feedback=feedback))
+                        self.memory.update(key,'planning_rejected',reject)
+                        if rejected>=3:
+                            raise ValueError('模型连续三次偏离当前可执行计划')
+                        continue
+                    rejected=0
+                    self.memory.patch(key,planning_feedback=None)
                     if not choice['name']:
                         if len(state['experiments'])<state['request']['constraints'].get('min_candidates',1) or not state['report']:
                             raise ValueError('模型未完成实验与报告便结束任务')

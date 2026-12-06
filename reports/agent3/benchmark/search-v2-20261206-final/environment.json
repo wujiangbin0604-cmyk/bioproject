@@ -1,0 +1,15 @@
+{
+  "os": "Windows-11-10.0.26300-SP0",
+  "processor": "AMD64 Family 25 Model 116 Stepping 1, AuthenticAMD",
+  "physical_cpu_cores": 8,
+  "logical_cpu_cores": 16,
+  "ram_bytes": 16312553472,
+  "numerical_threads_per_worker": 1,
+  "compute_concurrency": 1,
+  "minimum_available_memory_mb": 512,
+  "single_job_memory_limit_mb": 2048,
+  "model": "deepseek-flash",
+  "thinking": "disabled",
+  "base_url": "https://api.deepseek.com",
+  "timing": "same sequential compute lease; resource queue and admission startup time recorded separately"
+}

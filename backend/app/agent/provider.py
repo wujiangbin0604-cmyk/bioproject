@@ -27,6 +27,17 @@ class OpenAICompatibleProvider:
         self.last_usage=None
         self.last_response_model=None
         self.last_proposed_tools=[]
+        guidance=state.get('search_guidance')
+        if guidance:
+            tools=json.loads(json.dumps(tools))
+            tools=[t for t in tools if t['name'] in guidance['allowed_tools']]
+            for tool in tools:
+                if tool['name']=='create_experiment':
+                    props=tool['parameters']['properties']; suggestions=guidance['suggestions']
+                    for name in ['selection','k','seed','folds']:
+                        props[name]['enum']=list(dict.fromkeys(s['arguments'][name] for s in suggestions))
+                        props[name]['default']=props[name]['enum'][0]
+                    props['algorithms']['items']['enum']=state['request']['algorithms']
         observations=[{'name':c['name'],'arguments':c['arguments'],'status':c['status'],
                        'output':c['output'],'error':c['error']} for c in state['calls'][-10:]]
         # Heatmaps / feature frequencies stay in local evidence; send compact summaries to the provider.
@@ -46,10 +57,13 @@ class OpenAICompatibleProvider:
                 'evaluation':state['evaluation'],'experiment_attempts':state['experiment_attempts'],
                 'used_fits':state['used_fits'],'elapsed_seconds':state['elapsed_seconds'],'observations':observations,
                 'completed_tools':completed,'remaining_requirements':required}
+        if guidance:
+            prompt.update(search_guidance=guidance,planning_feedback=state.get('planning_feedback'))
+            required=[] if guidance['finish_allowed'] else [guidance['reason']]
         messages=[{'role':'system','content':
             '你是GeneScope科研规划器。用函数工具执行真实科研，每轮只选择一个工具。所有数值以工具返回为准。'
             '先列出并检查数据集、质量。只在开发集内相同seed/folds/repeats=1比较，禁止读取保留集。'
-            '满足性能后减少K；稳定性不足时比较srg_v2/mrmr等方法；接近性能时比较冗余、扰动退化与成本。'
+            '全部指标合格后探索更少特征；稳定性或冗余待改善时优先比较建议的方法；按search_guidance选择当前实验。'
             '任务约束和工具参数是硬边界。不得执行代码、任意路径或网络工具。'
             '最终调用generate_research_report，然后export_research_artifacts；完成后返回简短决策摘要。'
             '每次只给可公开的决策摘要，不给内部思维过程。先前失败工具需要更改参数，不能无限重试。'}]
@@ -57,9 +71,15 @@ class OpenAICompatibleProvider:
         messages += [{'role':h['role'],'content':h['content']} for h in history[-8:]]
         messages.append({'role':'user','content':json.dumps(prompt,ensure_ascii=False)})
         force_tools=bool(required) and self.thinking!='enabled' and ('api.deepseek.com' not in self.base or self.thinking=='disabled')
-        payload={'model':self.model,'messages':messages,'tools':[{'type':'function','function':t} for t in tools],
+        payload={'model':self.model,'messages':messages,
                  'tool_choice':'required' if force_tools else 'auto','parallel_tool_calls':False,'stream':True,'max_tokens':1500,
                  'stream_options':{'include_usage':True}}
+        if tools:
+            payload['tools']=[{'type':'function','function':t} for t in tools]
+        elif guidance:
+            payload.pop('tool_choice',None)
+        else:
+            payload['tools']=[]
         if self.thinking:
             payload['thinking']={'type':self.thinking}
         headers={'Content-Type':'application/json','Accept':'text/event-stream'}

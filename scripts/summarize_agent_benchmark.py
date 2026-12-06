@@ -5,7 +5,7 @@ from pathlib import Path
 import statistics
 
 ROOT = Path(__file__).resolve().parents[1]
-LABELS = {'fixed': '固定流程', 'adaptive': '动态规则', 'llm': 'DeepSeek Agent'}
+LABELS = {'fixed': '固定流程', 'adaptive': '动态规则', 'llm': 'DeepSeek Agent', 'llm_reference':'优化前 DeepSeek'}
 
 
 def main(run_id):
@@ -15,13 +15,17 @@ def main(run_id):
     protocol = json.loads((folder / 'protocol.json').read_text(encoding='utf-8'))
     assert len(records) == len(protocol['cases'])
     mean = statistics.mean
-    lines = ['# 三种科研策略的完成情况与选择收益', '',
+    arms=list(protocol['arms'])
+    if 'llm_reference' in arms:
+        LABELS['llm']='优化后 DeepSeek'
+        LABELS['adaptive']='优化后规则'
+    lines = ['# 科研策略的完成情况与选择收益', '',
              f"评测记录：{run_id}。全部 {len(records)} 个搜索状态在保留评价前冻结。", '',
-             '三种策略共享数据划分、方法集合、C=1.0 的 LinearSVC、目标、特征上限与预算。固定流程按方法顺序比较，动态规则按反馈选择下一配置，DeepSeek Agent 通过实际工具结果规划。预算表示允许的新实验上限，任务另要求至少两个完成候选。', '',
+             '各策略共享数据划分、方法集合、C=1.0 的 LinearSVC、目标、特征上限与预算。固定流程按方法顺序比较，动态规则按反馈选择下一配置，DeepSeek Agent 通过实际工具结果规划。预算表示允许的新实验上限，任务另要求至少两个完成候选。', '',
              '## 流程、目标和成本', '',
              '|策略|任务完成|多候选与报告完成|全部开发目标达成|新实验总数|工具总数|平均活动秒数|',
              '|---|---:|---:|---:|---:|---:|---:|']
-    for arm in ['fixed', 'adaptive', 'llm']:
+    for arm in arms:
         rows = [r for r in records if r['arm'] == arm]
         n = len(rows)
         if not rows:
@@ -32,7 +36,7 @@ def main(run_id):
               '|队列|策略|有效保留评价数|保留 Macro-F1 均值±种子/预算间SD|平均 K|开发目标达成|',
               '|---|---|---:|---:|---:|---:|']
     for dataset in protocol['datasets']:
-        for arm in ['fixed', 'adaptive', 'llm']:
+        for arm in arms:
             rows = [r for r in records if r['dataset_id'] == dataset and r['arm'] == arm]
             values = [r['outer']['macro_f1'] for r in rows if r.get('outer')]
             if not rows:
@@ -69,7 +73,7 @@ def main(run_id):
                  f"DeepSeek 有 {len(unused)} 个任务在全部目标达到前结束搜索，同时保留新实验预算；逐任务记录保存了当时的候选与计划。\n")
     compact = []
     c = protocol['constraints']
-    for arm in ['fixed', 'adaptive', 'llm']:
+    for arm in arms:
         feasible = []
         for r in [r for r in records if r['arm'] == arm]:
             ks = [v['n_features'] for e in r['experiments'] for v in e['results']
@@ -80,6 +84,18 @@ def main(run_id):
         compact.append(f"{LABELS[arm]} {sum(k<20 for k in feasible)} 个任务")
     lines.insert(lines.index('## 模型用量与配置复现'),
                  '在全部开发目标合格的候选中发现少于 20 个特征的方案：' + '，'.join(compact) + '。\n')
+    pairs=summary.get('upgrade_pairs',[])
+    if pairs:
+        deltas=[p['outer_f1_delta'] for p in pairs if p['outer_f1_delta'] is not None]
+        lines += ['','## 新旧 DeepSeek 在相同新划分上的配对', '',
+                  f"配对任务 {len(pairs)} 个。开发目标达成由 {sum(p['old_target'] for p in pairs)}/{len(pairs)} 变为 {sum(p['new_target'] for p in pairs)}/{len(pairs)}。", '',
+                  f"保留 F1 有效配对 {len(deltas)} 个，平均差值 {format(mean(deltas),'+.5f') if deltas else '无有效配对'}，胜/平/负 {sum(d>.005 for d in deltas)}/{sum(abs(d)<=.005 for d in deltas)}/{sum(d<-.005 for d in deltas)}。", '',
+                  '对照使用 f4668af 的源码快照。两版采用相同的新队列划分、种子、分类器参数和预算。GEO 队列为同来源重复留出，搜索结果在统一保留评价前冻结。','']
+        for arm in ['llm_reference','llm']:
+            rs=[r for r in records if r['arm']==arm]
+            early=[r for r in rs if not r['target_met'] and r['experiment_count']<r['budget']]
+            lines.append(f"- {LABELS[arm]}：目标待完成且仍有新实验预算的结束任务 {len(early)}/{len(rs)}。")
+        lines += ['',f"统一资源等待与作业启动检查耗时共 {sum(r.get('resource_wait_seconds',0) for r in records):.2f} 秒，调用进程工作集回收 {sum(r.get('cache_trims',0) for r in records)} 次。资源中断尝试另存 resource_interruptions/，与正式矩阵分别留存。",'']
     usage = summary['model_usage']
     lines += [f"DeepSeek 发起 {usage['requests']} 次请求，{usage['reported_requests']} 次返回服务端用量：输入 {usage['prompt_tokens']:,} tokens、输出 {usage['completion_tokens']:,} tokens，共 {usage['total_tokens']:,} tokens。模型响应耗时合计 {usage['model_seconds']:.2f} 秒。", '',
               f"冻结最终配置另行完成 {summary['replays']} 次真实重算，{summary['exact_replays']} 次精确复现指标、划分、选择名单及保留预测。源实验与重算实验分别保存独立 ID。", '',

@@ -43,6 +43,14 @@ def verify(run_id):
     check('search_state_seal', seal['states'] == {r['case_id']: r['state_sha256'] for r in records})
     for path, value in protocol['sources'].items():
         check('source:' + path, digest(ROOT / path) == value)
+    if protocol.get('reference'):
+        reference=ROOT/'reports/agent3/benchmark/md-20261206-final/source-snapshot.zip'
+        check('reference_snapshot',digest(reference)==protocol['reference']['snapshot_sha256'])
+        with zipfile.ZipFile(reference) as old:
+            for name in old.namelist():
+                if name.startswith('backend/app/platform2/'):
+                    check('shared_classification_engine:'+name,
+                          old.read(name).replace(b'\r\n',b'\n')==(ROOT/name).read_bytes().replace(b'\r\n',b'\n'))
     archive = public / 'source-snapshot.zip'
     if not archive.exists():
         with zipfile.ZipFile(archive, 'x', zipfile.ZIP_DEFLATED) as stream:
@@ -78,15 +86,26 @@ def verify(run_id):
             state = read_json(state_path)
             check('original_task:' + case, state['task_id'] == record['task_id'])
             check('budget:' + case, record['experiment_count'] <= record['budget'] and record['used_fits'] <= record['budget'] * 4)
-            check('arm_provider:' + case, bool(record['provider_requests']) == (record['arm'] == 'llm'))
+            check('arm_provider:' + case, bool(record['provider_requests']) == record['arm'].startswith('llm'))
             check('recorded_candidates:' + case, record['experiments'] == state['experiments'])
             check('final_choice:' + case, record['best'] == state['evaluation']['best'])
+            if record['arm']=='llm' and protocol.get('reference') and record['status']=='completed':
+                from backend.app.agent.search_policy import SearchPolicy
+                guidance=SearchPolicy().advise(state)
+                check('policy_completion:'+case,guidance['finish_allowed'])
+                check('stored_policy_completion:'+case,state['search_guidance']['finish_allowed'])
+            if record['arm']=='llm_reference':
+                check('reference_policy_isolation:'+case,not state.get('search_guidance'))
             for ref in record['evidence']:
                 path = (work / ref['path']).resolve()
                 check('artifact:' + case + ':' + path.name, path.is_relative_to(work.resolve()) and digest(path) == ref['sha256'])
             cohort = Datasets(workspace).load(dataset_id)
+            expected_meta=Datasets(work/'cohorts'/f"{dataset_id}-s{record['seed']}").info(dataset_id)
+            check('workspace_development_binding:'+case,
+                  all(cohort.metadata[k]==expected_meta[k] for k in ['version','matrix_sha256','samples_sha256']))
             for exp in record['experiments']:
                 folder = workspace / 'experiment_runs' / exp['experiment_id']
+                check('experiment_development_binding:'+exp['experiment_id'],exp['dataset_version']==expected_meta['version'])
                 cfg = exp['configuration']
                 check('configuration:' + exp['experiment_id'], cfg['seed'] == record['seed'] and cfg['folds'] == 3
                       and cfg['repeats'] == 1 and cfg['selection'] in protocol['methods']

@@ -1,0 +1,68 @@
+{
+  "case_id": "gse44076-s7-b4-llm",
+  "source_task_id": "b9649a75beb047e190f0a31d986fb523",
+  "source_experiment_id": "2ec0867b9a8d4a4fb76d25f807233bf4",
+  "replay_experiment_id": "98f576d16ef94da2994a00c4fdd939d0",
+  "exact": true,
+  "metrics_and_splits_exact": true,
+  "selections_exact": true,
+  "outer_predictions_exact": true,
+  "used_fits": 4,
+  "runtime_seconds": 3.2169691000017338,
+  "source_signature": {
+    "configuration": {
+      "dataset_id": "gse44076",
+      "algorithms": [
+        "linear_svc"
+      ],
+      "selection": "variance",
+      "k": 20,
+      "folds": 3,
+      "seed": 7,
+      "repeats": 1,
+      "c": 1.0,
+      "gamma": "scale",
+      "n_estimators": 100,
+      "max_depth": 10
+    },
+    "split_sha256": "a7e439bc3089110509a4f771cdaef059c1269d374f32c4be8a430be03c0890a9",
+    "results": [
+      {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.8783699760097275,
+        "macro_f1_std": 0.015664243676782607,
+        "n_features": 20,
+        "jaccard_mean": 0.8759018759018758,
+        "mean_abs_correlation": 0.6018064308176845
+      }
+    ]
+  },
+  "replay_signature": {
+    "configuration": {
+      "dataset_id": "gse44076",
+      "algorithms": [
+        "linear_svc"
+      ],
+      "selection": "variance",
+      "k": 20,
+      "folds": 3,
+      "seed": 7,
+      "repeats": 1,
+      "c": 1.0,
+      "gamma": "scale",
+      "n_estimators": 100,
+      "max_depth": 10
+    },
+    "split_sha256": "a7e439bc3089110509a4f771cdaef059c1269d374f32c4be8a430be03c0890a9",
+    "results": [
+      {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.8783699760097275,
+        "macro_f1_std": 0.015664243676782607,
+        "n_features": 20,
+        "jaccard_mean": 0.8759018759018758,
+        "mean_abs_correlation": 0.6018064308176845
+      }
+    ]
+  }
+}

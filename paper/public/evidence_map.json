@@ -17,16 +17,26 @@
     "16": 13,
     "3": 14,
     "17": 15,
-    "13": 16,
-    "14": 17,
-    "18": 18
+    "19": 16,
+    "20": 17,
+    "13": 18,
+    "14": 19,
+    "18": 20
   },
-  "authorization": "结合 GeneScope 3.0 和 DeepSeek 实验升级论文，并清理防御性措辞",
+  "authorization": "写进论文：规划优化与冻结对照实验",
   "structural_revision": true,
   "sources": {
     "reports/agent3/acceptance.json": "0861d7bcedd0c3807433fabae3124c5032bf2e229651a90c5c8ab178be7b75c4",
     "reports/agent3/deepseek-live.json": "6555b10949adc05462c3c81e520361e388a59ec2e2945d6d724129d7f3085b13",
-    "reports/agent3/summary.json": "53d7b9e3c05642c328a6bec878385ec1ef920f4acce6e862d6c635c6d0b11088"
+    "reports/agent3/summary.json": "53d7b9e3c05642c328a6bec878385ec1ef920f4acce6e862d6c635c6d0b11088",
+    "reports/agent3/benchmark/search-v2-20261206-final/protocol.json": "d753b59a4073d9ad128ab6fb7a1f67b6ea96fc1f58ea7f2298e1543ab544644c",
+    "reports/agent3/benchmark/search-v2-20261206-final/results.json": "3fa10beca11de2b21d594133e2f45e315dfe33b7b032f8335b4bce6afd340949",
+    "reports/agent3/benchmark/search-v2-20261206-final/summary.json": "99337d0d7cb7ace293b50b641a605942f18af537274d08caf16787fcdadd0e4e",
+    "reports/agent3/benchmark/search-v2-20261206-final/upgrade-summary.json": "cc948bbde403efe10106c9b533ff854602d6dadf6135feb2236ec245a78a1598",
+    "reports/agent3/benchmark/search-v2-20261206-final/verification-independent.json": "3ad2560baca7b66bc8d842e41a504ab7b44d61a4987397d1cd1ceabe559e3041",
+    "reports/agent3/benchmark/search-v2-20261206-final/search-seal.json": "5e9b801a6427483c3f41473de329f846506bb2fd1fe8dd55c9a9977cd11cb496",
+    "reports/agent3/benchmark/search-v2-20261206-final/source-snapshot.zip": "89aaf9eccf78bcdd79a3429469511715342524c100897ea42ad66d4a5fb817bc",
+    "reports/agent3/search-optimization-tests.xml": "7bd4b1f632e7212342096d2ef520bba846b4430d5d677fee330d746fe5df6c9f"
   },
   "method_records": [
     {
@@ -86,5 +96,5460 @@
     }
   ],
   "live_task": "c831223ba320403e9380ddf52fd97482",
-  "live_experiment": "73125337c0f147bcb810d96f287a72da"
+  "live_experiment": "73125337c0f147bcb810d96f287a72da",
+  "previous_manuscript": "paper/genescope3_20261206/GeneScope3.0_课程论文_修订版.md",
+  "previous_manuscript_sha256": "7959f1b264e26a2cba1dfd31562552d7894f30a332f80860985e038f8cd3b1f7",
+  "code_commit": "1195112",
+  "benchmark_directory": "reports/agent3/benchmark/search-v2-20261206-final",
+  "benchmark_upgrade": {
+    "arms": {
+      "fixed": {
+        "tasks": 18,
+        "completed": 18,
+        "targets": 10,
+        "experiments": 54,
+        "mean_seconds": 19.452536861113103,
+        "premature": 0,
+        "requests": 0,
+        "tokens": 0,
+        "policy_rejections": 0,
+        "compact_tasks": 0
+      },
+      "adaptive": {
+        "tasks": 18,
+        "completed": 18,
+        "targets": 10,
+        "experiments": 54,
+        "mean_seconds": 15.989003805558443,
+        "premature": 0,
+        "requests": 0,
+        "tokens": 0,
+        "policy_rejections": 0,
+        "compact_tasks": 3
+      },
+      "llm_reference": {
+        "tasks": 18,
+        "completed": 18,
+        "targets": 7,
+        "experiments": 36,
+        "mean_seconds": 34.09365658889227,
+        "premature": 6,
+        "requests": 137,
+        "tokens": 846919,
+        "policy_rejections": 0,
+        "compact_tasks": 0
+      },
+      "llm": {
+        "tasks": 18,
+        "completed": 18,
+        "targets": 8,
+        "experiments": 54,
+        "mean_seconds": 38.38801787777306,
+        "premature": 0,
+        "requests": 144,
+        "tokens": 546343,
+        "policy_rejections": 0,
+        "compact_tasks": 3
+      }
+    },
+    "matched_tasks": 18,
+    "valid_outer_pairs": 18,
+    "goal_gains": 2,
+    "goal_losses": 1,
+    "outer_dataset_deltas": {
+      "gse4290": 0.003970185331911735,
+      "gse44076": -0.0017849935502241565,
+      "gse45827": 0.0056051587301587285
+    },
+    "equal_weight_outer_delta": 0.002596783503948769,
+    "wins": 4,
+    "ties": 10,
+    "losses": 4
+  },
+  "outer_statistics": [
+    {
+      "dataset_id": "gse4290",
+      "arm": "fixed",
+      "n": 6,
+      "mean": 0.5714666431129846,
+      "sample_sd": 0.020117871618077536
+    },
+    {
+      "dataset_id": "gse4290",
+      "arm": "adaptive",
+      "n": 6,
+      "mean": 0.5714666431129846,
+      "sample_sd": 0.020117871618077536
+    },
+    {
+      "dataset_id": "gse4290",
+      "arm": "llm_reference",
+      "n": 6,
+      "mean": 0.5542656208200885,
+      "sample_sd": 0.028674643094282956
+    },
+    {
+      "dataset_id": "gse4290",
+      "arm": "llm",
+      "n": 6,
+      "mean": 0.5582358061520002,
+      "sample_sd": 0.030287000353688802
+    },
+    {
+      "dataset_id": "gse44076",
+      "arm": "fixed",
+      "n": 6,
+      "mean": 0.8637665404325983,
+      "sample_sd": 0.03884157368784219
+    },
+    {
+      "dataset_id": "gse44076",
+      "arm": "adaptive",
+      "n": 6,
+      "mean": 0.8637665404325983,
+      "sample_sd": 0.03884157368784219
+    },
+    {
+      "dataset_id": "gse44076",
+      "arm": "llm_reference",
+      "n": 6,
+      "mean": 0.8725684173904388,
+      "sample_sd": 0.03636348802556093
+    },
+    {
+      "dataset_id": "gse44076",
+      "arm": "llm",
+      "n": 6,
+      "mean": 0.8707834238402146,
+      "sample_sd": 0.0390839635804145
+    },
+    {
+      "dataset_id": "gse45827",
+      "arm": "fixed",
+      "n": 6,
+      "mean": 0.9405224151063935,
+      "sample_sd": 0.023389990175723685
+    },
+    {
+      "dataset_id": "gse45827",
+      "arm": "adaptive",
+      "n": 6,
+      "mean": 0.9461275738365522,
+      "sample_sd": 0.01612607736127511
+    },
+    {
+      "dataset_id": "gse45827",
+      "arm": "llm_reference",
+      "n": 6,
+      "mean": 0.9405224151063935,
+      "sample_sd": 0.023389990175723685
+    },
+    {
+      "dataset_id": "gse45827",
+      "arm": "llm",
+      "n": 6,
+      "mean": 0.9461275738365522,
+      "sample_sd": 0.01612607736127511
+    }
+  ],
+  "benchmark_summary": {
+    "expected_tasks": 72,
+    "recorded_tasks": 72,
+    "completed_tasks": 72,
+    "research_completed_tasks": 72,
+    "goal_achieved_tasks": 35,
+    "protocol_valid_tasks": 72,
+    "artifact_verified_tasks": 72,
+    "experiments": 198,
+    "used_fits": 792,
+    "tool_calls": 677,
+    "model_usage": {
+      "requests": 281,
+      "reported_requests": 281,
+      "model_seconds": 657.334990300209,
+      "prompt_tokens": 1357697,
+      "completion_tokens": 35565,
+      "total_tokens": 1393262,
+      "prompt_cache_hit_tokens": 454272,
+      "prompt_cache_miss_tokens": 903425
+    },
+    "replays": 36,
+    "exact_replays": 36,
+    "comparisons": [
+      {
+        "arm": "adaptive",
+        "matched_pairs": 18,
+        "dataset_mean_deltas": {
+          "gse4290": 0.0,
+          "gse44076": 0.0,
+          "gse45827": 0.0056051587301587285
+        },
+        "equal_weight_dataset_delta": 0.001868386243386243,
+        "wins": 1,
+        "ties": 17,
+        "losses": 0
+      },
+      {
+        "arm": "llm_reference",
+        "matched_pairs": 18,
+        "dataset_mean_deltas": {
+          "gse4290": -0.01720102229289618,
+          "gse44076": 0.008801876957840534,
+          "gse45827": 0.0
+        },
+        "equal_weight_dataset_delta": -0.002799715111685215,
+        "wins": 6,
+        "ties": 7,
+        "losses": 5
+      },
+      {
+        "arm": "llm",
+        "matched_pairs": 18,
+        "dataset_mean_deltas": {
+          "gse4290": -0.013230836960984446,
+          "gse44076": 0.007016883407616377,
+          "gse45827": 0.0056051587301587285
+        },
+        "equal_weight_dataset_delta": -0.00020293160773644675,
+        "wins": 4,
+        "ties": 12,
+        "losses": 2
+      }
+    ]
+  },
+  "benchmark_cases": [
+    {
+      "case_id": "gse4290-s13-b4-fixed",
+      "cell": "gse4290-s13-b4",
+      "task_id": "eea938130cd148b8965316e96eb931a1",
+      "state_path": "states/gse4290-s13-b4-fixed-eea938130cd148b8965316e96eb931a1.json",
+      "state_sha256": "1336c10a89426d7d67fd4b5e3a6009453a4f29bdabeae4015b5a84b93d0b7cf3",
+      "dataset_id": "gse4290",
+      "seed": 13,
+      "budget": 4,
+      "arm": "fixed",
+      "target_met": false,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.5285176208500423,
+        "macro_f1_std": 0.04577616994035283,
+        "n_features": 20,
+        "jaccard_mean": 0.6685990338164252,
+        "mean_abs_correlation": 0.39540883142668387,
+        "fit_seconds": 0.2542975000105798,
+        "model_id": "5b71e239009f492cbcdfacce93f2f617",
+        "experiment_id": "986abbe76bff46339a2838d8de0f44f3",
+        "checks": {
+          "performance": false,
+          "features": true,
+          "stability": true,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": false,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.5615555176530787,
+        "balanced_accuracy": 0.5534750337381916,
+        "confusion_matrix": [
+          [
+            7,
+            1,
+            4,
+            1
+          ],
+          [
+            3,
+            1,
+            2,
+            0
+          ],
+          [
+            1,
+            2,
+            16,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            4
+          ]
+        ],
+        "labels": [
+          "少突胶质细胞瘤",
+          "星形细胞瘤",
+          "胶质母细胞瘤",
+          "非肿瘤"
+        ],
+        "samples": 44,
+        "prediction_sha256": "e5053d411360e12c63c81c324268dc5bdb421d82e3c1fa6dfca1b897f220920a",
+        "model_artifact_sha256": "fb8a5451fa848649fcd36dfff988f34b2ac70597757e2152feaa60f5e1314ac3",
+        "experiment_id": "986abbe76bff46339a2838d8de0f44f3",
+        "task_id": "eea938130cd148b8965316e96eb931a1",
+        "selected_k": 20,
+        "partition_sha256": "72195ba047047f2f7dbefa6e8270af94ab87810ce59fab6cd41c5377707b12f4",
+        "source_version": "410d2c8985e7737e"
+      }
+    },
+    {
+      "case_id": "gse4290-s13-b4-adaptive",
+      "cell": "gse4290-s13-b4",
+      "task_id": "c3a65b83c4d14440ba7c8b0429586e7e",
+      "state_path": "states/gse4290-s13-b4-adaptive-c3a65b83c4d14440ba7c8b0429586e7e.json",
+      "state_sha256": "5cf332f741a9229db6169fade5a69130c7d01ac7098656c1e03207f480f68b67",
+      "dataset_id": "gse4290",
+      "seed": 13,
+      "budget": 4,
+      "arm": "adaptive",
+      "target_met": false,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.5285176208500423,
+        "macro_f1_std": 0.04577616994035283,
+        "n_features": 20,
+        "jaccard_mean": 0.6685990338164252,
+        "mean_abs_correlation": 0.39540883142668387,
+        "fit_seconds": 0.2514624000468757,
+        "model_id": "6f703a32775c4bb9bf400750ac7eee3a",
+        "experiment_id": "717b31c2cb6e4ed8884ad1737daac43f",
+        "checks": {
+          "performance": false,
+          "features": true,
+          "stability": true,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": false,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.5615555176530787,
+        "balanced_accuracy": 0.5534750337381916,
+        "confusion_matrix": [
+          [
+            7,
+            1,
+            4,
+            1
+          ],
+          [
+            3,
+            1,
+            2,
+            0
+          ],
+          [
+            1,
+            2,
+            16,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            4
+          ]
+        ],
+        "labels": [
+          "少突胶质细胞瘤",
+          "星形细胞瘤",
+          "胶质母细胞瘤",
+          "非肿瘤"
+        ],
+        "samples": 44,
+        "prediction_sha256": "e5053d411360e12c63c81c324268dc5bdb421d82e3c1fa6dfca1b897f220920a",
+        "model_artifact_sha256": "fb8a5451fa848649fcd36dfff988f34b2ac70597757e2152feaa60f5e1314ac3",
+        "experiment_id": "717b31c2cb6e4ed8884ad1737daac43f",
+        "task_id": "c3a65b83c4d14440ba7c8b0429586e7e",
+        "selected_k": 20,
+        "partition_sha256": "72195ba047047f2f7dbefa6e8270af94ab87810ce59fab6cd41c5377707b12f4",
+        "source_version": "410d2c8985e7737e"
+      }
+    },
+    {
+      "case_id": "gse4290-s13-b4-llm_reference",
+      "cell": "gse4290-s13-b4",
+      "task_id": "14386f54263c447bae3e52eec3b89ce2",
+      "state_path": "states/gse4290-s13-b4-llm_reference-14386f54263c447bae3e52eec3b89ce2.json",
+      "state_sha256": "d4a9ee79a2822a75f6229e6c0c5488713bcaba49599d57dd452148a27aff4ee2",
+      "dataset_id": "gse4290",
+      "seed": 13,
+      "budget": 4,
+      "arm": "llm_reference",
+      "target_met": false,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.515143151808635,
+        "macro_f1_std": 0.08369675504234303,
+        "n_features": 20,
+        "jaccard_mean": 0.14347961406784937,
+        "mean_abs_correlation": 0.613979038653286,
+        "fit_seconds": 6.414448800031096,
+        "model_id": "167e942b4f124f46a633327467dca730",
+        "experiment_id": "5b4e0a1711304de7ade649719d0eb61a",
+        "checks": {
+          "performance": false,
+          "features": true,
+          "stability": false,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": false,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.5218023255813954,
+        "balanced_accuracy": 0.5381241565452092,
+        "confusion_matrix": [
+          [
+            7,
+            2,
+            3,
+            1
+          ],
+          [
+            3,
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            0,
+            18,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            4
+          ]
+        ],
+        "labels": [
+          "少突胶质细胞瘤",
+          "星形细胞瘤",
+          "胶质母细胞瘤",
+          "非肿瘤"
+        ],
+        "samples": 44,
+        "prediction_sha256": "1738cf733db9dae22e992b015bd91ab96a9c13bdad3dbecdf5c55ed83b25cde6",
+        "model_artifact_sha256": "ce92f317e1e033a85d4f3c62de75722cd13d58201a96ab586c376a7f85aef99f",
+        "experiment_id": "5b4e0a1711304de7ade649719d0eb61a",
+        "task_id": "14386f54263c447bae3e52eec3b89ce2",
+        "selected_k": 20,
+        "partition_sha256": "72195ba047047f2f7dbefa6e8270af94ab87810ce59fab6cd41c5377707b12f4",
+        "source_version": "410d2c8985e7737e"
+      }
+    },
+    {
+      "case_id": "gse4290-s13-b4-llm",
+      "cell": "gse4290-s13-b4",
+      "task_id": "c5cd4b7dfffd4737aa85bd92a5e8cdc6",
+      "state_path": "states/gse4290-s13-b4-llm-c5cd4b7dfffd4737aa85bd92a5e8cdc6.json",
+      "state_sha256": "23e4470a0b83ef257086a6f349fed0170003e56c47e21c5647b429bbefa95f13",
+      "dataset_id": "gse4290",
+      "seed": 13,
+      "budget": 4,
+      "arm": "llm",
+      "target_met": false,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.5285176208500423,
+        "macro_f1_std": 0.04577616994035283,
+        "n_features": 20,
+        "jaccard_mean": 0.6685990338164252,
+        "mean_abs_correlation": 0.39540883142668387,
+        "fit_seconds": 0.24066459998721257,
+        "model_id": "3c98bc351920455fa81d8544a03469e1",
+        "experiment_id": "3d7ef302dc5e47acb698127e61e53ab9",
+        "checks": {
+          "performance": false,
+          "features": true,
+          "stability": true,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": false,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.5615555176530787,
+        "balanced_accuracy": 0.5534750337381916,
+        "confusion_matrix": [
+          [
+            7,
+            1,
+            4,
+            1
+          ],
+          [
+            3,
+            1,
+            2,
+            0
+          ],
+          [
+            1,
+            2,
+            16,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            4
+          ]
+        ],
+        "labels": [
+          "少突胶质细胞瘤",
+          "星形细胞瘤",
+          "胶质母细胞瘤",
+          "非肿瘤"
+        ],
+        "samples": 44,
+        "prediction_sha256": "e5053d411360e12c63c81c324268dc5bdb421d82e3c1fa6dfca1b897f220920a",
+        "model_artifact_sha256": "fb8a5451fa848649fcd36dfff988f34b2ac70597757e2152feaa60f5e1314ac3",
+        "experiment_id": "3d7ef302dc5e47acb698127e61e53ab9",
+        "task_id": "c5cd4b7dfffd4737aa85bd92a5e8cdc6",
+        "selected_k": 20,
+        "partition_sha256": "72195ba047047f2f7dbefa6e8270af94ab87810ce59fab6cd41c5377707b12f4",
+        "source_version": "410d2c8985e7737e"
+      }
+    },
+    {
+      "case_id": "gse44076-s2027-b4-adaptive",
+      "cell": "gse44076-s2027-b4",
+      "task_id": "dc1100d10e204ad68c9856982cedb484",
+      "state_path": "states/gse44076-s2027-b4-adaptive-dc1100d10e204ad68c9856982cedb484.json",
+      "state_sha256": "aa2e992d7a7cdd23b9b50be215f280b28fd46c0aad8c8969121410273dcbcf75",
+      "dataset_id": "gse44076",
+      "seed": 2027,
+      "budget": 4,
+      "arm": "adaptive",
+      "target_met": true,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.8851935600517161,
+        "macro_f1_std": 0.022178149344834662,
+        "n_features": 20,
+        "jaccard_mean": 0.8470418470418472,
+        "mean_abs_correlation": 0.5555904246473481,
+        "fit_seconds": 0.3520616999885533,
+        "model_id": "c6f76e5906704b0b8ba4075807c0abf9",
+        "experiment_id": "3bdd360d449b4c7f8a33d20a5499613a",
+        "checks": {
+          "performance": true,
+          "features": true,
+          "stability": true,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": true,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.8184092477570739,
+        "balanced_accuracy": 0.8258547008547009,
+        "confusion_matrix": [
+          [
+            10,
+            3,
+            0
+          ],
+          [
+            5,
+            18,
+            1
+          ],
+          [
+            0,
+            1,
+            23
+          ]
+        ],
+        "labels": [
+          "健康供者",
+          "癌旁",
+          "肿瘤"
+        ],
+        "samples": 61,
+        "prediction_sha256": "296fdb6300bdd2ce15a0402b977a209493372eea462de5a54a390507df3eb93d",
+        "model_artifact_sha256": "c2afb85c0c72596f0c9567247c358ffc66b226821c0aa337750c5a1c99c4d443",
+        "experiment_id": "3bdd360d449b4c7f8a33d20a5499613a",
+        "task_id": "dc1100d10e204ad68c9856982cedb484",
+        "selected_k": 20,
+        "partition_sha256": "07db8f2af681e18842d458f56ab8ad316aba70748857f64c1b78e4cb211e2107",
+        "source_version": "3e91c92c4a1e9493"
+      }
+    },
+    {
+      "case_id": "gse44076-s2027-b4-llm_reference",
+      "cell": "gse44076-s2027-b4",
+      "task_id": "57c2a7506e594fa6ba032eaf48189ab2",
+      "state_path": "states/gse44076-s2027-b4-llm_reference-57c2a7506e594fa6ba032eaf48189ab2.json",
+      "state_sha256": "b05b99d7e7472ec0724d758a9647a2dced630b8f0caea4156ae773f643849ffa",
+      "dataset_id": "gse44076",
+      "seed": 2027,
+      "budget": 4,
+      "arm": "llm_reference",
+      "target_met": false,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.9155753119777108,
+        "macro_f1_std": 0.022654609319247336,
+        "n_features": 20,
+        "jaccard_mean": 0.48693060876968924,
+        "mean_abs_correlation": 0.8904313280330179,
+        "fit_seconds": 0.5607750999624841,
+        "model_id": "26752c3f54a248b78bb372c407ca4ae8",
+        "experiment_id": "012f767b1ea042419d84f92702f0cb61",
+        "checks": {
+          "performance": true,
+          "features": true,
+          "stability": true,
+          "redundancy": false,
+          "robustness": true
+        },
+        "target_met": false,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.8291192090584188,
+        "balanced_accuracy": 0.827991452991453,
+        "confusion_matrix": [
+          [
+            9,
+            4,
+            0
+          ],
+          [
+            4,
+            20,
+            0
+          ],
+          [
+            0,
+            1,
+            23
+          ]
+        ],
+        "labels": [
+          "健康供者",
+          "癌旁",
+          "肿瘤"
+        ],
+        "samples": 61,
+        "prediction_sha256": "04b48f203606659d1307448fbeaad74c5896d7f45181f873fa2a7892f12e4110",
+        "model_artifact_sha256": "35ab40336ec4d872903ff6c51d76a2cf7cd5cd5c28d1c9fd386dc7117f233809",
+        "experiment_id": "012f767b1ea042419d84f92702f0cb61",
+        "task_id": "57c2a7506e594fa6ba032eaf48189ab2",
+        "selected_k": 20,
+        "partition_sha256": "07db8f2af681e18842d458f56ab8ad316aba70748857f64c1b78e4cb211e2107",
+        "source_version": "3e91c92c4a1e9493"
+      }
+    },
+    {
+      "case_id": "gse44076-s2027-b4-llm",
+      "cell": "gse44076-s2027-b4",
+      "task_id": "d5f7ca6685ea4f4f942c03d66ce8322c",
+      "state_path": "states/gse44076-s2027-b4-llm-d5f7ca6685ea4f4f942c03d66ce8322c.json",
+      "state_sha256": "583edcb8d255cb793c7ae4166fec9e71920cbedecfdcbe1c62a7e48c1caa9c19",
+      "dataset_id": "gse44076",
+      "seed": 2027,
+      "budget": 4,
+      "arm": "llm",
+      "target_met": true,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.8851935600517161,
+        "macro_f1_std": 0.022178149344834662,
+        "n_features": 20,
+        "jaccard_mean": 0.8470418470418472,
+        "mean_abs_correlation": 0.5555904246473481,
+        "fit_seconds": 0.26366349996533245,
+        "model_id": "a111fc3c53f74713b7067c5fbbb96b96",
+        "experiment_id": "8740403d3a734ae9ac7f8f9ff5b54f58",
+        "checks": {
+          "performance": true,
+          "features": true,
+          "stability": true,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": true,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.8184092477570739,
+        "balanced_accuracy": 0.8258547008547009,
+        "confusion_matrix": [
+          [
+            10,
+            3,
+            0
+          ],
+          [
+            5,
+            18,
+            1
+          ],
+          [
+            0,
+            1,
+            23
+          ]
+        ],
+        "labels": [
+          "健康供者",
+          "癌旁",
+          "肿瘤"
+        ],
+        "samples": 61,
+        "prediction_sha256": "296fdb6300bdd2ce15a0402b977a209493372eea462de5a54a390507df3eb93d",
+        "model_artifact_sha256": "c2afb85c0c72596f0c9567247c358ffc66b226821c0aa337750c5a1c99c4d443",
+        "experiment_id": "8740403d3a734ae9ac7f8f9ff5b54f58",
+        "task_id": "d5f7ca6685ea4f4f942c03d66ce8322c",
+        "selected_k": 20,
+        "partition_sha256": "07db8f2af681e18842d458f56ab8ad316aba70748857f64c1b78e4cb211e2107",
+        "source_version": "3e91c92c4a1e9493"
+      }
+    },
+    {
+      "case_id": "gse44076-s2027-b4-fixed",
+      "cell": "gse44076-s2027-b4",
+      "task_id": "bc01b4f64e5246fe875ca23b7e895fb1",
+      "state_path": "states/gse44076-s2027-b4-fixed-bc01b4f64e5246fe875ca23b7e895fb1.json",
+      "state_sha256": "88ed99a944721d7f739a1aed42bb951e0c9e79a03a1827b1618f11f8bad189f8",
+      "dataset_id": "gse44076",
+      "seed": 2027,
+      "budget": 4,
+      "arm": "fixed",
+      "target_met": true,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.8851935600517161,
+        "macro_f1_std": 0.022178149344834662,
+        "n_features": 20,
+        "jaccard_mean": 0.8470418470418472,
+        "mean_abs_correlation": 0.5555904246473481,
+        "fit_seconds": 0.26367249997565523,
+        "model_id": "fce155c07e4e462aa19f464d7532fa2f",
+        "experiment_id": "8133a8ff249a4b78907ecf9822d0d042",
+        "checks": {
+          "performance": true,
+          "features": true,
+          "stability": true,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": true,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.8184092477570739,
+        "balanced_accuracy": 0.8258547008547009,
+        "confusion_matrix": [
+          [
+            10,
+            3,
+            0
+          ],
+          [
+            5,
+            18,
+            1
+          ],
+          [
+            0,
+            1,
+            23
+          ]
+        ],
+        "labels": [
+          "健康供者",
+          "癌旁",
+          "肿瘤"
+        ],
+        "samples": 61,
+        "prediction_sha256": "296fdb6300bdd2ce15a0402b977a209493372eea462de5a54a390507df3eb93d",
+        "model_artifact_sha256": "c2afb85c0c72596f0c9567247c358ffc66b226821c0aa337750c5a1c99c4d443",
+        "experiment_id": "8133a8ff249a4b78907ecf9822d0d042",
+        "task_id": "bc01b4f64e5246fe875ca23b7e895fb1",
+        "selected_k": 20,
+        "partition_sha256": "07db8f2af681e18842d458f56ab8ad316aba70748857f64c1b78e4cb211e2107",
+        "source_version": "3e91c92c4a1e9493"
+      }
+    },
+    {
+      "case_id": "gse45827-s101-b2-llm_reference",
+      "cell": "gse45827-s101-b2",
+      "task_id": "b05b728c25924213bfc9fdda7ce80106",
+      "state_path": "states/gse45827-s101-b2-llm_reference-b05b728c25924213bfc9fdda7ce80106.json",
+      "state_sha256": "d5f795320ed5ee63043a94ae747a07ea442d1084437e26d49492c0b6d9d5a955",
+      "dataset_id": "gse45827",
+      "seed": 101,
+      "budget": 2,
+      "arm": "llm_reference",
+      "target_met": true,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.9341510341510343,
+        "macro_f1_std": 0.06048953501700961,
+        "n_features": 20,
+        "jaccard_mean": 0.4133673903788846,
+        "mean_abs_correlation": 0.5539293170727561,
+        "fit_seconds": 2.705464100028621,
+        "model_id": "2b81e692ba714cc1b90c20608a7c38e5",
+        "experiment_id": "1024e20c525b41b0b43e756105e9383f",
+        "checks": {
+          "performance": true,
+          "features": true,
+          "stability": true,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": true,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.9666666666666668,
+        "balanced_accuracy": 0.96875,
+        "confusion_matrix": [
+          [
+            10,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            7,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            7
+          ]
+        ],
+        "labels": [
+          "Basal/TN",
+          "HER2",
+          "Luminal A",
+          "Luminal B"
+        ],
+        "samples": 33,
+        "prediction_sha256": "a6b90305a9956dcdcbd3fbcad3e9956af0730ac127c54b15bd2f7e7a65191d84",
+        "model_artifact_sha256": "ff72b046b69b22d5d6f45175cad14bfb32447bd8cf31120fbf473978eada6846",
+        "experiment_id": "1024e20c525b41b0b43e756105e9383f",
+        "task_id": "b05b728c25924213bfc9fdda7ce80106",
+        "selected_k": 20,
+        "partition_sha256": "385e95bde2213a7cdb71f787f5298481fa5b3281cb7293e980554fffd1052d9f",
+        "source_version": "214fa88857063900"
+      }
+    },
+    {
+      "case_id": "gse45827-s101-b2-llm",
+      "cell": "gse45827-s101-b2",
+      "task_id": "a82bcf0107df4bb29710d2f07a50149b",
+      "state_path": "states/gse45827-s101-b2-llm-a82bcf0107df4bb29710d2f07a50149b.json",
+      "state_sha256": "44ca5ca5062c2b891b78250db9ce2b68ddb1ca290d075b747303cfc6bf79f1f3",
+      "dataset_id": "gse45827",
+      "seed": 101,
+      "budget": 2,
+      "arm": "llm",
+      "target_met": true,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.9363853874883287,
+        "macro_f1_std": 0.03234511670948561,
+        "n_features": 20,
+        "jaccard_mean": 0.3229646697388633,
+        "mean_abs_correlation": 0.5789251382629786,
+        "fit_seconds": 0.3416232999879867,
+        "model_id": "20c9eb2e95f847c8ac1cc002cd0f84bc",
+        "experiment_id": "21daf27b1c5b4a9e8a8ad7982d7975b1",
+        "checks": {
+          "performance": true,
+          "features": true,
+          "stability": true,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": true,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.9666666666666668,
+        "balanced_accuracy": 0.96875,
+        "confusion_matrix": [
+          [
+            10,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            7,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            7
+          ]
+        ],
+        "labels": [
+          "Basal/TN",
+          "HER2",
+          "Luminal A",
+          "Luminal B"
+        ],
+        "samples": 33,
+        "prediction_sha256": "a6b90305a9956dcdcbd3fbcad3e9956af0730ac127c54b15bd2f7e7a65191d84",
+        "model_artifact_sha256": "e8ee02673162b8e5ada7ce7e49c322a9bbf53a319871508da7c4636eb3f95226",
+        "experiment_id": "21daf27b1c5b4a9e8a8ad7982d7975b1",
+        "task_id": "a82bcf0107df4bb29710d2f07a50149b",
+        "selected_k": 20,
+        "partition_sha256": "385e95bde2213a7cdb71f787f5298481fa5b3281cb7293e980554fffd1052d9f",
+        "source_version": "214fa88857063900"
+      }
+    },
+    {
+      "case_id": "gse45827-s101-b2-fixed",
+      "cell": "gse45827-s101-b2",
+      "task_id": "f050085a464649d49c87957acf8688b8",
+      "state_path": "states/gse45827-s101-b2-fixed-f050085a464649d49c87957acf8688b8.json",
+      "state_sha256": "9da386fa1e025e2994935804c065a518888dcfe0679a9326be7ab368d70afcd5",
+      "dataset_id": "gse45827",
+      "seed": 101,
+      "budget": 2,
+      "arm": "fixed",
+      "target_met": true,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.9363853874883287,
+        "macro_f1_std": 0.03234511670948561,
+        "n_features": 20,
+        "jaccard_mean": 0.3229646697388633,
+        "mean_abs_correlation": 0.5789251382629786,
+        "fit_seconds": 0.34047070002998225,
+        "model_id": "60b85556aaa44d0b9a79e66544978980",
+        "experiment_id": "653f614bd9484c4691fd5f24774607fb",
+        "checks": {
+          "performance": true,
+          "features": true,
+          "stability": true,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": true,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.9666666666666668,
+        "balanced_accuracy": 0.96875,
+        "confusion_matrix": [
+          [
+            10,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            7,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            7
+          ]
+        ],
+        "labels": [
+          "Basal/TN",
+          "HER2",
+          "Luminal A",
+          "Luminal B"
+        ],
+        "samples": 33,
+        "prediction_sha256": "a6b90305a9956dcdcbd3fbcad3e9956af0730ac127c54b15bd2f7e7a65191d84",
+        "model_artifact_sha256": "e8ee02673162b8e5ada7ce7e49c322a9bbf53a319871508da7c4636eb3f95226",
+        "experiment_id": "653f614bd9484c4691fd5f24774607fb",
+        "task_id": "f050085a464649d49c87957acf8688b8",
+        "selected_k": 20,
+        "partition_sha256": "385e95bde2213a7cdb71f787f5298481fa5b3281cb7293e980554fffd1052d9f",
+        "source_version": "214fa88857063900"
+      }
+    },
+    {
+      "case_id": "gse45827-s101-b2-adaptive",
+      "cell": "gse45827-s101-b2",
+      "task_id": "abfec9e9bcdc429ca5b8a73b8f98ffc4",
+      "state_path": "states/gse45827-s101-b2-adaptive-abfec9e9bcdc429ca5b8a73b8f98ffc4.json",
+      "state_sha256": "b38dd8e664beeca4c429aafb791f356c173ce361ccfb4c198fede902dfef64dc",
+      "dataset_id": "gse45827",
+      "seed": 101,
+      "budget": 2,
+      "arm": "adaptive",
+      "target_met": true,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.9363853874883287,
+        "macro_f1_std": 0.03234511670948561,
+        "n_features": 20,
+        "jaccard_mean": 0.3229646697388633,
+        "mean_abs_correlation": 0.5789251382629786,
+        "fit_seconds": 0.30826299998443574,
+        "model_id": "8b236be6d6bc4756bd551fa7e589b766",
+        "experiment_id": "e0f1c9c56eb0423f99ceed8848dfc5a1",
+        "checks": {
+          "performance": true,
+          "features": true,
+          "stability": true,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": true,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.9666666666666668,
+        "balanced_accuracy": 0.96875,
+        "confusion_matrix": [
+          [
+            10,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            7,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            7
+          ]
+        ],
+        "labels": [
+          "Basal/TN",
+          "HER2",
+          "Luminal A",
+          "Luminal B"
+        ],
+        "samples": 33,
+        "prediction_sha256": "a6b90305a9956dcdcbd3fbcad3e9956af0730ac127c54b15bd2f7e7a65191d84",
+        "model_artifact_sha256": "e8ee02673162b8e5ada7ce7e49c322a9bbf53a319871508da7c4636eb3f95226",
+        "experiment_id": "e0f1c9c56eb0423f99ceed8848dfc5a1",
+        "task_id": "abfec9e9bcdc429ca5b8a73b8f98ffc4",
+        "selected_k": 20,
+        "partition_sha256": "385e95bde2213a7cdb71f787f5298481fa5b3281cb7293e980554fffd1052d9f",
+        "source_version": "214fa88857063900"
+      }
+    },
+    {
+      "case_id": "gse45827-s2027-b4-llm",
+      "cell": "gse45827-s2027-b4",
+      "task_id": "c41fe0f58d374cfaad3b1c9f4a963624",
+      "state_path": "states/gse45827-s2027-b4-llm-c41fe0f58d374cfaad3b1c9f4a963624.json",
+      "state_sha256": "f96046260a3c60039fc5f3b553581ef5a5f31ac08ff4fca5c05caa6fedf56b02",
+      "dataset_id": "gse45827",
+      "seed": 2027,
+      "budget": 4,
+      "arm": "llm",
+      "target_met": true,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.9250666258406196,
+        "macro_f1_std": 0.04032034245911273,
+        "n_features": 20,
+        "jaccard_mean": 0.2768817204301075,
+        "mean_abs_correlation": 0.6013339266175428,
+        "fit_seconds": 0.35840810000081547,
+        "model_id": "38f21b22c605436a948d99d4a1347961",
+        "experiment_id": "7d3c371b18d94b108a67b8e1ab7b0bf3",
+        "checks": {
+          "performance": true,
+          "features": true,
+          "stability": true,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": true,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.9329131652661065,
+        "balanced_accuracy": 0.9375,
+        "confusion_matrix": [
+          [
+            10,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            7,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            6
+          ]
+        ],
+        "labels": [
+          "Basal/TN",
+          "HER2",
+          "Luminal A",
+          "Luminal B"
+        ],
+        "samples": 33,
+        "prediction_sha256": "e255884bee95c72529161ee30e39df1224ba82a058c85e94df6d4c413d21e68c",
+        "model_artifact_sha256": "ce73b6d9009cc3aed781af7cc2b297586b142e907c7afb1755d7a34287f48205",
+        "experiment_id": "7d3c371b18d94b108a67b8e1ab7b0bf3",
+        "task_id": "c41fe0f58d374cfaad3b1c9f4a963624",
+        "selected_k": 20,
+        "partition_sha256": "147fc54be3ed080284999b43503f00d4c4a2c49625b30d5bc09fd430941dfb96",
+        "source_version": "214fa88857063900"
+      }
+    },
+    {
+      "case_id": "gse45827-s2027-b4-fixed",
+      "cell": "gse45827-s2027-b4",
+      "task_id": "fe64091bbed34dac88a659669edd7f6d",
+      "state_path": "states/gse45827-s2027-b4-fixed-fe64091bbed34dac88a659669edd7f6d.json",
+      "state_sha256": "09102cd83d0821d3fdac39c5f404aa35b21f66efd5709c70e0cb4b86ae1dea10",
+      "dataset_id": "gse45827",
+      "seed": 2027,
+      "budget": 4,
+      "arm": "fixed",
+      "target_met": true,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.9250666258406196,
+        "macro_f1_std": 0.04032034245911273,
+        "n_features": 20,
+        "jaccard_mean": 0.2768817204301075,
+        "mean_abs_correlation": 0.6013339266175428,
+        "fit_seconds": 0.339814600039972,
+        "model_id": "8ce06b7a388a44c48e00ec11294e1748",
+        "experiment_id": "4e1088d76b4f45ca8c251a223e81e719",
+        "checks": {
+          "performance": true,
+          "features": true,
+          "stability": true,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": true,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.9329131652661065,
+        "balanced_accuracy": 0.9375,
+        "confusion_matrix": [
+          [
+            10,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            7,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            6
+          ]
+        ],
+        "labels": [
+          "Basal/TN",
+          "HER2",
+          "Luminal A",
+          "Luminal B"
+        ],
+        "samples": 33,
+        "prediction_sha256": "e255884bee95c72529161ee30e39df1224ba82a058c85e94df6d4c413d21e68c",
+        "model_artifact_sha256": "ce73b6d9009cc3aed781af7cc2b297586b142e907c7afb1755d7a34287f48205",
+        "experiment_id": "4e1088d76b4f45ca8c251a223e81e719",
+        "task_id": "fe64091bbed34dac88a659669edd7f6d",
+        "selected_k": 20,
+        "partition_sha256": "147fc54be3ed080284999b43503f00d4c4a2c49625b30d5bc09fd430941dfb96",
+        "source_version": "214fa88857063900"
+      }
+    },
+    {
+      "case_id": "gse45827-s2027-b4-adaptive",
+      "cell": "gse45827-s2027-b4",
+      "task_id": "a2684f946f804ba7813c076e59b4c559",
+      "state_path": "states/gse45827-s2027-b4-adaptive-a2684f946f804ba7813c076e59b4c559.json",
+      "state_sha256": "a3fddcadd65b5019d30e0e955c1eb05f44ca1e175adc77844af1db606449f4ae",
+      "dataset_id": "gse45827",
+      "seed": 2027,
+      "budget": 4,
+      "arm": "adaptive",
+      "target_met": true,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.9250666258406196,
+        "macro_f1_std": 0.04032034245911273,
+        "n_features": 20,
+        "jaccard_mean": 0.2768817204301075,
+        "mean_abs_correlation": 0.6013339266175428,
+        "fit_seconds": 0.30913320000399835,
+        "model_id": "650ea66112a5472bba23dd8cafdaf03e",
+        "experiment_id": "bee7aec04cbd4cffaf6b009b9427d52f",
+        "checks": {
+          "performance": true,
+          "features": true,
+          "stability": true,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": true,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.9329131652661065,
+        "balanced_accuracy": 0.9375,
+        "confusion_matrix": [
+          [
+            10,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            7,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            6
+          ]
+        ],
+        "labels": [
+          "Basal/TN",
+          "HER2",
+          "Luminal A",
+          "Luminal B"
+        ],
+        "samples": 33,
+        "prediction_sha256": "e255884bee95c72529161ee30e39df1224ba82a058c85e94df6d4c413d21e68c",
+        "model_artifact_sha256": "ce73b6d9009cc3aed781af7cc2b297586b142e907c7afb1755d7a34287f48205",
+        "experiment_id": "bee7aec04cbd4cffaf6b009b9427d52f",
+        "task_id": "a2684f946f804ba7813c076e59b4c559",
+        "selected_k": 20,
+        "partition_sha256": "147fc54be3ed080284999b43503f00d4c4a2c49625b30d5bc09fd430941dfb96",
+        "source_version": "214fa88857063900"
+      }
+    },
+    {
+      "case_id": "gse45827-s2027-b4-llm_reference",
+      "cell": "gse45827-s2027-b4",
+      "task_id": "669c99b8a1c549ada833147074c5b1d2",
+      "state_path": "states/gse45827-s2027-b4-llm_reference-669c99b8a1c549ada833147074c5b1d2.json",
+      "state_sha256": "1e466e4496e2f171718b7a8ac6fbfdd058f94d30ef35bee42dd55dee86620a97",
+      "dataset_id": "gse45827",
+      "seed": 2027,
+      "budget": 4,
+      "arm": "llm_reference",
+      "target_met": true,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.9250666258406196,
+        "macro_f1_std": 0.04032034245911273,
+        "n_features": 20,
+        "jaccard_mean": 0.2768817204301075,
+        "mean_abs_correlation": 0.6013339266175428,
+        "fit_seconds": 0.35742740001296625,
+        "model_id": "0a58444741964f95b1547db0cfc50918",
+        "experiment_id": "a3ff204bd5f947f2a5ca6b925246104e",
+        "checks": {
+          "performance": true,
+          "features": true,
+          "stability": true,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": true,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.9329131652661065,
+        "balanced_accuracy": 0.9375,
+        "confusion_matrix": [
+          [
+            10,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            7,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            6
+          ]
+        ],
+        "labels": [
+          "Basal/TN",
+          "HER2",
+          "Luminal A",
+          "Luminal B"
+        ],
+        "samples": 33,
+        "prediction_sha256": "e255884bee95c72529161ee30e39df1224ba82a058c85e94df6d4c413d21e68c",
+        "model_artifact_sha256": "ce73b6d9009cc3aed781af7cc2b297586b142e907c7afb1755d7a34287f48205",
+        "experiment_id": "a3ff204bd5f947f2a5ca6b925246104e",
+        "task_id": "669c99b8a1c549ada833147074c5b1d2",
+        "selected_k": 20,
+        "partition_sha256": "147fc54be3ed080284999b43503f00d4c4a2c49625b30d5bc09fd430941dfb96",
+        "source_version": "214fa88857063900"
+      }
+    },
+    {
+      "case_id": "gse45827-s13-b4-fixed",
+      "cell": "gse45827-s13-b4",
+      "task_id": "f58a701fe5b943629af167c10107c6dc",
+      "state_path": "states/gse45827-s13-b4-fixed-f58a701fe5b943629af167c10107c6dc.json",
+      "state_sha256": "92c41a2ac187f5d383c592d60a315dce6d0573eec937eb390124c31327e5a4d2",
+      "dataset_id": "gse45827",
+      "seed": 13,
+      "budget": 4,
+      "arm": "fixed",
+      "target_met": true,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.9329719708396178,
+        "macro_f1_std": 0.00455215546337035,
+        "n_features": 20,
+        "jaccard_mean": 0.5811965811965812,
+        "mean_abs_correlation": 0.5557575642674494,
+        "fit_seconds": 3.535508100001607,
+        "model_id": "606f484a1a634893ab42c1e1ade03297",
+        "experiment_id": "356ea80efdab4f289ff1fc18e9919dfb",
+        "checks": {
+          "performance": true,
+          "features": true,
+          "stability": true,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": true,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.905171937195931,
+        "balanced_accuracy": 0.9125,
+        "confusion_matrix": [
+          [
+            9,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            7,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            6
+          ]
+        ],
+        "labels": [
+          "Basal/TN",
+          "HER2",
+          "Luminal A",
+          "Luminal B"
+        ],
+        "samples": 33,
+        "prediction_sha256": "09a962cab13235e013dde3c1af92582982644f6406a49f5de052863581130ef6",
+        "model_artifact_sha256": "3918df64bd7a5140afc9b48974b80aaa6127f47aa1b327b6f06bdfdc3183580f",
+        "experiment_id": "356ea80efdab4f289ff1fc18e9919dfb",
+        "task_id": "f58a701fe5b943629af167c10107c6dc",
+        "selected_k": 20,
+        "partition_sha256": "f9c071822e4f76c82a77e144d6206e66026a74b718cbbb3db754a2bd74d0963a",
+        "source_version": "214fa88857063900"
+      }
+    },
+    {
+      "case_id": "gse45827-s13-b4-adaptive",
+      "cell": "gse45827-s13-b4",
+      "task_id": "6ca3c33775254c62a839adaae05417de",
+      "state_path": "states/gse45827-s13-b4-adaptive-6ca3c33775254c62a839adaae05417de.json",
+      "state_sha256": "a5ccb8e5d86be7aa5847ae0ad4a0cb123c785466ed64804ea31c29151f0610a8",
+      "dataset_id": "gse45827",
+      "seed": 13,
+      "budget": 4,
+      "arm": "adaptive",
+      "target_met": true,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.9042962484138956,
+        "macro_f1_std": 0.07728599463921489,
+        "n_features": 20,
+        "jaccard_mean": 0.4462081128747795,
+        "mean_abs_correlation": 0.5752794874829513,
+        "fit_seconds": 0.3332576999964658,
+        "model_id": "953b4b7b09c74810b17d509bc78db0e4",
+        "experiment_id": "9090121520e34305ae65f320124299bd",
+        "checks": {
+          "performance": true,
+          "features": true,
+          "stability": true,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": true,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.9388028895768834,
+        "balanced_accuracy": 0.94375,
+        "confusion_matrix": [
+          [
+            9,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            7,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            7
+          ]
+        ],
+        "labels": [
+          "Basal/TN",
+          "HER2",
+          "Luminal A",
+          "Luminal B"
+        ],
+        "samples": 33,
+        "prediction_sha256": "d0a5612dd44fed80c1fc7f39721e233d786ed40dccb2729d6093fea76348cc60",
+        "model_artifact_sha256": "abf8fdf2a9fb7bdc2bab2154130da6f9d9dffb40c3db5836b37d0fec1a2de4b9",
+        "experiment_id": "9090121520e34305ae65f320124299bd",
+        "task_id": "6ca3c33775254c62a839adaae05417de",
+        "selected_k": 20,
+        "partition_sha256": "f9c071822e4f76c82a77e144d6206e66026a74b718cbbb3db754a2bd74d0963a",
+        "source_version": "214fa88857063900"
+      }
+    },
+    {
+      "case_id": "gse45827-s13-b4-llm_reference",
+      "cell": "gse45827-s13-b4",
+      "task_id": "e814f1dc1331478096d9dff4d2be9fda",
+      "state_path": "states/gse45827-s13-b4-llm_reference-e814f1dc1331478096d9dff4d2be9fda.json",
+      "state_sha256": "133dbaddb7f45107d0919591ed092b0fc021d7694dbf9f9dc1cce6e4046a249d",
+      "dataset_id": "gse45827",
+      "seed": 13,
+      "budget": 4,
+      "arm": "llm_reference",
+      "target_met": true,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.9042962484138956,
+        "macro_f1_std": 0.07728599463921489,
+        "n_features": 20,
+        "jaccard_mean": 0.4462081128747795,
+        "mean_abs_correlation": 0.5752794874829513,
+        "fit_seconds": 0.3105010999715887,
+        "model_id": "84f3c838cbdf438baea6625207eee4cc",
+        "experiment_id": "5dd3927c746c4c60a94ec4a116a8e2cc",
+        "checks": {
+          "performance": true,
+          "features": true,
+          "stability": true,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": true,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.9388028895768834,
+        "balanced_accuracy": 0.94375,
+        "confusion_matrix": [
+          [
+            9,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            7,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            7
+          ]
+        ],
+        "labels": [
+          "Basal/TN",
+          "HER2",
+          "Luminal A",
+          "Luminal B"
+        ],
+        "samples": 33,
+        "prediction_sha256": "d0a5612dd44fed80c1fc7f39721e233d786ed40dccb2729d6093fea76348cc60",
+        "model_artifact_sha256": "abf8fdf2a9fb7bdc2bab2154130da6f9d9dffb40c3db5836b37d0fec1a2de4b9",
+        "experiment_id": "5dd3927c746c4c60a94ec4a116a8e2cc",
+        "task_id": "e814f1dc1331478096d9dff4d2be9fda",
+        "selected_k": 20,
+        "partition_sha256": "f9c071822e4f76c82a77e144d6206e66026a74b718cbbb3db754a2bd74d0963a",
+        "source_version": "214fa88857063900"
+      }
+    },
+    {
+      "case_id": "gse45827-s13-b4-llm",
+      "cell": "gse45827-s13-b4",
+      "task_id": "26f18733ba474df896c2b500f0afdab6",
+      "state_path": "states/gse45827-s13-b4-llm-26f18733ba474df896c2b500f0afdab6.json",
+      "state_sha256": "d6fa914dd9eb98fd3fc3111e9c48ae9efaeca78274665590c5e5662f7a2aff9a",
+      "dataset_id": "gse45827",
+      "seed": 13,
+      "budget": 4,
+      "arm": "llm",
+      "target_met": true,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.9042962484138956,
+        "macro_f1_std": 0.07728599463921489,
+        "n_features": 20,
+        "jaccard_mean": 0.4462081128747795,
+        "mean_abs_correlation": 0.5752794874829513,
+        "fit_seconds": 0.3388180999609176,
+        "model_id": "26567c3f212d4c29b25d75866df20044",
+        "experiment_id": "eba84e4745e44de6ad3afee50ef4cf84",
+        "checks": {
+          "performance": true,
+          "features": true,
+          "stability": true,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": true,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.9388028895768834,
+        "balanced_accuracy": 0.94375,
+        "confusion_matrix": [
+          [
+            9,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            7,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            7
+          ]
+        ],
+        "labels": [
+          "Basal/TN",
+          "HER2",
+          "Luminal A",
+          "Luminal B"
+        ],
+        "samples": 33,
+        "prediction_sha256": "d0a5612dd44fed80c1fc7f39721e233d786ed40dccb2729d6093fea76348cc60",
+        "model_artifact_sha256": "abf8fdf2a9fb7bdc2bab2154130da6f9d9dffb40c3db5836b37d0fec1a2de4b9",
+        "experiment_id": "eba84e4745e44de6ad3afee50ef4cf84",
+        "task_id": "26f18733ba474df896c2b500f0afdab6",
+        "selected_k": 20,
+        "partition_sha256": "f9c071822e4f76c82a77e144d6206e66026a74b718cbbb3db754a2bd74d0963a",
+        "source_version": "214fa88857063900"
+      }
+    },
+    {
+      "case_id": "gse45827-s101-b4-adaptive",
+      "cell": "gse45827-s101-b4",
+      "task_id": "4bf1bd943ca143e28e6274f4c1a86a58",
+      "state_path": "states/gse45827-s101-b4-adaptive-4bf1bd943ca143e28e6274f4c1a86a58.json",
+      "state_sha256": "cae6b2d64c3be1cc57b8a9a254c89ff6ef96eacff322f18a303b5891f65c402a",
+      "dataset_id": "gse45827",
+      "seed": 101,
+      "budget": 4,
+      "arm": "adaptive",
+      "target_met": true,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.9363853874883287,
+        "macro_f1_std": 0.03234511670948561,
+        "n_features": 20,
+        "jaccard_mean": 0.3229646697388633,
+        "mean_abs_correlation": 0.5789251382629786,
+        "fit_seconds": 0.29607579999719746,
+        "model_id": "05971a4389c5441595f5820ada3282b0",
+        "experiment_id": "0000d0e071fa4b748c5f72cd0391ce1e",
+        "checks": {
+          "performance": true,
+          "features": true,
+          "stability": true,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": true,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.9666666666666668,
+        "balanced_accuracy": 0.96875,
+        "confusion_matrix": [
+          [
+            10,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            7,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            7
+          ]
+        ],
+        "labels": [
+          "Basal/TN",
+          "HER2",
+          "Luminal A",
+          "Luminal B"
+        ],
+        "samples": 33,
+        "prediction_sha256": "a6b90305a9956dcdcbd3fbcad3e9956af0730ac127c54b15bd2f7e7a65191d84",
+        "model_artifact_sha256": "e8ee02673162b8e5ada7ce7e49c322a9bbf53a319871508da7c4636eb3f95226",
+        "experiment_id": "0000d0e071fa4b748c5f72cd0391ce1e",
+        "task_id": "4bf1bd943ca143e28e6274f4c1a86a58",
+        "selected_k": 20,
+        "partition_sha256": "385e95bde2213a7cdb71f787f5298481fa5b3281cb7293e980554fffd1052d9f",
+        "source_version": "214fa88857063900"
+      }
+    },
+    {
+      "case_id": "gse45827-s101-b4-llm_reference",
+      "cell": "gse45827-s101-b4",
+      "task_id": "55df586fa55f4196802f5c240d5bcc9c",
+      "state_path": "states/gse45827-s101-b4-llm_reference-55df586fa55f4196802f5c240d5bcc9c.json",
+      "state_sha256": "d7bd46a5664e2afa1dc6ae777fe85db119e5890bc56e8246f0d7b12f658403a7",
+      "dataset_id": "gse45827",
+      "seed": 101,
+      "budget": 4,
+      "arm": "llm_reference",
+      "target_met": true,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.9341510341510343,
+        "macro_f1_std": 0.06048953501700961,
+        "n_features": 20,
+        "jaccard_mean": 0.4133673903788846,
+        "mean_abs_correlation": 0.5539293170727561,
+        "fit_seconds": 2.9088442000211217,
+        "model_id": "5d339e0b4cda446aab59834f854724bc",
+        "experiment_id": "5b08d672be7146d7bfa223c789766a20",
+        "checks": {
+          "performance": true,
+          "features": true,
+          "stability": true,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": true,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.9666666666666668,
+        "balanced_accuracy": 0.96875,
+        "confusion_matrix": [
+          [
+            10,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            7,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            7
+          ]
+        ],
+        "labels": [
+          "Basal/TN",
+          "HER2",
+          "Luminal A",
+          "Luminal B"
+        ],
+        "samples": 33,
+        "prediction_sha256": "a6b90305a9956dcdcbd3fbcad3e9956af0730ac127c54b15bd2f7e7a65191d84",
+        "model_artifact_sha256": "ff72b046b69b22d5d6f45175cad14bfb32447bd8cf31120fbf473978eada6846",
+        "experiment_id": "5b08d672be7146d7bfa223c789766a20",
+        "task_id": "55df586fa55f4196802f5c240d5bcc9c",
+        "selected_k": 20,
+        "partition_sha256": "385e95bde2213a7cdb71f787f5298481fa5b3281cb7293e980554fffd1052d9f",
+        "source_version": "214fa88857063900"
+      }
+    },
+    {
+      "case_id": "gse45827-s101-b4-llm",
+      "cell": "gse45827-s101-b4",
+      "task_id": "1ae23ce65f584ab382373811b7305325",
+      "state_path": "states/gse45827-s101-b4-llm-1ae23ce65f584ab382373811b7305325.json",
+      "state_sha256": "7a99d060ec912f79ace991780b13a98182362f5ebcf6755e9757caa784db7128",
+      "dataset_id": "gse45827",
+      "seed": 101,
+      "budget": 4,
+      "arm": "llm",
+      "target_met": true,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.9363853874883287,
+        "macro_f1_std": 0.03234511670948561,
+        "n_features": 20,
+        "jaccard_mean": 0.3229646697388633,
+        "mean_abs_correlation": 0.5789251382629786,
+        "fit_seconds": 0.305511500017019,
+        "model_id": "0f086737aa0743259f4ec7702e30a062",
+        "experiment_id": "b129c749b3464ecd8a1b71f9eac8b377",
+        "checks": {
+          "performance": true,
+          "features": true,
+          "stability": true,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": true,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.9666666666666668,
+        "balanced_accuracy": 0.96875,
+        "confusion_matrix": [
+          [
+            10,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            7,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            7
+          ]
+        ],
+        "labels": [
+          "Basal/TN",
+          "HER2",
+          "Luminal A",
+          "Luminal B"
+        ],
+        "samples": 33,
+        "prediction_sha256": "a6b90305a9956dcdcbd3fbcad3e9956af0730ac127c54b15bd2f7e7a65191d84",
+        "model_artifact_sha256": "e8ee02673162b8e5ada7ce7e49c322a9bbf53a319871508da7c4636eb3f95226",
+        "experiment_id": "b129c749b3464ecd8a1b71f9eac8b377",
+        "task_id": "1ae23ce65f584ab382373811b7305325",
+        "selected_k": 20,
+        "partition_sha256": "385e95bde2213a7cdb71f787f5298481fa5b3281cb7293e980554fffd1052d9f",
+        "source_version": "214fa88857063900"
+      }
+    },
+    {
+      "case_id": "gse45827-s101-b4-fixed",
+      "cell": "gse45827-s101-b4",
+      "task_id": "e0a1c5c82abe4eac824c13b6dbbfaf98",
+      "state_path": "states/gse45827-s101-b4-fixed-e0a1c5c82abe4eac824c13b6dbbfaf98.json",
+      "state_sha256": "6f0077d5b8b43313a9f918fbcad4e68f0d8ddd6b0cdadf6540051a95c979a281",
+      "dataset_id": "gse45827",
+      "seed": 101,
+      "budget": 4,
+      "arm": "fixed",
+      "target_met": true,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.9341510341510343,
+        "macro_f1_std": 0.06048953501700961,
+        "n_features": 20,
+        "jaccard_mean": 0.4133673903788846,
+        "mean_abs_correlation": 0.5539293170727561,
+        "fit_seconds": 2.888233699981356,
+        "model_id": "ea9759f24def4a228963f960e13946c7",
+        "experiment_id": "9854093dce3043ae915d5dea214b9f79",
+        "checks": {
+          "performance": true,
+          "features": true,
+          "stability": true,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": true,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.9666666666666668,
+        "balanced_accuracy": 0.96875,
+        "confusion_matrix": [
+          [
+            10,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            7,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            7
+          ]
+        ],
+        "labels": [
+          "Basal/TN",
+          "HER2",
+          "Luminal A",
+          "Luminal B"
+        ],
+        "samples": 33,
+        "prediction_sha256": "a6b90305a9956dcdcbd3fbcad3e9956af0730ac127c54b15bd2f7e7a65191d84",
+        "model_artifact_sha256": "ff72b046b69b22d5d6f45175cad14bfb32447bd8cf31120fbf473978eada6846",
+        "experiment_id": "9854093dce3043ae915d5dea214b9f79",
+        "task_id": "e0a1c5c82abe4eac824c13b6dbbfaf98",
+        "selected_k": 20,
+        "partition_sha256": "385e95bde2213a7cdb71f787f5298481fa5b3281cb7293e980554fffd1052d9f",
+        "source_version": "214fa88857063900"
+      }
+    },
+    {
+      "case_id": "gse44076-s101-b4-llm_reference",
+      "cell": "gse44076-s101-b4",
+      "task_id": "f0ed94cafec043dc8fcb87312f53ff24",
+      "state_path": "states/gse44076-s101-b4-llm_reference-f0ed94cafec043dc8fcb87312f53ff24.json",
+      "state_sha256": "27078b594f399e658a6a13741d0d1a36a586356bb58010a18b8ab9dd23f22d46",
+      "dataset_id": "gse44076",
+      "seed": 101,
+      "budget": 4,
+      "arm": "llm_reference",
+      "target_met": false,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.8750876440774528,
+        "macro_f1_std": 0.02134931048102533,
+        "n_features": 20,
+        "jaccard_mean": 0.5794871794871795,
+        "mean_abs_correlation": 0.905984729833483,
+        "fit_seconds": 0.6042633000179194,
+        "model_id": "fdbeafd28ddb4d1aa0a7e17d787eeb19",
+        "experiment_id": "9d8a5d03cca74cf58caa85a26513c8ed",
+        "checks": {
+          "performance": true,
+          "features": true,
+          "stability": true,
+          "redundancy": false,
+          "robustness": true
+        },
+        "target_met": false,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.9049619847939177,
+        "balanced_accuracy": 0.9044444444444445,
+        "confusion_matrix": [
+          [
+            10,
+            2,
+            0
+          ],
+          [
+            2,
+            23,
+            0
+          ],
+          [
+            0,
+            1,
+            24
+          ]
+        ],
+        "labels": [
+          "健康供者",
+          "癌旁",
+          "肿瘤"
+        ],
+        "samples": 62,
+        "prediction_sha256": "2ddaccca8f6d114caa86655b884d799212880e96a4e9119075f97b52593d37c5",
+        "model_artifact_sha256": "d3671517b54fa1e5da0ef1a7188aa8907c6a6910382c924f40803b30e14d028f",
+        "experiment_id": "9d8a5d03cca74cf58caa85a26513c8ed",
+        "task_id": "f0ed94cafec043dc8fcb87312f53ff24",
+        "selected_k": 20,
+        "partition_sha256": "02d6854e2de0a5ae02f069bcb160043786c45b7f768d94bc1ea560f5ff02ca3e",
+        "source_version": "3e91c92c4a1e9493"
+      }
+    },
+    {
+      "case_id": "gse44076-s101-b4-llm",
+      "cell": "gse44076-s101-b4",
+      "task_id": "0375c2e08f0842af83e08ccaf14d5c91",
+      "state_path": "states/gse44076-s101-b4-llm-0375c2e08f0842af83e08ccaf14d5c91.json",
+      "state_sha256": "9e2212ff92248b08b20ebe7c23f54bd8129d724aba70900296eeb4eac5022510",
+      "dataset_id": "gse44076",
+      "seed": 101,
+      "budget": 4,
+      "arm": "llm",
+      "target_met": false,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.8750876440774528,
+        "macro_f1_std": 0.02134931048102533,
+        "n_features": 20,
+        "jaccard_mean": 0.5794871794871795,
+        "mean_abs_correlation": 0.905984729833483,
+        "fit_seconds": 0.486745800008066,
+        "model_id": "1c75197d0b094842a5d7d3cf025dd52e",
+        "experiment_id": "a8a7a2a8ca96497e8d0eee2c40d7b8be",
+        "checks": {
+          "performance": true,
+          "features": true,
+          "stability": true,
+          "redundancy": false,
+          "robustness": true
+        },
+        "target_met": false,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.9049619847939177,
+        "balanced_accuracy": 0.9044444444444445,
+        "confusion_matrix": [
+          [
+            10,
+            2,
+            0
+          ],
+          [
+            2,
+            23,
+            0
+          ],
+          [
+            0,
+            1,
+            24
+          ]
+        ],
+        "labels": [
+          "健康供者",
+          "癌旁",
+          "肿瘤"
+        ],
+        "samples": 62,
+        "prediction_sha256": "2ddaccca8f6d114caa86655b884d799212880e96a4e9119075f97b52593d37c5",
+        "model_artifact_sha256": "d3671517b54fa1e5da0ef1a7188aa8907c6a6910382c924f40803b30e14d028f",
+        "experiment_id": "a8a7a2a8ca96497e8d0eee2c40d7b8be",
+        "task_id": "0375c2e08f0842af83e08ccaf14d5c91",
+        "selected_k": 20,
+        "partition_sha256": "02d6854e2de0a5ae02f069bcb160043786c45b7f768d94bc1ea560f5ff02ca3e",
+        "source_version": "3e91c92c4a1e9493"
+      }
+    },
+    {
+      "case_id": "gse44076-s101-b4-fixed",
+      "cell": "gse44076-s101-b4",
+      "task_id": "5f3c634bda3b49c9b8c8a87c48a1b7b3",
+      "state_path": "states/gse44076-s101-b4-fixed-5f3c634bda3b49c9b8c8a87c48a1b7b3.json",
+      "state_sha256": "57872ad4cb0f42909c8ab29872e93fd0303c811686eee01d3259b1a729edbb1c",
+      "dataset_id": "gse44076",
+      "seed": 101,
+      "budget": 4,
+      "arm": "fixed",
+      "target_met": false,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.8750876440774528,
+        "macro_f1_std": 0.02134931048102533,
+        "n_features": 20,
+        "jaccard_mean": 0.5794871794871795,
+        "mean_abs_correlation": 0.905984729833483,
+        "fit_seconds": 0.4662688999378588,
+        "model_id": "bd21a1119a184f60842a86cde25ab15e",
+        "experiment_id": "c474f9cd0aa3414f8f31c013ed1bc6b6",
+        "checks": {
+          "performance": true,
+          "features": true,
+          "stability": true,
+          "redundancy": false,
+          "robustness": true
+        },
+        "target_met": false,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.9049619847939177,
+        "balanced_accuracy": 0.9044444444444445,
+        "confusion_matrix": [
+          [
+            10,
+            2,
+            0
+          ],
+          [
+            2,
+            23,
+            0
+          ],
+          [
+            0,
+            1,
+            24
+          ]
+        ],
+        "labels": [
+          "健康供者",
+          "癌旁",
+          "肿瘤"
+        ],
+        "samples": 62,
+        "prediction_sha256": "2ddaccca8f6d114caa86655b884d799212880e96a4e9119075f97b52593d37c5",
+        "model_artifact_sha256": "d3671517b54fa1e5da0ef1a7188aa8907c6a6910382c924f40803b30e14d028f",
+        "experiment_id": "c474f9cd0aa3414f8f31c013ed1bc6b6",
+        "task_id": "5f3c634bda3b49c9b8c8a87c48a1b7b3",
+        "selected_k": 20,
+        "partition_sha256": "02d6854e2de0a5ae02f069bcb160043786c45b7f768d94bc1ea560f5ff02ca3e",
+        "source_version": "3e91c92c4a1e9493"
+      }
+    },
+    {
+      "case_id": "gse44076-s101-b4-adaptive",
+      "cell": "gse44076-s101-b4",
+      "task_id": "b86c17e5607f42928f7cfd19e877119c",
+      "state_path": "states/gse44076-s101-b4-adaptive-b86c17e5607f42928f7cfd19e877119c.json",
+      "state_sha256": "ac78f75d8f26db21a2bdda31ee4c0b41b2e878fc4990728e7b705b092d681a8e",
+      "dataset_id": "gse44076",
+      "seed": 101,
+      "budget": 4,
+      "arm": "adaptive",
+      "target_met": false,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.8750876440774528,
+        "macro_f1_std": 0.02134931048102533,
+        "n_features": 20,
+        "jaccard_mean": 0.5794871794871795,
+        "mean_abs_correlation": 0.905984729833483,
+        "fit_seconds": 0.46333979998598807,
+        "model_id": "1151f9b4fc674023835f923fc091d6a3",
+        "experiment_id": "a3808b6ec45743248f8beaff8d4abe6f",
+        "checks": {
+          "performance": true,
+          "features": true,
+          "stability": true,
+          "redundancy": false,
+          "robustness": true
+        },
+        "target_met": false,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.9049619847939177,
+        "balanced_accuracy": 0.9044444444444445,
+        "confusion_matrix": [
+          [
+            10,
+            2,
+            0
+          ],
+          [
+            2,
+            23,
+            0
+          ],
+          [
+            0,
+            1,
+            24
+          ]
+        ],
+        "labels": [
+          "健康供者",
+          "癌旁",
+          "肿瘤"
+        ],
+        "samples": 62,
+        "prediction_sha256": "2ddaccca8f6d114caa86655b884d799212880e96a4e9119075f97b52593d37c5",
+        "model_artifact_sha256": "d3671517b54fa1e5da0ef1a7188aa8907c6a6910382c924f40803b30e14d028f",
+        "experiment_id": "a3808b6ec45743248f8beaff8d4abe6f",
+        "task_id": "b86c17e5607f42928f7cfd19e877119c",
+        "selected_k": 20,
+        "partition_sha256": "02d6854e2de0a5ae02f069bcb160043786c45b7f768d94bc1ea560f5ff02ca3e",
+        "source_version": "3e91c92c4a1e9493"
+      }
+    },
+    {
+      "case_id": "gse4290-s2027-b2-llm",
+      "cell": "gse4290-s2027-b2",
+      "task_id": "8f424a849f4c4152b376b80a56354adb",
+      "state_path": "states/gse4290-s2027-b2-llm-8f424a849f4c4152b376b80a56354adb.json",
+      "state_sha256": "8a77fe13ffdc6d681a3d00ccece89a98d90d37bb557bf42756d62e9cb11782ba",
+      "dataset_id": "gse4290",
+      "seed": 2027,
+      "budget": 2,
+      "arm": "llm",
+      "target_met": false,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.54328623374676,
+        "macro_f1_std": 0.032810664593499676,
+        "n_features": 20,
+        "jaccard_mean": 0.11629111629111628,
+        "mean_abs_correlation": 0.5963847140769081,
+        "fit_seconds": 6.357202200015308,
+        "model_id": "f0341376c4a545319ea481bc383c7054",
+        "experiment_id": "f07b9936881742fb9f1931155c4b409f",
+        "checks": {
+          "performance": false,
+          "features": true,
+          "stability": false,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": false,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.5859048896839595,
+        "balanced_accuracy": 0.6326754385964912,
+        "confusion_matrix": [
+          [
+            7,
+            1,
+            3,
+            1
+          ],
+          [
+            4,
+            0,
+            3,
+            0
+          ],
+          [
+            1,
+            0,
+            18,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6
+          ]
+        ],
+        "labels": [
+          "少突胶质细胞瘤",
+          "星形细胞瘤",
+          "胶质母细胞瘤",
+          "非肿瘤"
+        ],
+        "samples": 44,
+        "prediction_sha256": "5c5bc735662eaaa171063fe14e9277a87de1801028361eba27c6d93310a87b63",
+        "model_artifact_sha256": "1e29369001e672e88a6d4cbedf43f5da1bf82f97beb343aaa93a8a5bd6396444",
+        "experiment_id": "f07b9936881742fb9f1931155c4b409f",
+        "task_id": "8f424a849f4c4152b376b80a56354adb",
+        "selected_k": 20,
+        "partition_sha256": "12cf414867a9e977ad4cf0d230344272f33d22871d6eb59f5c69d58cd86e0bbb",
+        "source_version": "410d2c8985e7737e"
+      }
+    },
+    {
+      "case_id": "gse4290-s2027-b2-fixed",
+      "cell": "gse4290-s2027-b2",
+      "task_id": "e92ea46b003643bd81bf4ae218d4d8a2",
+      "state_path": "states/gse4290-s2027-b2-fixed-e92ea46b003643bd81bf4ae218d4d8a2.json",
+      "state_sha256": "c587b437995878424277d5e7c80c96e4dde6fd5220a4b4efeef03331189cce8c",
+      "dataset_id": "gse4290",
+      "seed": 2027,
+      "budget": 2,
+      "arm": "fixed",
+      "target_met": false,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.5788433288433289,
+        "macro_f1_std": 0.07196735994132422,
+        "n_features": 20,
+        "jaccard_mean": 0.5794871794871795,
+        "mean_abs_correlation": 0.3746479244346222,
+        "fit_seconds": 0.24319440001272596,
+        "model_id": "3853b334b9a14e06850fccff9e97b6ce",
+        "experiment_id": "d6d68dd8329f404187744d6eef8332d7",
+        "checks": {
+          "performance": false,
+          "features": true,
+          "stability": true,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": false,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.5556318681318682,
+        "balanced_accuracy": 0.6140350877192983,
+        "confusion_matrix": [
+          [
+            8,
+            0,
+            3,
+            1
+          ],
+          [
+            4,
+            0,
+            3,
+            0
+          ],
+          [
+            2,
+            1,
+            15,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            6
+          ]
+        ],
+        "labels": [
+          "少突胶质细胞瘤",
+          "星形细胞瘤",
+          "胶质母细胞瘤",
+          "非肿瘤"
+        ],
+        "samples": 44,
+        "prediction_sha256": "32ccfe534662e13cc71ca5026b47af11e6e58eeec3017a940c7f934128316b2b",
+        "model_artifact_sha256": "edcc8036ce151c472aefc6b840a98c6eb7256fa6800bcb3b992e2d333ecf3ba2",
+        "experiment_id": "d6d68dd8329f404187744d6eef8332d7",
+        "task_id": "e92ea46b003643bd81bf4ae218d4d8a2",
+        "selected_k": 20,
+        "partition_sha256": "12cf414867a9e977ad4cf0d230344272f33d22871d6eb59f5c69d58cd86e0bbb",
+        "source_version": "410d2c8985e7737e"
+      }
+    },
+    {
+      "case_id": "gse4290-s2027-b2-adaptive",
+      "cell": "gse4290-s2027-b2",
+      "task_id": "d78e7fbdb26045918109ec0c9b210c31",
+      "state_path": "states/gse4290-s2027-b2-adaptive-d78e7fbdb26045918109ec0c9b210c31.json",
+      "state_sha256": "e5ea93518cee8a361e865a0812a2c7b28bf23369371f4a0dc8b1f79f66ade761",
+      "dataset_id": "gse4290",
+      "seed": 2027,
+      "budget": 2,
+      "arm": "adaptive",
+      "target_met": false,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.5788433288433289,
+        "macro_f1_std": 0.07196735994132422,
+        "n_features": 20,
+        "jaccard_mean": 0.5794871794871795,
+        "mean_abs_correlation": 0.3746479244346222,
+        "fit_seconds": 0.2409639999968931,
+        "model_id": "ef97a982586f43bd971598e3a8bae37c",
+        "experiment_id": "0471cd0d37744b048f3c91c6ff155509",
+        "checks": {
+          "performance": false,
+          "features": true,
+          "stability": true,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": false,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.5556318681318682,
+        "balanced_accuracy": 0.6140350877192983,
+        "confusion_matrix": [
+          [
+            8,
+            0,
+            3,
+            1
+          ],
+          [
+            4,
+            0,
+            3,
+            0
+          ],
+          [
+            2,
+            1,
+            15,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            6
+          ]
+        ],
+        "labels": [
+          "少突胶质细胞瘤",
+          "星形细胞瘤",
+          "胶质母细胞瘤",
+          "非肿瘤"
+        ],
+        "samples": 44,
+        "prediction_sha256": "32ccfe534662e13cc71ca5026b47af11e6e58eeec3017a940c7f934128316b2b",
+        "model_artifact_sha256": "edcc8036ce151c472aefc6b840a98c6eb7256fa6800bcb3b992e2d333ecf3ba2",
+        "experiment_id": "0471cd0d37744b048f3c91c6ff155509",
+        "task_id": "d78e7fbdb26045918109ec0c9b210c31",
+        "selected_k": 20,
+        "partition_sha256": "12cf414867a9e977ad4cf0d230344272f33d22871d6eb59f5c69d58cd86e0bbb",
+        "source_version": "410d2c8985e7737e"
+      }
+    },
+    {
+      "case_id": "gse4290-s2027-b2-llm_reference",
+      "cell": "gse4290-s2027-b2",
+      "task_id": "51ede217854e4cd6836d569beefa22a1",
+      "state_path": "states/gse4290-s2027-b2-llm_reference-51ede217854e4cd6836d569beefa22a1.json",
+      "state_sha256": "4c97e08ece000cf5f7c15d5a05f1f54b30ca2cc81f738ea590c5dd6ae9866973",
+      "dataset_id": "gse4290",
+      "seed": 2027,
+      "budget": 2,
+      "arm": "llm_reference",
+      "target_met": false,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.54328623374676,
+        "macro_f1_std": 0.032810664593499676,
+        "n_features": 20,
+        "jaccard_mean": 0.11629111629111628,
+        "mean_abs_correlation": 0.5963847140769081,
+        "fit_seconds": 6.432510300015565,
+        "model_id": "51108b15e17c4f1eb50f67d730ceaf39",
+        "experiment_id": "3e80565a7b3b46dcbcbd1c2fa00edfcd",
+        "checks": {
+          "performance": false,
+          "features": true,
+          "stability": false,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": false,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.5859048896839595,
+        "balanced_accuracy": 0.6326754385964912,
+        "confusion_matrix": [
+          [
+            7,
+            1,
+            3,
+            1
+          ],
+          [
+            4,
+            0,
+            3,
+            0
+          ],
+          [
+            1,
+            0,
+            18,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6
+          ]
+        ],
+        "labels": [
+          "少突胶质细胞瘤",
+          "星形细胞瘤",
+          "胶质母细胞瘤",
+          "非肿瘤"
+        ],
+        "samples": 44,
+        "prediction_sha256": "5c5bc735662eaaa171063fe14e9277a87de1801028361eba27c6d93310a87b63",
+        "model_artifact_sha256": "1e29369001e672e88a6d4cbedf43f5da1bf82f97beb343aaa93a8a5bd6396444",
+        "experiment_id": "3e80565a7b3b46dcbcbd1c2fa00edfcd",
+        "task_id": "51ede217854e4cd6836d569beefa22a1",
+        "selected_k": 20,
+        "partition_sha256": "12cf414867a9e977ad4cf0d230344272f33d22871d6eb59f5c69d58cd86e0bbb",
+        "source_version": "410d2c8985e7737e"
+      }
+    },
+    {
+      "case_id": "gse44076-s13-b4-fixed",
+      "cell": "gse44076-s13-b4",
+      "task_id": "aa38634c38ab4e13975c436abf5f2310",
+      "state_path": "states/gse44076-s13-b4-fixed-aa38634c38ab4e13975c436abf5f2310.json",
+      "state_sha256": "dc089edfe01873b262364ee0722977caadcf60ccd01aa48fc501baf7a8c2c088",
+      "dataset_id": "gse44076",
+      "seed": 13,
+      "budget": 4,
+      "arm": "fixed",
+      "target_met": true,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.8823213030881605,
+        "macro_f1_std": 0.06650649206257393,
+        "n_features": 20,
+        "jaccard_mean": 0.9047619047619048,
+        "mean_abs_correlation": 0.5926602087614399,
+        "fit_seconds": 0.2663982000085525,
+        "model_id": "d71fcc83a2254055b462c89648aae442",
+        "experiment_id": "fc6e62ff970b4dac83c008726df0d7e8",
+        "checks": {
+          "performance": true,
+          "features": true,
+          "stability": true,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": true,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.8679283887468031,
+        "balanced_accuracy": 0.8633333333333333,
+        "confusion_matrix": [
+          [
+            9,
+            3,
+            0
+          ],
+          [
+            1,
+            22,
+            2
+          ],
+          [
+            1,
+            0,
+            24
+          ]
+        ],
+        "labels": [
+          "健康供者",
+          "癌旁",
+          "肿瘤"
+        ],
+        "samples": 62,
+        "prediction_sha256": "9fc9d4127cd2e421e6055e26a59f397a8d58826a7b363c4c435b5c5c9d76e5b9",
+        "model_artifact_sha256": "653c914643f471a1d67fbfe30bb5cef06284a8b8ab1fa40ef23455e53f5732a5",
+        "experiment_id": "fc6e62ff970b4dac83c008726df0d7e8",
+        "task_id": "aa38634c38ab4e13975c436abf5f2310",
+        "selected_k": 20,
+        "partition_sha256": "a467dd824f5bb5956b0c37c8778b94c948e6385daece31fb682cacdaa1a5a4f3",
+        "source_version": "3e91c92c4a1e9493"
+      }
+    },
+    {
+      "case_id": "gse44076-s13-b4-adaptive",
+      "cell": "gse44076-s13-b4",
+      "task_id": "4912502186d04fff885bdbf0fc0ec1e0",
+      "state_path": "states/gse44076-s13-b4-adaptive-4912502186d04fff885bdbf0fc0ec1e0.json",
+      "state_sha256": "46d9e717b7cc0ef661a136af41a98b64a832b83e7184c7e9498bb180c4ecff5d",
+      "dataset_id": "gse44076",
+      "seed": 13,
+      "budget": 4,
+      "arm": "adaptive",
+      "target_met": true,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.8823213030881605,
+        "macro_f1_std": 0.06650649206257393,
+        "n_features": 20,
+        "jaccard_mean": 0.9047619047619048,
+        "mean_abs_correlation": 0.5926602087614399,
+        "fit_seconds": 0.2603040000249166,
+        "model_id": "13897d7ecefb4e5890394cd7075c9fc4",
+        "experiment_id": "b26f0dc89fc84f60bfdb3a308498ac90",
+        "checks": {
+          "performance": true,
+          "features": true,
+          "stability": true,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": true,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.8679283887468031,
+        "balanced_accuracy": 0.8633333333333333,
+        "confusion_matrix": [
+          [
+            9,
+            3,
+            0
+          ],
+          [
+            1,
+            22,
+            2
+          ],
+          [
+            1,
+            0,
+            24
+          ]
+        ],
+        "labels": [
+          "健康供者",
+          "癌旁",
+          "肿瘤"
+        ],
+        "samples": 62,
+        "prediction_sha256": "9fc9d4127cd2e421e6055e26a59f397a8d58826a7b363c4c435b5c5c9d76e5b9",
+        "model_artifact_sha256": "653c914643f471a1d67fbfe30bb5cef06284a8b8ab1fa40ef23455e53f5732a5",
+        "experiment_id": "b26f0dc89fc84f60bfdb3a308498ac90",
+        "task_id": "4912502186d04fff885bdbf0fc0ec1e0",
+        "selected_k": 20,
+        "partition_sha256": "a467dd824f5bb5956b0c37c8778b94c948e6385daece31fb682cacdaa1a5a4f3",
+        "source_version": "3e91c92c4a1e9493"
+      }
+    },
+    {
+      "case_id": "gse44076-s13-b4-llm_reference",
+      "cell": "gse44076-s13-b4",
+      "task_id": "866e57762188496d843be7e01a3ee7ee",
+      "state_path": "states/gse44076-s13-b4-llm_reference-866e57762188496d843be7e01a3ee7ee.json",
+      "state_sha256": "adbdf40681770c8f87fbb766a1ce7a1097067fb9fa9b531283b5d7240df3f6e4",
+      "dataset_id": "gse44076",
+      "seed": 13,
+      "budget": 4,
+      "arm": "llm_reference",
+      "target_met": false,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.9036164893307751,
+        "macro_f1_std": 0.004290958965739465,
+        "n_features": 20,
+        "jaccard_mean": 0.3639846743295019,
+        "mean_abs_correlation": 0.9025291884002226,
+        "fit_seconds": 0.5097145999898203,
+        "model_id": "741dbf653bf0419099ba396c152894ac",
+        "experiment_id": "12b472bdb06a4b1eac3af14d502f411c",
+        "checks": {
+          "performance": true,
+          "features": true,
+          "stability": true,
+          "redundancy": false,
+          "robustness": true
+        },
+        "target_met": false,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.8993197278911564,
+        "balanced_accuracy": 0.9044444444444445,
+        "confusion_matrix": [
+          [
+            10,
+            2,
+            0
+          ],
+          [
+            3,
+            22,
+            0
+          ],
+          [
+            0,
+            0,
+            25
+          ]
+        ],
+        "labels": [
+          "健康供者",
+          "癌旁",
+          "肿瘤"
+        ],
+        "samples": 62,
+        "prediction_sha256": "26a74511b10c65e1790691d179173f2117e3758e6a4cc3011692a0c912d98180",
+        "model_artifact_sha256": "c75472c76f61d8f64b6b8256cc077c2e10c6ae41f5425d4b15e7723818430907",
+        "experiment_id": "12b472bdb06a4b1eac3af14d502f411c",
+        "task_id": "866e57762188496d843be7e01a3ee7ee",
+        "selected_k": 20,
+        "partition_sha256": "a467dd824f5bb5956b0c37c8778b94c948e6385daece31fb682cacdaa1a5a4f3",
+        "source_version": "3e91c92c4a1e9493"
+      }
+    },
+    {
+      "case_id": "gse44076-s13-b4-llm",
+      "cell": "gse44076-s13-b4",
+      "task_id": "0e920fbb9a9144319ef872fffb79fffe",
+      "state_path": "states/gse44076-s13-b4-llm-0e920fbb9a9144319ef872fffb79fffe.json",
+      "state_sha256": "d506e65ab8325455c0e0927349504ae19338b04d1d70120c1d8e210d2fb7ad9d",
+      "dataset_id": "gse44076",
+      "seed": 13,
+      "budget": 4,
+      "arm": "llm",
+      "target_met": true,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.8823213030881605,
+        "macro_f1_std": 0.06650649206257393,
+        "n_features": 20,
+        "jaccard_mean": 0.9047619047619048,
+        "mean_abs_correlation": 0.5926602087614399,
+        "fit_seconds": 0.2629218999936711,
+        "model_id": "8a9fa30bd63f4e15addd8f4daf069d38",
+        "experiment_id": "d452c795efc048089fc6c972e50391af",
+        "checks": {
+          "performance": true,
+          "features": true,
+          "stability": true,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": true,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.8679283887468031,
+        "balanced_accuracy": 0.8633333333333333,
+        "confusion_matrix": [
+          [
+            9,
+            3,
+            0
+          ],
+          [
+            1,
+            22,
+            2
+          ],
+          [
+            1,
+            0,
+            24
+          ]
+        ],
+        "labels": [
+          "健康供者",
+          "癌旁",
+          "肿瘤"
+        ],
+        "samples": 62,
+        "prediction_sha256": "9fc9d4127cd2e421e6055e26a59f397a8d58826a7b363c4c435b5c5c9d76e5b9",
+        "model_artifact_sha256": "653c914643f471a1d67fbfe30bb5cef06284a8b8ab1fa40ef23455e53f5732a5",
+        "experiment_id": "d452c795efc048089fc6c972e50391af",
+        "task_id": "0e920fbb9a9144319ef872fffb79fffe",
+        "selected_k": 20,
+        "partition_sha256": "a467dd824f5bb5956b0c37c8778b94c948e6385daece31fb682cacdaa1a5a4f3",
+        "source_version": "3e91c92c4a1e9493"
+      }
+    },
+    {
+      "case_id": "gse4290-s13-b2-adaptive",
+      "cell": "gse4290-s13-b2",
+      "task_id": "fd3bc62e5a77416085a5ceee0018a86f",
+      "state_path": "states/gse4290-s13-b2-adaptive-fd3bc62e5a77416085a5ceee0018a86f.json",
+      "state_sha256": "9af311f407934b50994b57c03bb3e9e44ed125518ff817f17a7bf0d62941b0ea",
+      "dataset_id": "gse4290",
+      "seed": 13,
+      "budget": 2,
+      "arm": "adaptive",
+      "target_met": false,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.5285176208500423,
+        "macro_f1_std": 0.04577616994035283,
+        "n_features": 20,
+        "jaccard_mean": 0.6685990338164252,
+        "mean_abs_correlation": 0.39540883142668387,
+        "fit_seconds": 0.24420430001919158,
+        "model_id": "4db8e09328ca41b6a7db42e3b1ba564f",
+        "experiment_id": "d153295df7a44b89af6ea4c9ceaf15df",
+        "checks": {
+          "performance": false,
+          "features": true,
+          "stability": true,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": false,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.5615555176530787,
+        "balanced_accuracy": 0.5534750337381916,
+        "confusion_matrix": [
+          [
+            7,
+            1,
+            4,
+            1
+          ],
+          [
+            3,
+            1,
+            2,
+            0
+          ],
+          [
+            1,
+            2,
+            16,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            4
+          ]
+        ],
+        "labels": [
+          "少突胶质细胞瘤",
+          "星形细胞瘤",
+          "胶质母细胞瘤",
+          "非肿瘤"
+        ],
+        "samples": 44,
+        "prediction_sha256": "e5053d411360e12c63c81c324268dc5bdb421d82e3c1fa6dfca1b897f220920a",
+        "model_artifact_sha256": "fb8a5451fa848649fcd36dfff988f34b2ac70597757e2152feaa60f5e1314ac3",
+        "experiment_id": "d153295df7a44b89af6ea4c9ceaf15df",
+        "task_id": "fd3bc62e5a77416085a5ceee0018a86f",
+        "selected_k": 20,
+        "partition_sha256": "72195ba047047f2f7dbefa6e8270af94ab87810ce59fab6cd41c5377707b12f4",
+        "source_version": "410d2c8985e7737e"
+      }
+    },
+    {
+      "case_id": "gse4290-s13-b2-llm_reference",
+      "cell": "gse4290-s13-b2",
+      "task_id": "60dae5afd0a04241a7fe6da8972267f1",
+      "state_path": "states/gse4290-s13-b2-llm_reference-60dae5afd0a04241a7fe6da8972267f1.json",
+      "state_sha256": "82a675facb68a1b8b006406e5e57700df33d82f3167c87b5a8503f18fa60a707",
+      "dataset_id": "gse4290",
+      "seed": 13,
+      "budget": 2,
+      "arm": "llm_reference",
+      "target_met": false,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.515143151808635,
+        "macro_f1_std": 0.08369675504234303,
+        "n_features": 20,
+        "jaccard_mean": 0.14347961406784937,
+        "mean_abs_correlation": 0.613979038653286,
+        "fit_seconds": 7.168406100012362,
+        "model_id": "17c0e3284420435bac3af503ee4b5dc6",
+        "experiment_id": "26637bb495164d4fa2f8ad0979014336",
+        "checks": {
+          "performance": false,
+          "features": true,
+          "stability": false,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": false,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.5218023255813954,
+        "balanced_accuracy": 0.5381241565452092,
+        "confusion_matrix": [
+          [
+            7,
+            2,
+            3,
+            1
+          ],
+          [
+            3,
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            0,
+            18,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            4
+          ]
+        ],
+        "labels": [
+          "少突胶质细胞瘤",
+          "星形细胞瘤",
+          "胶质母细胞瘤",
+          "非肿瘤"
+        ],
+        "samples": 44,
+        "prediction_sha256": "1738cf733db9dae22e992b015bd91ab96a9c13bdad3dbecdf5c55ed83b25cde6",
+        "model_artifact_sha256": "ce92f317e1e033a85d4f3c62de75722cd13d58201a96ab586c376a7f85aef99f",
+        "experiment_id": "26637bb495164d4fa2f8ad0979014336",
+        "task_id": "60dae5afd0a04241a7fe6da8972267f1",
+        "selected_k": 20,
+        "partition_sha256": "72195ba047047f2f7dbefa6e8270af94ab87810ce59fab6cd41c5377707b12f4",
+        "source_version": "410d2c8985e7737e"
+      }
+    },
+    {
+      "case_id": "gse4290-s13-b2-llm",
+      "cell": "gse4290-s13-b2",
+      "task_id": "a13277247a9f41acb73ac745f1e38aa4",
+      "state_path": "states/gse4290-s13-b2-llm-a13277247a9f41acb73ac745f1e38aa4.json",
+      "state_sha256": "06c7af1dcd5bfb9d43606371804602b1a89df77f85297055a91f372a7f74de6f",
+      "dataset_id": "gse4290",
+      "seed": 13,
+      "budget": 2,
+      "arm": "llm",
+      "target_met": false,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.515143151808635,
+        "macro_f1_std": 0.08369675504234303,
+        "n_features": 20,
+        "jaccard_mean": 0.14347961406784937,
+        "mean_abs_correlation": 0.613979038653286,
+        "fit_seconds": 6.313442499988014,
+        "model_id": "3e80f90bd9994891a8cfe557d391df7c",
+        "experiment_id": "2623aa4d571047689e84808fffb03c54",
+        "checks": {
+          "performance": false,
+          "features": true,
+          "stability": false,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": false,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.5218023255813954,
+        "balanced_accuracy": 0.5381241565452092,
+        "confusion_matrix": [
+          [
+            7,
+            2,
+            3,
+            1
+          ],
+          [
+            3,
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            0,
+            18,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            4
+          ]
+        ],
+        "labels": [
+          "少突胶质细胞瘤",
+          "星形细胞瘤",
+          "胶质母细胞瘤",
+          "非肿瘤"
+        ],
+        "samples": 44,
+        "prediction_sha256": "1738cf733db9dae22e992b015bd91ab96a9c13bdad3dbecdf5c55ed83b25cde6",
+        "model_artifact_sha256": "ce92f317e1e033a85d4f3c62de75722cd13d58201a96ab586c376a7f85aef99f",
+        "experiment_id": "2623aa4d571047689e84808fffb03c54",
+        "task_id": "a13277247a9f41acb73ac745f1e38aa4",
+        "selected_k": 20,
+        "partition_sha256": "72195ba047047f2f7dbefa6e8270af94ab87810ce59fab6cd41c5377707b12f4",
+        "source_version": "410d2c8985e7737e"
+      }
+    },
+    {
+      "case_id": "gse4290-s13-b2-fixed",
+      "cell": "gse4290-s13-b2",
+      "task_id": "faef0e41cc5345ed85e969aff26dc0ef",
+      "state_path": "states/gse4290-s13-b2-fixed-faef0e41cc5345ed85e969aff26dc0ef.json",
+      "state_sha256": "94474a663664c3ddd0cbda5546796b9f9a7104c6cc1f611e27c640697ef02a68",
+      "dataset_id": "gse4290",
+      "seed": 13,
+      "budget": 2,
+      "arm": "fixed",
+      "target_met": false,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.5285176208500423,
+        "macro_f1_std": 0.04577616994035283,
+        "n_features": 20,
+        "jaccard_mean": 0.6685990338164252,
+        "mean_abs_correlation": 0.39540883142668387,
+        "fit_seconds": 0.2353624000097625,
+        "model_id": "c28580cbd5c54769b42bea5195f0a436",
+        "experiment_id": "054e18c8dac24d7495524e03e9f54548",
+        "checks": {
+          "performance": false,
+          "features": true,
+          "stability": true,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": false,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.5615555176530787,
+        "balanced_accuracy": 0.5534750337381916,
+        "confusion_matrix": [
+          [
+            7,
+            1,
+            4,
+            1
+          ],
+          [
+            3,
+            1,
+            2,
+            0
+          ],
+          [
+            1,
+            2,
+            16,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            4
+          ]
+        ],
+        "labels": [
+          "少突胶质细胞瘤",
+          "星形细胞瘤",
+          "胶质母细胞瘤",
+          "非肿瘤"
+        ],
+        "samples": 44,
+        "prediction_sha256": "e5053d411360e12c63c81c324268dc5bdb421d82e3c1fa6dfca1b897f220920a",
+        "model_artifact_sha256": "fb8a5451fa848649fcd36dfff988f34b2ac70597757e2152feaa60f5e1314ac3",
+        "experiment_id": "054e18c8dac24d7495524e03e9f54548",
+        "task_id": "faef0e41cc5345ed85e969aff26dc0ef",
+        "selected_k": 20,
+        "partition_sha256": "72195ba047047f2f7dbefa6e8270af94ab87810ce59fab6cd41c5377707b12f4",
+        "source_version": "410d2c8985e7737e"
+      }
+    },
+    {
+      "case_id": "gse4290-s101-b4-llm_reference",
+      "cell": "gse4290-s101-b4",
+      "task_id": "ae11a9b264dc4e2ea4dc400e3fa166a6",
+      "state_path": "states/gse4290-s101-b4-llm_reference-ae11a9b264dc4e2ea4dc400e3fa166a6.json",
+      "state_sha256": "fb4fa556c3fbcb79960d2d0b5da2518df9f80c219417529ac8c0f6f6059fbb58",
+      "dataset_id": "gse4290",
+      "seed": 101,
+      "budget": 4,
+      "arm": "llm_reference",
+      "target_met": false,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.5520196066060329,
+        "macro_f1_std": 0.06806704525085536,
+        "n_features": 20,
+        "jaccard_mean": 0.09320309320309321,
+        "mean_abs_correlation": 0.6939570970948564,
+        "fit_seconds": 6.774912599998061,
+        "model_id": "55f90b53b2264c0cac93af1f90d11072",
+        "experiment_id": "3acbe0ea95a2474aaba9f8ae7d9d8cbb",
+        "checks": {
+          "performance": false,
+          "features": true,
+          "stability": false,
+          "redundancy": false,
+          "robustness": true
+        },
+        "target_met": false,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.5550896471949104,
+        "balanced_accuracy": 0.6008771929824561,
+        "confusion_matrix": [
+          [
+            10,
+            0,
+            1,
+            1
+          ],
+          [
+            4,
+            0,
+            3,
+            0
+          ],
+          [
+            2,
+            2,
+            14,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            5
+          ]
+        ],
+        "labels": [
+          "少突胶质细胞瘤",
+          "星形细胞瘤",
+          "胶质母细胞瘤",
+          "非肿瘤"
+        ],
+        "samples": 44,
+        "prediction_sha256": "087feacc6a0e5125ae9590576e97b3ade2eaaf114c3fd683001a8a694a429bc8",
+        "model_artifact_sha256": "f22a04b0b1264488aa27c72f87233e78b48dcdb154fbd2430742e61da61bccb6",
+        "experiment_id": "3acbe0ea95a2474aaba9f8ae7d9d8cbb",
+        "task_id": "ae11a9b264dc4e2ea4dc400e3fa166a6",
+        "selected_k": 20,
+        "partition_sha256": "7145331a9bda909f09a5c792c36a18945f66a32b6e80fb50018ca2e99c945f7d",
+        "source_version": "410d2c8985e7737e"
+      }
+    },
+    {
+      "case_id": "gse4290-s101-b4-llm",
+      "cell": "gse4290-s101-b4",
+      "task_id": "ef7819fdc5eb45f29ee72130a9e10e75",
+      "state_path": "states/gse4290-s101-b4-llm-ef7819fdc5eb45f29ee72130a9e10e75.json",
+      "state_sha256": "a7e87e23c3a1ba88e9cf8dadff32451108afa58ffd07693af14722f064c1c9b4",
+      "dataset_id": "gse4290",
+      "seed": 101,
+      "budget": 4,
+      "arm": "llm",
+      "target_met": false,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.5311686771790257,
+        "macro_f1_std": 0.09126569599509082,
+        "n_features": 20,
+        "jaccard_mean": 0.668599033816425,
+        "mean_abs_correlation": 0.35509914694035255,
+        "fit_seconds": 0.23947379997116514,
+        "model_id": "36f606572a364b69b279a79e2177ff88",
+        "experiment_id": "55bb3f35e1654aab872e3b37bc14012e",
+        "checks": {
+          "performance": false,
+          "features": true,
+          "stability": true,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": false,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.597212543554007,
+        "balanced_accuracy": 0.6557017543859649,
+        "confusion_matrix": [
+          [
+            10,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            6,
+            0
+          ],
+          [
+            2,
+            1,
+            15,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            6
+          ]
+        ],
+        "labels": [
+          "少突胶质细胞瘤",
+          "星形细胞瘤",
+          "胶质母细胞瘤",
+          "非肿瘤"
+        ],
+        "samples": 44,
+        "prediction_sha256": "658b2fc0aaa43a303dc1d981136908e8334f6078d1ddf939146267af8a8c5b89",
+        "model_artifact_sha256": "2d5c8b33f54e30fe6334f43a3edf8bc81fe23b22f774c507a69cf056b360725d",
+        "experiment_id": "55bb3f35e1654aab872e3b37bc14012e",
+        "task_id": "ef7819fdc5eb45f29ee72130a9e10e75",
+        "selected_k": 20,
+        "partition_sha256": "7145331a9bda909f09a5c792c36a18945f66a32b6e80fb50018ca2e99c945f7d",
+        "source_version": "410d2c8985e7737e"
+      }
+    },
+    {
+      "case_id": "gse4290-s101-b4-fixed",
+      "cell": "gse4290-s101-b4",
+      "task_id": "f095259d6c4246699448e3af05a71587",
+      "state_path": "states/gse4290-s101-b4-fixed-f095259d6c4246699448e3af05a71587.json",
+      "state_sha256": "077a2a88db7ea8e1d166954ed7321c8d1fe69e1470fb40a344d29539fb8969b5",
+      "dataset_id": "gse4290",
+      "seed": 101,
+      "budget": 4,
+      "arm": "fixed",
+      "target_met": false,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.5311686771790257,
+        "macro_f1_std": 0.09126569599509082,
+        "n_features": 20,
+        "jaccard_mean": 0.668599033816425,
+        "mean_abs_correlation": 0.35509914694035255,
+        "fit_seconds": 0.23988620002637617,
+        "model_id": "25d67c867a804786bb806eac0ca9eb6b",
+        "experiment_id": "b757f024b9a7462aa34b2095ff76714e",
+        "checks": {
+          "performance": false,
+          "features": true,
+          "stability": true,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": false,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.597212543554007,
+        "balanced_accuracy": 0.6557017543859649,
+        "confusion_matrix": [
+          [
+            10,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            6,
+            0
+          ],
+          [
+            2,
+            1,
+            15,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            6
+          ]
+        ],
+        "labels": [
+          "少突胶质细胞瘤",
+          "星形细胞瘤",
+          "胶质母细胞瘤",
+          "非肿瘤"
+        ],
+        "samples": 44,
+        "prediction_sha256": "658b2fc0aaa43a303dc1d981136908e8334f6078d1ddf939146267af8a8c5b89",
+        "model_artifact_sha256": "2d5c8b33f54e30fe6334f43a3edf8bc81fe23b22f774c507a69cf056b360725d",
+        "experiment_id": "b757f024b9a7462aa34b2095ff76714e",
+        "task_id": "f095259d6c4246699448e3af05a71587",
+        "selected_k": 20,
+        "partition_sha256": "7145331a9bda909f09a5c792c36a18945f66a32b6e80fb50018ca2e99c945f7d",
+        "source_version": "410d2c8985e7737e"
+      }
+    },
+    {
+      "case_id": "gse4290-s101-b4-adaptive",
+      "cell": "gse4290-s101-b4",
+      "task_id": "e4f007c237694d1ab826f3f33a4e8e4a",
+      "state_path": "states/gse4290-s101-b4-adaptive-e4f007c237694d1ab826f3f33a4e8e4a.json",
+      "state_sha256": "5a736340aca6bdb6f69eb24aa80551eecae8ef11c04ee997d269234687354146",
+      "dataset_id": "gse4290",
+      "seed": 101,
+      "budget": 4,
+      "arm": "adaptive",
+      "target_met": false,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.5311686771790257,
+        "macro_f1_std": 0.09126569599509082,
+        "n_features": 20,
+        "jaccard_mean": 0.668599033816425,
+        "mean_abs_correlation": 0.35509914694035255,
+        "fit_seconds": 0.29260399998747744,
+        "model_id": "ee0e0e44c1234324b851d26c9186fbc3",
+        "experiment_id": "14a5e8cdb49e4c85b4611e449c779add",
+        "checks": {
+          "performance": false,
+          "features": true,
+          "stability": true,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": false,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.597212543554007,
+        "balanced_accuracy": 0.6557017543859649,
+        "confusion_matrix": [
+          [
+            10,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            6,
+            0
+          ],
+          [
+            2,
+            1,
+            15,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            6
+          ]
+        ],
+        "labels": [
+          "少突胶质细胞瘤",
+          "星形细胞瘤",
+          "胶质母细胞瘤",
+          "非肿瘤"
+        ],
+        "samples": 44,
+        "prediction_sha256": "658b2fc0aaa43a303dc1d981136908e8334f6078d1ddf939146267af8a8c5b89",
+        "model_artifact_sha256": "2d5c8b33f54e30fe6334f43a3edf8bc81fe23b22f774c507a69cf056b360725d",
+        "experiment_id": "14a5e8cdb49e4c85b4611e449c779add",
+        "task_id": "e4f007c237694d1ab826f3f33a4e8e4a",
+        "selected_k": 20,
+        "partition_sha256": "7145331a9bda909f09a5c792c36a18945f66a32b6e80fb50018ca2e99c945f7d",
+        "source_version": "410d2c8985e7737e"
+      }
+    },
+    {
+      "case_id": "gse44076-s13-b2-llm",
+      "cell": "gse44076-s13-b2",
+      "task_id": "7ebfc46a92a242a3a77a2119be42437a",
+      "state_path": "states/gse44076-s13-b2-llm-7ebfc46a92a242a3a77a2119be42437a.json",
+      "state_sha256": "c7a9bb417001abb257e3e081016aa260de1e44ad20e7628512f31eb2569402b0",
+      "dataset_id": "gse44076",
+      "seed": 13,
+      "budget": 2,
+      "arm": "llm",
+      "target_met": false,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.9036164893307751,
+        "macro_f1_std": 0.004290958965739465,
+        "n_features": 20,
+        "jaccard_mean": 0.3639846743295019,
+        "mean_abs_correlation": 0.9025291884002226,
+        "fit_seconds": 0.49010540000745095,
+        "model_id": "49445bec38db4f74a109c93c20abe48f",
+        "experiment_id": "02f253e34f0f4ae39d2f0178b7555a36",
+        "checks": {
+          "performance": true,
+          "features": true,
+          "stability": true,
+          "redundancy": false,
+          "robustness": true
+        },
+        "target_met": false,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.8993197278911564,
+        "balanced_accuracy": 0.9044444444444445,
+        "confusion_matrix": [
+          [
+            10,
+            2,
+            0
+          ],
+          [
+            3,
+            22,
+            0
+          ],
+          [
+            0,
+            0,
+            25
+          ]
+        ],
+        "labels": [
+          "健康供者",
+          "癌旁",
+          "肿瘤"
+        ],
+        "samples": 62,
+        "prediction_sha256": "26a74511b10c65e1790691d179173f2117e3758e6a4cc3011692a0c912d98180",
+        "model_artifact_sha256": "c75472c76f61d8f64b6b8256cc077c2e10c6ae41f5425d4b15e7723818430907",
+        "experiment_id": "02f253e34f0f4ae39d2f0178b7555a36",
+        "task_id": "7ebfc46a92a242a3a77a2119be42437a",
+        "selected_k": 20,
+        "partition_sha256": "a467dd824f5bb5956b0c37c8778b94c948e6385daece31fb682cacdaa1a5a4f3",
+        "source_version": "3e91c92c4a1e9493"
+      }
+    },
+    {
+      "case_id": "gse44076-s13-b2-fixed",
+      "cell": "gse44076-s13-b2",
+      "task_id": "993aa550a8354e219fd5682fed8db042",
+      "state_path": "states/gse44076-s13-b2-fixed-993aa550a8354e219fd5682fed8db042.json",
+      "state_sha256": "6828e5fb4f03e7e16c9267d198462d0abfdb54518ca2e4dd17a68dadf81641ad",
+      "dataset_id": "gse44076",
+      "seed": 13,
+      "budget": 2,
+      "arm": "fixed",
+      "target_met": true,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.8823213030881605,
+        "macro_f1_std": 0.06650649206257393,
+        "n_features": 20,
+        "jaccard_mean": 0.9047619047619048,
+        "mean_abs_correlation": 0.5926602087614399,
+        "fit_seconds": 0.28244279997306876,
+        "model_id": "008cecb7b2b3461b8ef48f01b4f9cdd9",
+        "experiment_id": "0d0f2a01cc014ef18ee7da664a2b46c2",
+        "checks": {
+          "performance": true,
+          "features": true,
+          "stability": true,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": true,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.8679283887468031,
+        "balanced_accuracy": 0.8633333333333333,
+        "confusion_matrix": [
+          [
+            9,
+            3,
+            0
+          ],
+          [
+            1,
+            22,
+            2
+          ],
+          [
+            1,
+            0,
+            24
+          ]
+        ],
+        "labels": [
+          "健康供者",
+          "癌旁",
+          "肿瘤"
+        ],
+        "samples": 62,
+        "prediction_sha256": "9fc9d4127cd2e421e6055e26a59f397a8d58826a7b363c4c435b5c5c9d76e5b9",
+        "model_artifact_sha256": "653c914643f471a1d67fbfe30bb5cef06284a8b8ab1fa40ef23455e53f5732a5",
+        "experiment_id": "0d0f2a01cc014ef18ee7da664a2b46c2",
+        "task_id": "993aa550a8354e219fd5682fed8db042",
+        "selected_k": 20,
+        "partition_sha256": "a467dd824f5bb5956b0c37c8778b94c948e6385daece31fb682cacdaa1a5a4f3",
+        "source_version": "3e91c92c4a1e9493"
+      }
+    },
+    {
+      "case_id": "gse44076-s13-b2-adaptive",
+      "cell": "gse44076-s13-b2",
+      "task_id": "09b2145910184f489c9ac398a2f0c9d3",
+      "state_path": "states/gse44076-s13-b2-adaptive-09b2145910184f489c9ac398a2f0c9d3.json",
+      "state_sha256": "cc1ccdac4e96b4f5c78c2dfa10ea1f0913201255f6a1225b59534b5319c8a81e",
+      "dataset_id": "gse44076",
+      "seed": 13,
+      "budget": 2,
+      "arm": "adaptive",
+      "target_met": true,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.8823213030881605,
+        "macro_f1_std": 0.06650649206257393,
+        "n_features": 20,
+        "jaccard_mean": 0.9047619047619048,
+        "mean_abs_correlation": 0.5926602087614399,
+        "fit_seconds": 0.2641340000263881,
+        "model_id": "c8210b899f4f4028bbf6f97a7dffddd6",
+        "experiment_id": "52bf6c3dfe20450dbbd0485dfb98dc92",
+        "checks": {
+          "performance": true,
+          "features": true,
+          "stability": true,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": true,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.8679283887468031,
+        "balanced_accuracy": 0.8633333333333333,
+        "confusion_matrix": [
+          [
+            9,
+            3,
+            0
+          ],
+          [
+            1,
+            22,
+            2
+          ],
+          [
+            1,
+            0,
+            24
+          ]
+        ],
+        "labels": [
+          "健康供者",
+          "癌旁",
+          "肿瘤"
+        ],
+        "samples": 62,
+        "prediction_sha256": "9fc9d4127cd2e421e6055e26a59f397a8d58826a7b363c4c435b5c5c9d76e5b9",
+        "model_artifact_sha256": "653c914643f471a1d67fbfe30bb5cef06284a8b8ab1fa40ef23455e53f5732a5",
+        "experiment_id": "52bf6c3dfe20450dbbd0485dfb98dc92",
+        "task_id": "09b2145910184f489c9ac398a2f0c9d3",
+        "selected_k": 20,
+        "partition_sha256": "a467dd824f5bb5956b0c37c8778b94c948e6385daece31fb682cacdaa1a5a4f3",
+        "source_version": "3e91c92c4a1e9493"
+      }
+    },
+    {
+      "case_id": "gse44076-s13-b2-llm_reference",
+      "cell": "gse44076-s13-b2",
+      "task_id": "d6fe19b34acd4b0796b4afe2718db5b0",
+      "state_path": "states/gse44076-s13-b2-llm_reference-d6fe19b34acd4b0796b4afe2718db5b0.json",
+      "state_sha256": "8e7a3621ba0eeec6ecf6e1517447320c3711ec11a56607e8c67e152092b9d8aa",
+      "dataset_id": "gse44076",
+      "seed": 13,
+      "budget": 2,
+      "arm": "llm_reference",
+      "target_met": true,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.8823213030881605,
+        "macro_f1_std": 0.06650649206257393,
+        "n_features": 20,
+        "jaccard_mean": 0.9047619047619048,
+        "mean_abs_correlation": 0.5926602087614399,
+        "fit_seconds": 0.26259640001808293,
+        "model_id": "9f7081b990c644d181a1379a697cc0f2",
+        "experiment_id": "e3ca1d32c47d44d29636cf0e65860df6",
+        "checks": {
+          "performance": true,
+          "features": true,
+          "stability": true,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": true,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.8679283887468031,
+        "balanced_accuracy": 0.8633333333333333,
+        "confusion_matrix": [
+          [
+            9,
+            3,
+            0
+          ],
+          [
+            1,
+            22,
+            2
+          ],
+          [
+            1,
+            0,
+            24
+          ]
+        ],
+        "labels": [
+          "健康供者",
+          "癌旁",
+          "肿瘤"
+        ],
+        "samples": 62,
+        "prediction_sha256": "9fc9d4127cd2e421e6055e26a59f397a8d58826a7b363c4c435b5c5c9d76e5b9",
+        "model_artifact_sha256": "653c914643f471a1d67fbfe30bb5cef06284a8b8ab1fa40ef23455e53f5732a5",
+        "experiment_id": "e3ca1d32c47d44d29636cf0e65860df6",
+        "task_id": "d6fe19b34acd4b0796b4afe2718db5b0",
+        "selected_k": 20,
+        "partition_sha256": "a467dd824f5bb5956b0c37c8778b94c948e6385daece31fb682cacdaa1a5a4f3",
+        "source_version": "3e91c92c4a1e9493"
+      }
+    },
+    {
+      "case_id": "gse4290-s2027-b4-fixed",
+      "cell": "gse4290-s2027-b4",
+      "task_id": "750eda8372314aa49bc2d34ac7520481",
+      "state_path": "states/gse4290-s2027-b4-fixed-750eda8372314aa49bc2d34ac7520481.json",
+      "state_sha256": "199eee8181933d67650a848f34698bab25a9653a9456fcbccda62dcac20d900a",
+      "dataset_id": "gse4290",
+      "seed": 2027,
+      "budget": 4,
+      "arm": "fixed",
+      "target_met": false,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.5788433288433289,
+        "macro_f1_std": 0.07196735994132422,
+        "n_features": 20,
+        "jaccard_mean": 0.5794871794871795,
+        "mean_abs_correlation": 0.3746479244346222,
+        "fit_seconds": 0.2462144999881275,
+        "model_id": "6acc2eb0ef864498b575dbf11e356fc8",
+        "experiment_id": "0e8f717f46f0492aa96ef039de4c659c",
+        "checks": {
+          "performance": false,
+          "features": true,
+          "stability": true,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": false,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.5556318681318682,
+        "balanced_accuracy": 0.6140350877192983,
+        "confusion_matrix": [
+          [
+            8,
+            0,
+            3,
+            1
+          ],
+          [
+            4,
+            0,
+            3,
+            0
+          ],
+          [
+            2,
+            1,
+            15,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            6
+          ]
+        ],
+        "labels": [
+          "少突胶质细胞瘤",
+          "星形细胞瘤",
+          "胶质母细胞瘤",
+          "非肿瘤"
+        ],
+        "samples": 44,
+        "prediction_sha256": "32ccfe534662e13cc71ca5026b47af11e6e58eeec3017a940c7f934128316b2b",
+        "model_artifact_sha256": "edcc8036ce151c472aefc6b840a98c6eb7256fa6800bcb3b992e2d333ecf3ba2",
+        "experiment_id": "0e8f717f46f0492aa96ef039de4c659c",
+        "task_id": "750eda8372314aa49bc2d34ac7520481",
+        "selected_k": 20,
+        "partition_sha256": "12cf414867a9e977ad4cf0d230344272f33d22871d6eb59f5c69d58cd86e0bbb",
+        "source_version": "410d2c8985e7737e"
+      }
+    },
+    {
+      "case_id": "gse4290-s2027-b4-adaptive",
+      "cell": "gse4290-s2027-b4",
+      "task_id": "02942bdd1270489dae77219784c81381",
+      "state_path": "states/gse4290-s2027-b4-adaptive-02942bdd1270489dae77219784c81381.json",
+      "state_sha256": "d676f4ca87b0ab404d896c02f0ccfdb87d78fe757d5a2d951230550eb253d683",
+      "dataset_id": "gse4290",
+      "seed": 2027,
+      "budget": 4,
+      "arm": "adaptive",
+      "target_met": false,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.5788433288433289,
+        "macro_f1_std": 0.07196735994132422,
+        "n_features": 20,
+        "jaccard_mean": 0.5794871794871795,
+        "mean_abs_correlation": 0.3746479244346222,
+        "fit_seconds": 0.24203280001529492,
+        "model_id": "ac60d69d9bc748019f31cb93698d7b9e",
+        "experiment_id": "e10348349d344e18a4e86fd42c397413",
+        "checks": {
+          "performance": false,
+          "features": true,
+          "stability": true,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": false,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.5556318681318682,
+        "balanced_accuracy": 0.6140350877192983,
+        "confusion_matrix": [
+          [
+            8,
+            0,
+            3,
+            1
+          ],
+          [
+            4,
+            0,
+            3,
+            0
+          ],
+          [
+            2,
+            1,
+            15,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            6
+          ]
+        ],
+        "labels": [
+          "少突胶质细胞瘤",
+          "星形细胞瘤",
+          "胶质母细胞瘤",
+          "非肿瘤"
+        ],
+        "samples": 44,
+        "prediction_sha256": "32ccfe534662e13cc71ca5026b47af11e6e58eeec3017a940c7f934128316b2b",
+        "model_artifact_sha256": "edcc8036ce151c472aefc6b840a98c6eb7256fa6800bcb3b992e2d333ecf3ba2",
+        "experiment_id": "e10348349d344e18a4e86fd42c397413",
+        "task_id": "02942bdd1270489dae77219784c81381",
+        "selected_k": 20,
+        "partition_sha256": "12cf414867a9e977ad4cf0d230344272f33d22871d6eb59f5c69d58cd86e0bbb",
+        "source_version": "410d2c8985e7737e"
+      }
+    },
+    {
+      "case_id": "gse4290-s2027-b4-llm_reference",
+      "cell": "gse4290-s2027-b4",
+      "task_id": "86d6de9ca62d42f3b9a906f880d73484",
+      "state_path": "states/gse4290-s2027-b4-llm_reference-86d6de9ca62d42f3b9a906f880d73484.json",
+      "state_sha256": "d81d9d8912359bc397caff2b81d8cd393930bac01a1ebeae28c2acc6a1d21e65",
+      "dataset_id": "gse4290",
+      "seed": 2027,
+      "budget": 4,
+      "arm": "llm_reference",
+      "target_met": false,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.54328623374676,
+        "macro_f1_std": 0.032810664593499676,
+        "n_features": 20,
+        "jaccard_mean": 0.11629111629111628,
+        "mean_abs_correlation": 0.5963847140769081,
+        "fit_seconds": 6.9065831000043545,
+        "model_id": "181b9a36d5924b2db54c8c7135c1c040",
+        "experiment_id": "9b8a017ccf6b45fca64d426835b7028f",
+        "checks": {
+          "performance": false,
+          "features": true,
+          "stability": false,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": false,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.5859048896839595,
+        "balanced_accuracy": 0.6326754385964912,
+        "confusion_matrix": [
+          [
+            7,
+            1,
+            3,
+            1
+          ],
+          [
+            4,
+            0,
+            3,
+            0
+          ],
+          [
+            1,
+            0,
+            18,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6
+          ]
+        ],
+        "labels": [
+          "少突胶质细胞瘤",
+          "星形细胞瘤",
+          "胶质母细胞瘤",
+          "非肿瘤"
+        ],
+        "samples": 44,
+        "prediction_sha256": "5c5bc735662eaaa171063fe14e9277a87de1801028361eba27c6d93310a87b63",
+        "model_artifact_sha256": "1e29369001e672e88a6d4cbedf43f5da1bf82f97beb343aaa93a8a5bd6396444",
+        "experiment_id": "9b8a017ccf6b45fca64d426835b7028f",
+        "task_id": "86d6de9ca62d42f3b9a906f880d73484",
+        "selected_k": 20,
+        "partition_sha256": "12cf414867a9e977ad4cf0d230344272f33d22871d6eb59f5c69d58cd86e0bbb",
+        "source_version": "410d2c8985e7737e"
+      }
+    },
+    {
+      "case_id": "gse4290-s2027-b4-llm",
+      "cell": "gse4290-s2027-b4",
+      "task_id": "cb325d68184147fa95e63e350e3de841",
+      "state_path": "states/gse4290-s2027-b4-llm-cb325d68184147fa95e63e350e3de841.json",
+      "state_sha256": "ce79c76b366dcf887e8f01c4f468977064c8016ca81bc49612c814cff552708a",
+      "dataset_id": "gse4290",
+      "seed": 2027,
+      "budget": 4,
+      "arm": "llm",
+      "target_met": false,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.5788433288433289,
+        "macro_f1_std": 0.07196735994132422,
+        "n_features": 20,
+        "jaccard_mean": 0.5794871794871795,
+        "mean_abs_correlation": 0.3746479244346222,
+        "fit_seconds": 0.24158149998402223,
+        "model_id": "3f0c79ea69b24f5185434eef4bb0c7fb",
+        "experiment_id": "3770e02717fe4fd786edc9966c5d84f9",
+        "checks": {
+          "performance": false,
+          "features": true,
+          "stability": true,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": false,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.5556318681318682,
+        "balanced_accuracy": 0.6140350877192983,
+        "confusion_matrix": [
+          [
+            8,
+            0,
+            3,
+            1
+          ],
+          [
+            4,
+            0,
+            3,
+            0
+          ],
+          [
+            2,
+            1,
+            15,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            6
+          ]
+        ],
+        "labels": [
+          "少突胶质细胞瘤",
+          "星形细胞瘤",
+          "胶质母细胞瘤",
+          "非肿瘤"
+        ],
+        "samples": 44,
+        "prediction_sha256": "32ccfe534662e13cc71ca5026b47af11e6e58eeec3017a940c7f934128316b2b",
+        "model_artifact_sha256": "edcc8036ce151c472aefc6b840a98c6eb7256fa6800bcb3b992e2d333ecf3ba2",
+        "experiment_id": "3770e02717fe4fd786edc9966c5d84f9",
+        "task_id": "cb325d68184147fa95e63e350e3de841",
+        "selected_k": 20,
+        "partition_sha256": "12cf414867a9e977ad4cf0d230344272f33d22871d6eb59f5c69d58cd86e0bbb",
+        "source_version": "410d2c8985e7737e"
+      }
+    },
+    {
+      "case_id": "gse45827-s13-b2-adaptive",
+      "cell": "gse45827-s13-b2",
+      "task_id": "a78d79ade97d4a5c9f49c0305aa7a9e8",
+      "state_path": "states/gse45827-s13-b2-adaptive-a78d79ade97d4a5c9f49c0305aa7a9e8.json",
+      "state_sha256": "967d6a81449e69bcb5588afe47b4c48eaddfa047b5484a21dd0cdff5f47962c8",
+      "dataset_id": "gse45827",
+      "seed": 13,
+      "budget": 2,
+      "arm": "adaptive",
+      "target_met": true,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.9042962484138956,
+        "macro_f1_std": 0.07728599463921489,
+        "n_features": 20,
+        "jaccard_mean": 0.4462081128747795,
+        "mean_abs_correlation": 0.5752794874829513,
+        "fit_seconds": 0.3355676000355743,
+        "model_id": "a81577bf4ce04ca9b516003b97326425",
+        "experiment_id": "359c2b8004ae4e3eb0676a3b9f0c675b",
+        "checks": {
+          "performance": true,
+          "features": true,
+          "stability": true,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": true,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.9388028895768834,
+        "balanced_accuracy": 0.94375,
+        "confusion_matrix": [
+          [
+            9,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            7,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            7
+          ]
+        ],
+        "labels": [
+          "Basal/TN",
+          "HER2",
+          "Luminal A",
+          "Luminal B"
+        ],
+        "samples": 33,
+        "prediction_sha256": "d0a5612dd44fed80c1fc7f39721e233d786ed40dccb2729d6093fea76348cc60",
+        "model_artifact_sha256": "abf8fdf2a9fb7bdc2bab2154130da6f9d9dffb40c3db5836b37d0fec1a2de4b9",
+        "experiment_id": "359c2b8004ae4e3eb0676a3b9f0c675b",
+        "task_id": "a78d79ade97d4a5c9f49c0305aa7a9e8",
+        "selected_k": 20,
+        "partition_sha256": "f9c071822e4f76c82a77e144d6206e66026a74b718cbbb3db754a2bd74d0963a",
+        "source_version": "214fa88857063900"
+      }
+    },
+    {
+      "case_id": "gse45827-s13-b2-llm_reference",
+      "cell": "gse45827-s13-b2",
+      "task_id": "d51258abda134c6ebed043fe9b443d41",
+      "state_path": "states/gse45827-s13-b2-llm_reference-d51258abda134c6ebed043fe9b443d41.json",
+      "state_sha256": "347f1b80756120dbee4373579b04e95bcf7d8aacaca5b2d0b390bd917bd593c5",
+      "dataset_id": "gse45827",
+      "seed": 13,
+      "budget": 2,
+      "arm": "llm_reference",
+      "target_met": true,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.9329719708396178,
+        "macro_f1_std": 0.00455215546337035,
+        "n_features": 20,
+        "jaccard_mean": 0.5811965811965812,
+        "mean_abs_correlation": 0.5557575642674494,
+        "fit_seconds": 2.961928100005025,
+        "model_id": "738a0baf157c4125af0a181b45861671",
+        "experiment_id": "a73060df4639433ebadced2661e3cd3f",
+        "checks": {
+          "performance": true,
+          "features": true,
+          "stability": true,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": true,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.905171937195931,
+        "balanced_accuracy": 0.9125,
+        "confusion_matrix": [
+          [
+            9,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            7,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            6
+          ]
+        ],
+        "labels": [
+          "Basal/TN",
+          "HER2",
+          "Luminal A",
+          "Luminal B"
+        ],
+        "samples": 33,
+        "prediction_sha256": "09a962cab13235e013dde3c1af92582982644f6406a49f5de052863581130ef6",
+        "model_artifact_sha256": "3918df64bd7a5140afc9b48974b80aaa6127f47aa1b327b6f06bdfdc3183580f",
+        "experiment_id": "a73060df4639433ebadced2661e3cd3f",
+        "task_id": "d51258abda134c6ebed043fe9b443d41",
+        "selected_k": 20,
+        "partition_sha256": "f9c071822e4f76c82a77e144d6206e66026a74b718cbbb3db754a2bd74d0963a",
+        "source_version": "214fa88857063900"
+      }
+    },
+    {
+      "case_id": "gse45827-s13-b2-llm",
+      "cell": "gse45827-s13-b2",
+      "task_id": "4b5612c9911d42aca0c939eceb2df8c8",
+      "state_path": "states/gse45827-s13-b2-llm-4b5612c9911d42aca0c939eceb2df8c8.json",
+      "state_sha256": "d74279f643e2ed35c23997750f248289e1383042f97d2c422c8fb2f60d3db401",
+      "dataset_id": "gse45827",
+      "seed": 13,
+      "budget": 2,
+      "arm": "llm",
+      "target_met": true,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.9042962484138956,
+        "macro_f1_std": 0.07728599463921489,
+        "n_features": 20,
+        "jaccard_mean": 0.4462081128747795,
+        "mean_abs_correlation": 0.5752794874829513,
+        "fit_seconds": 0.299808200012194,
+        "model_id": "af0c056bfb7f400bb9d96fd2552dc3c5",
+        "experiment_id": "d52c6df4fc6847b28b4f62bbdb69a1d2",
+        "checks": {
+          "performance": true,
+          "features": true,
+          "stability": true,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": true,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.9388028895768834,
+        "balanced_accuracy": 0.94375,
+        "confusion_matrix": [
+          [
+            9,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            7,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            7
+          ]
+        ],
+        "labels": [
+          "Basal/TN",
+          "HER2",
+          "Luminal A",
+          "Luminal B"
+        ],
+        "samples": 33,
+        "prediction_sha256": "d0a5612dd44fed80c1fc7f39721e233d786ed40dccb2729d6093fea76348cc60",
+        "model_artifact_sha256": "abf8fdf2a9fb7bdc2bab2154130da6f9d9dffb40c3db5836b37d0fec1a2de4b9",
+        "experiment_id": "d52c6df4fc6847b28b4f62bbdb69a1d2",
+        "task_id": "4b5612c9911d42aca0c939eceb2df8c8",
+        "selected_k": 20,
+        "partition_sha256": "f9c071822e4f76c82a77e144d6206e66026a74b718cbbb3db754a2bd74d0963a",
+        "source_version": "214fa88857063900"
+      }
+    },
+    {
+      "case_id": "gse45827-s13-b2-fixed",
+      "cell": "gse45827-s13-b2",
+      "task_id": "64de58aa200646d18b47ba66ace0f751",
+      "state_path": "states/gse45827-s13-b2-fixed-64de58aa200646d18b47ba66ace0f751.json",
+      "state_sha256": "734677ea4571b486616b665f3426112867dc42cea04220a5c10fd764a41b3e96",
+      "dataset_id": "gse45827",
+      "seed": 13,
+      "budget": 2,
+      "arm": "fixed",
+      "target_met": true,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.9042962484138956,
+        "macro_f1_std": 0.07728599463921489,
+        "n_features": 20,
+        "jaccard_mean": 0.4462081128747795,
+        "mean_abs_correlation": 0.5752794874829513,
+        "fit_seconds": 0.29517420000047423,
+        "model_id": "082708200f73476db564cc0e35bfca41",
+        "experiment_id": "dec5553a7fa746b6aaea5c3d30a569e4",
+        "checks": {
+          "performance": true,
+          "features": true,
+          "stability": true,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": true,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.9388028895768834,
+        "balanced_accuracy": 0.94375,
+        "confusion_matrix": [
+          [
+            9,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            7,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            7
+          ]
+        ],
+        "labels": [
+          "Basal/TN",
+          "HER2",
+          "Luminal A",
+          "Luminal B"
+        ],
+        "samples": 33,
+        "prediction_sha256": "d0a5612dd44fed80c1fc7f39721e233d786ed40dccb2729d6093fea76348cc60",
+        "model_artifact_sha256": "abf8fdf2a9fb7bdc2bab2154130da6f9d9dffb40c3db5836b37d0fec1a2de4b9",
+        "experiment_id": "dec5553a7fa746b6aaea5c3d30a569e4",
+        "task_id": "64de58aa200646d18b47ba66ace0f751",
+        "selected_k": 20,
+        "partition_sha256": "f9c071822e4f76c82a77e144d6206e66026a74b718cbbb3db754a2bd74d0963a",
+        "source_version": "214fa88857063900"
+      }
+    },
+    {
+      "case_id": "gse45827-s2027-b2-llm_reference",
+      "cell": "gse45827-s2027-b2",
+      "task_id": "5dbeeb4960cc43bda44f712271ad3ca3",
+      "state_path": "states/gse45827-s2027-b2-llm_reference-5dbeeb4960cc43bda44f712271ad3ca3.json",
+      "state_sha256": "b84dda86dfc7406053f247fe0505eb44b08488190faae584e710f917797ff765",
+      "dataset_id": "gse45827",
+      "seed": 2027,
+      "budget": 2,
+      "arm": "llm_reference",
+      "target_met": true,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.9250666258406196,
+        "macro_f1_std": 0.04032034245911273,
+        "n_features": 20,
+        "jaccard_mean": 0.2768817204301075,
+        "mean_abs_correlation": 0.6013339266175428,
+        "fit_seconds": 0.3035024999990128,
+        "model_id": "86cec7fa7d034400a3d01f8dc02a4cd9",
+        "experiment_id": "4e53cc8dcdf4435b81ddefc2d293e160",
+        "checks": {
+          "performance": true,
+          "features": true,
+          "stability": true,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": true,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.9329131652661065,
+        "balanced_accuracy": 0.9375,
+        "confusion_matrix": [
+          [
+            10,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            7,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            6
+          ]
+        ],
+        "labels": [
+          "Basal/TN",
+          "HER2",
+          "Luminal A",
+          "Luminal B"
+        ],
+        "samples": 33,
+        "prediction_sha256": "e255884bee95c72529161ee30e39df1224ba82a058c85e94df6d4c413d21e68c",
+        "model_artifact_sha256": "ce73b6d9009cc3aed781af7cc2b297586b142e907c7afb1755d7a34287f48205",
+        "experiment_id": "4e53cc8dcdf4435b81ddefc2d293e160",
+        "task_id": "5dbeeb4960cc43bda44f712271ad3ca3",
+        "selected_k": 20,
+        "partition_sha256": "147fc54be3ed080284999b43503f00d4c4a2c49625b30d5bc09fd430941dfb96",
+        "source_version": "214fa88857063900"
+      }
+    },
+    {
+      "case_id": "gse45827-s2027-b2-llm",
+      "cell": "gse45827-s2027-b2",
+      "task_id": "a9063c062c5e423b98a9429d11f2cda0",
+      "state_path": "states/gse45827-s2027-b2-llm-a9063c062c5e423b98a9429d11f2cda0.json",
+      "state_sha256": "c46664f1306c0b39bc16cccffc7f61918acc2288636dac25af93f8635c4b57cf",
+      "dataset_id": "gse45827",
+      "seed": 2027,
+      "budget": 2,
+      "arm": "llm",
+      "target_met": true,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.9250666258406196,
+        "macro_f1_std": 0.04032034245911273,
+        "n_features": 20,
+        "jaccard_mean": 0.2768817204301075,
+        "mean_abs_correlation": 0.6013339266175428,
+        "fit_seconds": 0.29769020003732294,
+        "model_id": "a57a1a01440e42eb89a598b330f76f38",
+        "experiment_id": "fbd9380c6f9148fcada4f714ce69cc8d",
+        "checks": {
+          "performance": true,
+          "features": true,
+          "stability": true,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": true,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.9329131652661065,
+        "balanced_accuracy": 0.9375,
+        "confusion_matrix": [
+          [
+            10,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            7,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            6
+          ]
+        ],
+        "labels": [
+          "Basal/TN",
+          "HER2",
+          "Luminal A",
+          "Luminal B"
+        ],
+        "samples": 33,
+        "prediction_sha256": "e255884bee95c72529161ee30e39df1224ba82a058c85e94df6d4c413d21e68c",
+        "model_artifact_sha256": "ce73b6d9009cc3aed781af7cc2b297586b142e907c7afb1755d7a34287f48205",
+        "experiment_id": "fbd9380c6f9148fcada4f714ce69cc8d",
+        "task_id": "a9063c062c5e423b98a9429d11f2cda0",
+        "selected_k": 20,
+        "partition_sha256": "147fc54be3ed080284999b43503f00d4c4a2c49625b30d5bc09fd430941dfb96",
+        "source_version": "214fa88857063900"
+      }
+    },
+    {
+      "case_id": "gse45827-s2027-b2-fixed",
+      "cell": "gse45827-s2027-b2",
+      "task_id": "240354217d1d45ee8640ecf81ecc0280",
+      "state_path": "states/gse45827-s2027-b2-fixed-240354217d1d45ee8640ecf81ecc0280.json",
+      "state_sha256": "b5a7475f55b5dc9095d312207c9c99a6d2dc63dcefae3739ce21fd00b7bb86be",
+      "dataset_id": "gse45827",
+      "seed": 2027,
+      "budget": 2,
+      "arm": "fixed",
+      "target_met": true,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.9250666258406196,
+        "macro_f1_std": 0.04032034245911273,
+        "n_features": 20,
+        "jaccard_mean": 0.2768817204301075,
+        "mean_abs_correlation": 0.6013339266175428,
+        "fit_seconds": 0.3380875999573618,
+        "model_id": "fe2b8434f08b4019b1de364bb2a11bf9",
+        "experiment_id": "f1228c19c30f40bbb0a543e44bfa88ca",
+        "checks": {
+          "performance": true,
+          "features": true,
+          "stability": true,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": true,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.9329131652661065,
+        "balanced_accuracy": 0.9375,
+        "confusion_matrix": [
+          [
+            10,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            7,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            6
+          ]
+        ],
+        "labels": [
+          "Basal/TN",
+          "HER2",
+          "Luminal A",
+          "Luminal B"
+        ],
+        "samples": 33,
+        "prediction_sha256": "e255884bee95c72529161ee30e39df1224ba82a058c85e94df6d4c413d21e68c",
+        "model_artifact_sha256": "ce73b6d9009cc3aed781af7cc2b297586b142e907c7afb1755d7a34287f48205",
+        "experiment_id": "f1228c19c30f40bbb0a543e44bfa88ca",
+        "task_id": "240354217d1d45ee8640ecf81ecc0280",
+        "selected_k": 20,
+        "partition_sha256": "147fc54be3ed080284999b43503f00d4c4a2c49625b30d5bc09fd430941dfb96",
+        "source_version": "214fa88857063900"
+      }
+    },
+    {
+      "case_id": "gse45827-s2027-b2-adaptive",
+      "cell": "gse45827-s2027-b2",
+      "task_id": "c0d1668b306643299fb670e273ca4587",
+      "state_path": "states/gse45827-s2027-b2-adaptive-c0d1668b306643299fb670e273ca4587.json",
+      "state_sha256": "82752ff516f35cbd33146ba4ce79892ad73f4ecb961f1618fb62d566312e2dbc",
+      "dataset_id": "gse45827",
+      "seed": 2027,
+      "budget": 2,
+      "arm": "adaptive",
+      "target_met": true,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.9250666258406196,
+        "macro_f1_std": 0.04032034245911273,
+        "n_features": 20,
+        "jaccard_mean": 0.2768817204301075,
+        "mean_abs_correlation": 0.6013339266175428,
+        "fit_seconds": 0.3023721000063233,
+        "model_id": "21e7c715eee94366a6c6114b8c155629",
+        "experiment_id": "5435f76adcc147628a7ab96db483788f",
+        "checks": {
+          "performance": true,
+          "features": true,
+          "stability": true,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": true,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.9329131652661065,
+        "balanced_accuracy": 0.9375,
+        "confusion_matrix": [
+          [
+            10,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            7,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            6
+          ]
+        ],
+        "labels": [
+          "Basal/TN",
+          "HER2",
+          "Luminal A",
+          "Luminal B"
+        ],
+        "samples": 33,
+        "prediction_sha256": "e255884bee95c72529161ee30e39df1224ba82a058c85e94df6d4c413d21e68c",
+        "model_artifact_sha256": "ce73b6d9009cc3aed781af7cc2b297586b142e907c7afb1755d7a34287f48205",
+        "experiment_id": "5435f76adcc147628a7ab96db483788f",
+        "task_id": "c0d1668b306643299fb670e273ca4587",
+        "selected_k": 20,
+        "partition_sha256": "147fc54be3ed080284999b43503f00d4c4a2c49625b30d5bc09fd430941dfb96",
+        "source_version": "214fa88857063900"
+      }
+    },
+    {
+      "case_id": "gse44076-s2027-b2-llm",
+      "cell": "gse44076-s2027-b2",
+      "task_id": "bb9b8859288b4ef19113c258c03ce4ae",
+      "state_path": "states/gse44076-s2027-b2-llm-bb9b8859288b4ef19113c258c03ce4ae.json",
+      "state_sha256": "92abc6aa848a84b28b2b58383a7b12cf5b10d8cd82b2c894000140c3f594c72e",
+      "dataset_id": "gse44076",
+      "seed": 2027,
+      "budget": 2,
+      "arm": "llm",
+      "target_met": false,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.9265816468788209,
+        "macro_f1_std": 0.022157925932824535,
+        "n_features": 20,
+        "jaccard_mean": 0.4828381495048162,
+        "mean_abs_correlation": 0.8917886820946564,
+        "fit_seconds": 5.55931969996891,
+        "model_id": "4d4eb28f1c5242cf832a6527265f7ea5",
+        "experiment_id": "03b46f57ad9c4106ba81585b48dba4c5",
+        "checks": {
+          "performance": true,
+          "features": true,
+          "stability": true,
+          "redundancy": false,
+          "robustness": true
+        },
+        "target_met": false,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.8291192090584188,
+        "balanced_accuracy": 0.827991452991453,
+        "confusion_matrix": [
+          [
+            9,
+            4,
+            0
+          ],
+          [
+            4,
+            20,
+            0
+          ],
+          [
+            0,
+            1,
+            23
+          ]
+        ],
+        "labels": [
+          "健康供者",
+          "癌旁",
+          "肿瘤"
+        ],
+        "samples": 61,
+        "prediction_sha256": "04b48f203606659d1307448fbeaad74c5896d7f45181f873fa2a7892f12e4110",
+        "model_artifact_sha256": "6378740f1ddf65e4d222cd9c6f84ce2ecd58b14beb59403017896d21936403c0",
+        "experiment_id": "03b46f57ad9c4106ba81585b48dba4c5",
+        "task_id": "bb9b8859288b4ef19113c258c03ce4ae",
+        "selected_k": 20,
+        "partition_sha256": "07db8f2af681e18842d458f56ab8ad316aba70748857f64c1b78e4cb211e2107",
+        "source_version": "3e91c92c4a1e9493"
+      }
+    },
+    {
+      "case_id": "gse44076-s2027-b2-fixed",
+      "cell": "gse44076-s2027-b2",
+      "task_id": "13db2d72c82844239d22c7a2bfe90263",
+      "state_path": "states/gse44076-s2027-b2-fixed-13db2d72c82844239d22c7a2bfe90263.json",
+      "state_sha256": "8ea3eda67d57d007ab099d4bd895305214b5c4d7f4d848664289892a2ecb0db2",
+      "dataset_id": "gse44076",
+      "seed": 2027,
+      "budget": 2,
+      "arm": "fixed",
+      "target_met": true,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.8851935600517161,
+        "macro_f1_std": 0.022178149344834662,
+        "n_features": 20,
+        "jaccard_mean": 0.8470418470418472,
+        "mean_abs_correlation": 0.5555904246473481,
+        "fit_seconds": 0.2682776000001468,
+        "model_id": "1c477554d56d4767ac59b7544e113e80",
+        "experiment_id": "408eff5346224385930ce6812d373320",
+        "checks": {
+          "performance": true,
+          "features": true,
+          "stability": true,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": true,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.8184092477570739,
+        "balanced_accuracy": 0.8258547008547009,
+        "confusion_matrix": [
+          [
+            10,
+            3,
+            0
+          ],
+          [
+            5,
+            18,
+            1
+          ],
+          [
+            0,
+            1,
+            23
+          ]
+        ],
+        "labels": [
+          "健康供者",
+          "癌旁",
+          "肿瘤"
+        ],
+        "samples": 61,
+        "prediction_sha256": "296fdb6300bdd2ce15a0402b977a209493372eea462de5a54a390507df3eb93d",
+        "model_artifact_sha256": "c2afb85c0c72596f0c9567247c358ffc66b226821c0aa337750c5a1c99c4d443",
+        "experiment_id": "408eff5346224385930ce6812d373320",
+        "task_id": "13db2d72c82844239d22c7a2bfe90263",
+        "selected_k": 20,
+        "partition_sha256": "07db8f2af681e18842d458f56ab8ad316aba70748857f64c1b78e4cb211e2107",
+        "source_version": "3e91c92c4a1e9493"
+      }
+    },
+    {
+      "case_id": "gse44076-s2027-b2-adaptive",
+      "cell": "gse44076-s2027-b2",
+      "task_id": "ec01fdb6a6c64ee3ba5c814044bd09e1",
+      "state_path": "states/gse44076-s2027-b2-adaptive-ec01fdb6a6c64ee3ba5c814044bd09e1.json",
+      "state_sha256": "a06ddb86d2939f22112c04365d9eda0075af07eb7c95c6ed3e4b8e739037fecd",
+      "dataset_id": "gse44076",
+      "seed": 2027,
+      "budget": 2,
+      "arm": "adaptive",
+      "target_met": true,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.8851935600517161,
+        "macro_f1_std": 0.022178149344834662,
+        "n_features": 20,
+        "jaccard_mean": 0.8470418470418472,
+        "mean_abs_correlation": 0.5555904246473481,
+        "fit_seconds": 0.2621565000154078,
+        "model_id": "e779a64472714659a0f5ab042376ca33",
+        "experiment_id": "d0a25851384a4b999dda85b04934266e",
+        "checks": {
+          "performance": true,
+          "features": true,
+          "stability": true,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": true,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.8184092477570739,
+        "balanced_accuracy": 0.8258547008547009,
+        "confusion_matrix": [
+          [
+            10,
+            3,
+            0
+          ],
+          [
+            5,
+            18,
+            1
+          ],
+          [
+            0,
+            1,
+            23
+          ]
+        ],
+        "labels": [
+          "健康供者",
+          "癌旁",
+          "肿瘤"
+        ],
+        "samples": 61,
+        "prediction_sha256": "296fdb6300bdd2ce15a0402b977a209493372eea462de5a54a390507df3eb93d",
+        "model_artifact_sha256": "c2afb85c0c72596f0c9567247c358ffc66b226821c0aa337750c5a1c99c4d443",
+        "experiment_id": "d0a25851384a4b999dda85b04934266e",
+        "task_id": "ec01fdb6a6c64ee3ba5c814044bd09e1",
+        "selected_k": 20,
+        "partition_sha256": "07db8f2af681e18842d458f56ab8ad316aba70748857f64c1b78e4cb211e2107",
+        "source_version": "3e91c92c4a1e9493"
+      }
+    },
+    {
+      "case_id": "gse44076-s2027-b2-llm_reference",
+      "cell": "gse44076-s2027-b2",
+      "task_id": "88d1a4456a8547b59937881a230aa9ad",
+      "state_path": "states/gse44076-s2027-b2-llm_reference-88d1a4456a8547b59937881a230aa9ad.json",
+      "state_sha256": "82fa9c14591f1b980a8ad83708f21632892794f034e2eb35bc725a8a1ebd55d2",
+      "dataset_id": "gse44076",
+      "seed": 2027,
+      "budget": 2,
+      "arm": "llm_reference",
+      "target_met": false,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.9265816468788209,
+        "macro_f1_std": 0.022157925932824535,
+        "n_features": 20,
+        "jaccard_mean": 0.4828381495048162,
+        "mean_abs_correlation": 0.8917886820946564,
+        "fit_seconds": 5.645098399982089,
+        "model_id": "ab623b010bbc4fa68f8f602ab9477404",
+        "experiment_id": "1e472be4c7b64a40869da002bb2588b4",
+        "checks": {
+          "performance": true,
+          "features": true,
+          "stability": true,
+          "redundancy": false,
+          "robustness": true
+        },
+        "target_met": false,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.8291192090584188,
+        "balanced_accuracy": 0.827991452991453,
+        "confusion_matrix": [
+          [
+            9,
+            4,
+            0
+          ],
+          [
+            4,
+            20,
+            0
+          ],
+          [
+            0,
+            1,
+            23
+          ]
+        ],
+        "labels": [
+          "健康供者",
+          "癌旁",
+          "肿瘤"
+        ],
+        "samples": 61,
+        "prediction_sha256": "04b48f203606659d1307448fbeaad74c5896d7f45181f873fa2a7892f12e4110",
+        "model_artifact_sha256": "6378740f1ddf65e4d222cd9c6f84ce2ecd58b14beb59403017896d21936403c0",
+        "experiment_id": "1e472be4c7b64a40869da002bb2588b4",
+        "task_id": "88d1a4456a8547b59937881a230aa9ad",
+        "selected_k": 20,
+        "partition_sha256": "07db8f2af681e18842d458f56ab8ad316aba70748857f64c1b78e4cb211e2107",
+        "source_version": "3e91c92c4a1e9493"
+      }
+    },
+    {
+      "case_id": "gse44076-s101-b2-fixed",
+      "cell": "gse44076-s101-b2",
+      "task_id": "1bbea10d0edd49308261a19e192a383e",
+      "state_path": "states/gse44076-s101-b2-fixed-1bbea10d0edd49308261a19e192a383e.json",
+      "state_sha256": "8f120c3137b68e523a74e4af9dc36b6818b9c643d0fbd7c73b80623d967b948c",
+      "dataset_id": "gse44076",
+      "seed": 101,
+      "budget": 2,
+      "arm": "fixed",
+      "target_met": false,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.8750876440774528,
+        "macro_f1_std": 0.02134931048102533,
+        "n_features": 20,
+        "jaccard_mean": 0.5794871794871795,
+        "mean_abs_correlation": 0.905984729833483,
+        "fit_seconds": 0.5314210999640636,
+        "model_id": "8f6bbd0d7b8b41ee9529535e4d266b63",
+        "experiment_id": "965777a96637476181c53ba7dabefb99",
+        "checks": {
+          "performance": true,
+          "features": true,
+          "stability": true,
+          "redundancy": false,
+          "robustness": true
+        },
+        "target_met": false,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.9049619847939177,
+        "balanced_accuracy": 0.9044444444444445,
+        "confusion_matrix": [
+          [
+            10,
+            2,
+            0
+          ],
+          [
+            2,
+            23,
+            0
+          ],
+          [
+            0,
+            1,
+            24
+          ]
+        ],
+        "labels": [
+          "健康供者",
+          "癌旁",
+          "肿瘤"
+        ],
+        "samples": 62,
+        "prediction_sha256": "2ddaccca8f6d114caa86655b884d799212880e96a4e9119075f97b52593d37c5",
+        "model_artifact_sha256": "d3671517b54fa1e5da0ef1a7188aa8907c6a6910382c924f40803b30e14d028f",
+        "experiment_id": "965777a96637476181c53ba7dabefb99",
+        "task_id": "1bbea10d0edd49308261a19e192a383e",
+        "selected_k": 20,
+        "partition_sha256": "02d6854e2de0a5ae02f069bcb160043786c45b7f768d94bc1ea560f5ff02ca3e",
+        "source_version": "3e91c92c4a1e9493"
+      }
+    },
+    {
+      "case_id": "gse44076-s101-b2-adaptive",
+      "cell": "gse44076-s101-b2",
+      "task_id": "0aa09ac6379548b6bbb73d113af847ed",
+      "state_path": "states/gse44076-s101-b2-adaptive-0aa09ac6379548b6bbb73d113af847ed.json",
+      "state_sha256": "07f5cef2f05514b2923e740ec296437e4f7cee23e575b8c56e7e51a32818454d",
+      "dataset_id": "gse44076",
+      "seed": 101,
+      "budget": 2,
+      "arm": "adaptive",
+      "target_met": false,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.8750876440774528,
+        "macro_f1_std": 0.02134931048102533,
+        "n_features": 20,
+        "jaccard_mean": 0.5794871794871795,
+        "mean_abs_correlation": 0.905984729833483,
+        "fit_seconds": 0.4841522000206169,
+        "model_id": "0fb0a6668a3e489a8ca6c57eba5e971f",
+        "experiment_id": "6d086609b3db42e596e4848f50d119c7",
+        "checks": {
+          "performance": true,
+          "features": true,
+          "stability": true,
+          "redundancy": false,
+          "robustness": true
+        },
+        "target_met": false,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.9049619847939177,
+        "balanced_accuracy": 0.9044444444444445,
+        "confusion_matrix": [
+          [
+            10,
+            2,
+            0
+          ],
+          [
+            2,
+            23,
+            0
+          ],
+          [
+            0,
+            1,
+            24
+          ]
+        ],
+        "labels": [
+          "健康供者",
+          "癌旁",
+          "肿瘤"
+        ],
+        "samples": 62,
+        "prediction_sha256": "2ddaccca8f6d114caa86655b884d799212880e96a4e9119075f97b52593d37c5",
+        "model_artifact_sha256": "d3671517b54fa1e5da0ef1a7188aa8907c6a6910382c924f40803b30e14d028f",
+        "experiment_id": "6d086609b3db42e596e4848f50d119c7",
+        "task_id": "0aa09ac6379548b6bbb73d113af847ed",
+        "selected_k": 20,
+        "partition_sha256": "02d6854e2de0a5ae02f069bcb160043786c45b7f768d94bc1ea560f5ff02ca3e",
+        "source_version": "3e91c92c4a1e9493"
+      }
+    },
+    {
+      "case_id": "gse44076-s101-b2-llm_reference",
+      "cell": "gse44076-s101-b2",
+      "task_id": "de7ac246fa554d338f3e4c67f7ae7088",
+      "state_path": "states/gse44076-s101-b2-llm_reference-de7ac246fa554d338f3e4c67f7ae7088.json",
+      "state_sha256": "6861cb9e464f2ceb8ed1d33811cee0180bd918a9869691665a0e655bf66d7273",
+      "dataset_id": "gse44076",
+      "seed": 101,
+      "budget": 2,
+      "arm": "llm_reference",
+      "target_met": false,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.8750876440774528,
+        "macro_f1_std": 0.02134931048102533,
+        "n_features": 20,
+        "jaccard_mean": 0.5794871794871795,
+        "mean_abs_correlation": 0.905984729833483,
+        "fit_seconds": 0.5102268999908119,
+        "model_id": "f65fa0d9baba43c791a87293991aba0e",
+        "experiment_id": "51fec552e19744a1b80dbf5e0bec6118",
+        "checks": {
+          "performance": true,
+          "features": true,
+          "stability": true,
+          "redundancy": false,
+          "robustness": true
+        },
+        "target_met": false,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.9049619847939177,
+        "balanced_accuracy": 0.9044444444444445,
+        "confusion_matrix": [
+          [
+            10,
+            2,
+            0
+          ],
+          [
+            2,
+            23,
+            0
+          ],
+          [
+            0,
+            1,
+            24
+          ]
+        ],
+        "labels": [
+          "健康供者",
+          "癌旁",
+          "肿瘤"
+        ],
+        "samples": 62,
+        "prediction_sha256": "2ddaccca8f6d114caa86655b884d799212880e96a4e9119075f97b52593d37c5",
+        "model_artifact_sha256": "d3671517b54fa1e5da0ef1a7188aa8907c6a6910382c924f40803b30e14d028f",
+        "experiment_id": "51fec552e19744a1b80dbf5e0bec6118",
+        "task_id": "de7ac246fa554d338f3e4c67f7ae7088",
+        "selected_k": 20,
+        "partition_sha256": "02d6854e2de0a5ae02f069bcb160043786c45b7f768d94bc1ea560f5ff02ca3e",
+        "source_version": "3e91c92c4a1e9493"
+      }
+    },
+    {
+      "case_id": "gse44076-s101-b2-llm",
+      "cell": "gse44076-s101-b2",
+      "task_id": "2ba4256bed5744418aa4b7e8440a3964",
+      "state_path": "states/gse44076-s101-b2-llm-2ba4256bed5744418aa4b7e8440a3964.json",
+      "state_sha256": "62940bc82b73e85f67debd7d281642f81d2d77ae844b707f06d69bc93006a4ea",
+      "dataset_id": "gse44076",
+      "seed": 101,
+      "budget": 2,
+      "arm": "llm",
+      "target_met": false,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.8750876440774528,
+        "macro_f1_std": 0.02134931048102533,
+        "n_features": 20,
+        "jaccard_mean": 0.5794871794871795,
+        "mean_abs_correlation": 0.905984729833483,
+        "fit_seconds": 0.5564228000002913,
+        "model_id": "51395ff154fe4305b942f0330d96c960",
+        "experiment_id": "64601d42ec124c7e83b2909c6af6b421",
+        "checks": {
+          "performance": true,
+          "features": true,
+          "stability": true,
+          "redundancy": false,
+          "robustness": true
+        },
+        "target_met": false,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.9049619847939177,
+        "balanced_accuracy": 0.9044444444444445,
+        "confusion_matrix": [
+          [
+            10,
+            2,
+            0
+          ],
+          [
+            2,
+            23,
+            0
+          ],
+          [
+            0,
+            1,
+            24
+          ]
+        ],
+        "labels": [
+          "健康供者",
+          "癌旁",
+          "肿瘤"
+        ],
+        "samples": 62,
+        "prediction_sha256": "2ddaccca8f6d114caa86655b884d799212880e96a4e9119075f97b52593d37c5",
+        "model_artifact_sha256": "d3671517b54fa1e5da0ef1a7188aa8907c6a6910382c924f40803b30e14d028f",
+        "experiment_id": "64601d42ec124c7e83b2909c6af6b421",
+        "task_id": "2ba4256bed5744418aa4b7e8440a3964",
+        "selected_k": 20,
+        "partition_sha256": "02d6854e2de0a5ae02f069bcb160043786c45b7f768d94bc1ea560f5ff02ca3e",
+        "source_version": "3e91c92c4a1e9493"
+      }
+    },
+    {
+      "case_id": "gse4290-s101-b2-adaptive",
+      "cell": "gse4290-s101-b2",
+      "task_id": "950a22b7b72144ab8340710255f7c437",
+      "state_path": "states/gse4290-s101-b2-adaptive-950a22b7b72144ab8340710255f7c437.json",
+      "state_sha256": "53794a2952cf44ad0575011e990c0a744325ebb4a0f7775d93019fcb369028c0",
+      "dataset_id": "gse4290",
+      "seed": 101,
+      "budget": 2,
+      "arm": "adaptive",
+      "target_met": false,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.5311686771790257,
+        "macro_f1_std": 0.09126569599509082,
+        "n_features": 20,
+        "jaccard_mean": 0.668599033816425,
+        "mean_abs_correlation": 0.35509914694035255,
+        "fit_seconds": 0.2401716000167653,
+        "model_id": "1e774b26191c4444aee82478a51a9d96",
+        "experiment_id": "be9703b7f682417697d84544adefd9d2",
+        "checks": {
+          "performance": false,
+          "features": true,
+          "stability": true,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": false,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.597212543554007,
+        "balanced_accuracy": 0.6557017543859649,
+        "confusion_matrix": [
+          [
+            10,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            6,
+            0
+          ],
+          [
+            2,
+            1,
+            15,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            6
+          ]
+        ],
+        "labels": [
+          "少突胶质细胞瘤",
+          "星形细胞瘤",
+          "胶质母细胞瘤",
+          "非肿瘤"
+        ],
+        "samples": 44,
+        "prediction_sha256": "658b2fc0aaa43a303dc1d981136908e8334f6078d1ddf939146267af8a8c5b89",
+        "model_artifact_sha256": "2d5c8b33f54e30fe6334f43a3edf8bc81fe23b22f774c507a69cf056b360725d",
+        "experiment_id": "be9703b7f682417697d84544adefd9d2",
+        "task_id": "950a22b7b72144ab8340710255f7c437",
+        "selected_k": 20,
+        "partition_sha256": "7145331a9bda909f09a5c792c36a18945f66a32b6e80fb50018ca2e99c945f7d",
+        "source_version": "410d2c8985e7737e"
+      }
+    },
+    {
+      "case_id": "gse4290-s101-b2-llm_reference",
+      "cell": "gse4290-s101-b2",
+      "task_id": "02377419708442e5a29500f160a6f210",
+      "state_path": "states/gse4290-s101-b2-llm_reference-02377419708442e5a29500f160a6f210.json",
+      "state_sha256": "42f7c7b1de4d8ffbb2f2357c0065d231b11322b59e26057f2351c8f919701054",
+      "dataset_id": "gse4290",
+      "seed": 101,
+      "budget": 2,
+      "arm": "llm_reference",
+      "target_met": false,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.5520196066060329,
+        "macro_f1_std": 0.06806704525085536,
+        "n_features": 20,
+        "jaccard_mean": 0.09320309320309321,
+        "mean_abs_correlation": 0.6939570970948564,
+        "fit_seconds": 6.605071700003464,
+        "model_id": "ae69594c26a64408a1aa502623acd0c4",
+        "experiment_id": "0bce7eccd792483aa4fcd4700e2e2cb5",
+        "checks": {
+          "performance": false,
+          "features": true,
+          "stability": false,
+          "redundancy": false,
+          "robustness": true
+        },
+        "target_met": false,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.5550896471949104,
+        "balanced_accuracy": 0.6008771929824561,
+        "confusion_matrix": [
+          [
+            10,
+            0,
+            1,
+            1
+          ],
+          [
+            4,
+            0,
+            3,
+            0
+          ],
+          [
+            2,
+            2,
+            14,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            5
+          ]
+        ],
+        "labels": [
+          "少突胶质细胞瘤",
+          "星形细胞瘤",
+          "胶质母细胞瘤",
+          "非肿瘤"
+        ],
+        "samples": 44,
+        "prediction_sha256": "087feacc6a0e5125ae9590576e97b3ade2eaaf114c3fd683001a8a694a429bc8",
+        "model_artifact_sha256": "f22a04b0b1264488aa27c72f87233e78b48dcdb154fbd2430742e61da61bccb6",
+        "experiment_id": "0bce7eccd792483aa4fcd4700e2e2cb5",
+        "task_id": "02377419708442e5a29500f160a6f210",
+        "selected_k": 20,
+        "partition_sha256": "7145331a9bda909f09a5c792c36a18945f66a32b6e80fb50018ca2e99c945f7d",
+        "source_version": "410d2c8985e7737e"
+      }
+    },
+    {
+      "case_id": "gse4290-s101-b2-llm",
+      "cell": "gse4290-s101-b2",
+      "task_id": "e36f4f09b6984913b0e184af1a33b24f",
+      "state_path": "states/gse4290-s101-b2-llm-e36f4f09b6984913b0e184af1a33b24f.json",
+      "state_sha256": "69d1da255f009225e20fc464bd02a14cdd7079376172170c7197cfdab5da1334",
+      "dataset_id": "gse4290",
+      "seed": 101,
+      "budget": 2,
+      "arm": "llm",
+      "target_met": false,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.616366330146818,
+        "macro_f1_std": 0.1157427692505825,
+        "n_features": 20,
+        "jaccard_mean": 0.054131054131054124,
+        "mean_abs_correlation": 0.5534341856685098,
+        "fit_seconds": 5.78232030000072,
+        "model_id": "2290dc6dda8d439a8c149fde41c4da92",
+        "experiment_id": "188b02c3afa248bebf0971baff696ef7",
+        "checks": {
+          "performance": false,
+          "features": true,
+          "stability": false,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": false,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.5273076923076923,
+        "balanced_accuracy": 0.5592105263157895,
+        "confusion_matrix": [
+          [
+            8,
+            3,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            6,
+            0
+          ],
+          [
+            4,
+            0,
+            14,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            5
+          ]
+        ],
+        "labels": [
+          "少突胶质细胞瘤",
+          "星形细胞瘤",
+          "胶质母细胞瘤",
+          "非肿瘤"
+        ],
+        "samples": 44,
+        "prediction_sha256": "bdeb23a61a649b73a76b8aa07f7199b93908b127de9bde4ad1a5e26551074bea",
+        "model_artifact_sha256": "72962602bdfd4e75968421cec9b19551b1996aba406f0977af2e0c1caccf57c9",
+        "experiment_id": "188b02c3afa248bebf0971baff696ef7",
+        "task_id": "e36f4f09b6984913b0e184af1a33b24f",
+        "selected_k": 20,
+        "partition_sha256": "7145331a9bda909f09a5c792c36a18945f66a32b6e80fb50018ca2e99c945f7d",
+        "source_version": "410d2c8985e7737e"
+      }
+    },
+    {
+      "case_id": "gse4290-s101-b2-fixed",
+      "cell": "gse4290-s101-b2",
+      "task_id": "c075c21f4bd0464ba4f2204b8889aec5",
+      "state_path": "states/gse4290-s101-b2-fixed-c075c21f4bd0464ba4f2204b8889aec5.json",
+      "state_sha256": "fae9ad8fc37cba7937b1029b2486e7eebada2d64d747c8aaa8e974447cbaf794",
+      "dataset_id": "gse4290",
+      "seed": 101,
+      "budget": 2,
+      "arm": "fixed",
+      "target_met": false,
+      "best": {
+        "algorithm": "linear_svc",
+        "macro_f1": 0.5311686771790257,
+        "macro_f1_std": 0.09126569599509082,
+        "n_features": 20,
+        "jaccard_mean": 0.668599033816425,
+        "mean_abs_correlation": 0.35509914694035255,
+        "fit_seconds": 0.2405377000104636,
+        "model_id": "4eb304c9dcb8485fa15559315e13b6e7",
+        "experiment_id": "2b70d3b6b74c48efb28f306615f7d17f",
+        "checks": {
+          "performance": false,
+          "features": true,
+          "stability": true,
+          "redundancy": true,
+          "robustness": true
+        },
+        "target_met": false,
+        "worst_mean_drop": null
+      },
+      "outer": {
+        "macro_f1": 0.597212543554007,
+        "balanced_accuracy": 0.6557017543859649,
+        "confusion_matrix": [
+          [
+            10,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            6,
+            0
+          ],
+          [
+            2,
+            1,
+            15,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            6
+          ]
+        ],
+        "labels": [
+          "少突胶质细胞瘤",
+          "星形细胞瘤",
+          "胶质母细胞瘤",
+          "非肿瘤"
+        ],
+        "samples": 44,
+        "prediction_sha256": "658b2fc0aaa43a303dc1d981136908e8334f6078d1ddf939146267af8a8c5b89",
+        "model_artifact_sha256": "2d5c8b33f54e30fe6334f43a3edf8bc81fe23b22f774c507a69cf056b360725d",
+        "experiment_id": "2b70d3b6b74c48efb28f306615f7d17f",
+        "task_id": "c075c21f4bd0464ba4f2204b8889aec5",
+        "selected_k": 20,
+        "partition_sha256": "7145331a9bda909f09a5c792c36a18945f66a32b6e80fb50018ca2e99c945f7d",
+        "source_version": "410d2c8985e7737e"
+      }
+    }
+  ],
+  "dataset_reference_metadata": "Official Series Matrix !Series_title and !Series_status in datasets/<dataset>/raw/"
 }

@@ -4,7 +4,7 @@
 
 # 摘要
 
-基因表达分类实验包含数据核对、特征筛选、模型验证和结果解释等连续步骤，分类性能、选择稳定性及特征冗余共同影响实验方案的选择。本文以五癌种表达数据的受控实验为基础，设计并实现自主生物信息学科研平台 GeneScope 3.0，将自然语言目标、结构化工具调用、实际计算、反馈调整和证据报告连接为完整研究流程。基础实验采用 UCI 五癌种数据，沿用 640 例开发样本与 161 例同来源回顾性保留样本，完成 5 折×20 次重复交叉验证、30 次分层子采样及同预算融合比较。方差分析（analysis of variance，ANOVA）Top50 的开发集 Macro-F1 为 0.99888，主要报告模型的保留集 Macro-F1 为 0.98475；Variance、ANOVA 和支持向量机（support vector machine，SVM）系数法的 Top50 子采样 Jaccard 分别为 0.87795、0.83597 和 0.67533。平台以 18 个科研工具复用数据适配器与实验引擎，增加修订 SRG、mRMR、验证侧扰动及任务预算控制。GSE45827 的 130 例乳腺癌亚型样本中，ANOVA Top20 和 Top10 的 3 折 Macro-F1 分别为 0.95168 和 0.92536，动态策略依据实测性能探索更小特征集合。20% 整列缺失条件下，ANOVA Top20 的 Macro-F1 为 0.76430。DeepSeek 驱动的真实任务通过 6 次工具调用，在 30.50 秒内完成 1 次分类实验及报告和工件导出。研究形成了以分类性能、稳定性和扰动退化共同评价候选方案，并以数据版本、实验配置与工件摘要追踪研究过程的自主实验方法。
+基因表达分类实验包含数据核对、特征筛选、模型验证和结果解释等连续步骤，分类性能、选择稳定性及特征冗余共同影响实验方案的选择。本文以五癌种表达数据的受控实验为基础，设计并实现自主生物信息学科研平台 GeneScope 3.0，将自然语言目标、结构化工具调用、实际计算、反馈调整和证据报告连接为完整研究流程。基础实验采用 UCI 五癌种数据，沿用 640 例开发样本与 161 例同来源回顾性保留样本，完成 5 折×20 次重复交叉验证、30 次分层子采样及同预算融合比较。方差分析（analysis of variance，ANOVA）Top50 的开发集 Macro-F1 为 0.99888，主要报告模型的保留集 Macro-F1 为 0.98475；Variance、ANOVA 和支持向量机（support vector machine，SVM）系数法的 Top50 子采样 Jaccard 分别为 0.87795、0.83597 和 0.67533。平台以 18 个科研工具复用数据适配器与实验引擎，增加修订 SRG、mRMR、验证侧扰动及任务预算控制。GSE45827 的 130 例乳腺癌亚型样本中，ANOVA Top20 和 Top10 的 3 折 Macro-F1 分别为 0.95168 和 0.92536，动态策略依据实测性能探索更小特征集合。20% 整列缺失条件下，ANOVA Top20 的 Macro-F1 为 0.76430。DeepSeek 驱动的真实任务通过 6 次工具调用，在 30.50 秒内完成 1 次分类实验及报告和工件导出。进一步冻结 3 个 GEO 队列、3 个新随机种子、2 档实验预算及 4 种规划方式，完成 72 项匹配任务。新旧 DeepSeek 策略的开发侧联合目标达成数由 7/18 变为 8/18，未达目标且仍有实验预算的结束任务由 6 项降为 0 项，模型 token 总量降低 35.49%，平均活动时间由 34.09 秒增至 38.39 秒。搜索封存后，同来源重复保留集 Macro-F1 的队列等权差值为 +0.00260，36 次最终配置独立重算均精确复现。研究形成了以分类性能、稳定性和扰动退化共同评价候选方案，并以数据版本、实验配置与工件摘要追踪研究过程的自主实验方法。
 
 关键词：基因表达分类；特征选择；科研 Agent；自适应实验；证据追溯
 
@@ -12,9 +12,9 @@
 
 Feature Selection and Autonomous Experimentation for Gene Expression Classification: Design and Implementation of GeneScope 3.0
 
-Gene expression classification involves a sequence of data checks, feature selection, model validation and result interpretation. This study develops GeneScope 3.0, an autonomous bioinformatics research platform that connects natural-language objectives, structured tool calls, computation, feedback-driven planning and evidence-linked reports. Controlled experiments use a UCI five-cancer dataset with 640 development samples and 161 same-source retrospective holdout samples. Five-fold cross-validation repeated 20 times, 30 stratified subsamples and feature-budget-matched fusion experiments characterize predictive performance and selection stability. Analysis of variance (ANOVA) Top50 achieves a mean development Macro-F1 of 0.99888 and a retrospective holdout Macro-F1 of 0.98475. Top50 subsampling Jaccard scores are 0.87795, 0.83597 and 0.67533 for variance, ANOVA and support vector machine (SVM) coefficient selection, respectively.
+GeneScope 3.0 connects natural-language research goals, structured tool calls, real computation and feedback-driven planning for gene expression classification. The UCI five-cancer study uses 640 development samples and 161 same-source retrospective holdout samples. Twenty repeats of five-fold cross-validation, 30 stratified subsamples and budget-matched fusion characterize performance and stability. ANOVA Top50 obtains development and holdout Macro-F1 values of 0.99888 and 0.98475. Top50 subsampling Jaccard scores are 0.87795, 0.83597 and 0.67533 for Variance, ANOVA and support vector machine (SVM) coefficient selection.
 
-The platform exposes 18 research tools and integrates revised stability- and redundancy-guided (SRG) selection, minimum redundancy maximum relevance (mRMR), validation-side perturbations and explicit computational budgets. On 130 GSE45827 breast cancer subtype samples, ANOVA Top20 and Top10 achieve three-fold Macro-F1 scores of 0.95168 and 0.92536. The adaptive policy uses observed performance to explore smaller feature sets. Replacing 20% of selected input columns with training-fold medians gives an ANOVA Top20 Macro-F1 of 0.76430. A live DeepSeek-driven task completes one classification experiment and exports a research report and artifacts through six tool calls in 30.50 seconds. The resulting platform supports multi-criterion experimental comparison and connects each research conclusion to dataset versions, configurations and artifact hashes.
+The platform exposes 18 research tools and integrates revised stability- and redundancy-guided (SRG) selection, minimum redundancy maximum relevance (mRMR), validation-side perturbations and explicit computational budgets. On 130 GSE45827 breast cancer subtype samples, ANOVA Top20 and Top10 achieve three-fold Macro-F1 scores of 0.95168 and 0.92536. The adaptive policy uses observed performance to explore smaller feature sets. Replacing 20% of selected input columns with training-fold medians gives an ANOVA Top20 Macro-F1 of 0.76430. A live DeepSeek-driven task completes one classification experiment and exports a research report and artifacts through six tool calls in 30.50 seconds. A frozen comparison across three GEO cohorts, three fresh seeds, two experiment budgets and four planning arms comprises 72 tasks. Development-side joint goal attainment changes from 7/18 for the previous DeepSeek policy to 8/18 for the revised policy. Tasks ending with unmet goals and unused experiment budgets decrease from six to zero. Total model tokens decrease by 35.49%, while mean active time increases from 34.09 to 38.39 seconds. After sealing all searches, the cohort-equally-weighted same-source repeated holdout Macro-F1 difference is +0.00260; all 36 independent final-configuration reruns reproduce the recorded results exactly. The resulting platform supports multi-criterion experimental comparison and connects each research conclusion to dataset versions, configurations and artifact hashes.
 
 Keywords: gene expression classification; feature selection; research agent; adaptive experimentation; evidence provenance
 
@@ -44,7 +44,7 @@ Guyon 和 Elisseeff 总结了特征选择的主要方法[3]，Saeys 等讨论了
 
 本文围绕四个研究问题（research question，RQ）开展工作。RQ1 考察减少表达特征后分类性能的变化；RQ2 考察训练数据变化时筛选集合的稳定性；RQ3 比较不同特征集合及组合规则的纠错收益；RQ4 考察科研 Agent 如何依据目标约束和实际结果组织实验、调整方案并生成可追溯报告。
 
-研究工作包括三部分。第一部分完成共享划分、相同特征预算及实际错误变化的受控比较。第二部分构建 GeneScope 3.0，把 18 个科研工具、受监督计算进程、任务预算和科研记忆集成为自主实验系统。第三部分通过固定流程、自适应规则策略和真实 DeepSeek 工具调用，记录方案探索、扰动评价及证据报告的执行过程。
+研究工作包括三部分。第一部分完成共享划分、相同特征预算及实际错误变化的受控比较。第二部分构建 GeneScope 3.0，把 18 个科研工具、受监督计算进程、任务预算和科研记忆集成为自主实验系统。第三部分通过固定流程、自适应规则策略和真实 DeepSeek 工具调用，记录方案探索、扰动评价及证据报告的执行过程，并在 72 项冻结匹配任务中比较多约束规划、剩余预算使用、模型成本和搜索后保留表现。
 
 ## 1.5 论文结构
 
@@ -69,7 +69,7 @@ Guyon 和 Elisseeff 总结了特征选择的主要方法[3]，Saeys 等讨论了
 
 Agent 实验采用已导入的 GSE45827 乳腺癌表达队列[15]。适配器根据官方 tumor subtype 标签纳入 Basal/TN、HER2、Luminal A 和 Luminal B 四类，共 130 例样本、29,873 个探针特征。该队列的表达值由上游执行 GC-RMA、批次与杂交校正、技术重复合并和表达过滤，平台保留导入后的数值尺度，采用内部 3 折分层交叉验证（cross-validation，CV）。
 
-平台同时管理 GSE4290 胶质瘤和 GSE44076 结直肠组织数据。GSE44076 的 Tumor 与 Normal 样本按 individual id 建立患者组，再进行分层分组交叉验证。四个任务各自保存来源、标签映射、表达尺度和版本记录，按对应任务分别汇总结果。
+新增匹配对照纳入 GSE4290 胶质瘤相关队列[16]，共 176 个样本、54,613 个探针、4 类标签；GSE44076 结直肠组织队列[17]包含 246 个样本、49,386 个探针、3 类标签；第三个队列为上述 GSE45827。GSE44076 的肿瘤与相邻正常组织按官方 individual id 建立患者组，健康供者按对应个体标识分组，外层保留划分及开发侧 CV 均保持患者组完整。各队列保留上游处理后的表达尺度，并分别保存标签映射、版本、矩阵和样本摘要。
 
 ## 2.2 质量检查与数据版本
 
@@ -81,11 +81,11 @@ Agent 实验采用已导入的 GSE45827 乳腺癌表达队列[15]。适配器根
 
 PANCAN 标准实验采用 5 折分层交叉验证，重复实验采用 5 折×20 次重复，随机种子为 42。每折包含 512 例训练样本和 128 例验证样本。每轮折外预测（out-of-fold prediction，OOF）先汇合全部 640 例的预测，再计算轮级指标。100 个折共享同一开发队列，统计按相关折和重复 OOF 事件汇总。
 
-平台新任务以完整 Pipeline 在每个训练折重新拟合选择器、标准化器与分类器[16]。拟合审计保存训练样本数和划分索引。GSE45827 的 Agent 比较保持 folds=3、repeats=1、seed=42，方法之间使用相同划分。PANCAN 640 例开发适配器与 161 例保留评价入口分别管理，自主搜索通过开发集适配器执行。
+平台新任务以完整 Pipeline 在每个训练折重新拟合选择器、标准化器与分类器[18]。拟合审计保存训练样本数和划分索引。GSE45827 的 Agent 比较保持 folds=3、repeats=1、seed=42，方法之间使用相同划分。PANCAN 640 例开发适配器与 161 例保留评价入口分别管理，自主搜索通过开发集适配器执行。
 
 ## 2.4 特征选择方法
 
-ANOVA 根据特征的类间差异与类内波动进行排序[17]。对于类别数 c、训练样本数 n 和特征 j，F 分数写为：
+ANOVA 根据特征的类间差异与类内波动进行排序[19]。对于类别数 c、训练样本数 n 和特征 j，F 分数写为：
 
 $$F_j=\frac{\sum_{g=1}^{c}n_g(\bar{x}_{gj}-\bar{x}_j)^2/(c-1)}{\sum_{g=1}^{c}\sum_{i\in g}(x_{ij}-\bar{x}_{gj})^2/(n-c)}.$$
 
@@ -99,7 +99,7 @@ mRMR 采用互信息差值准则。候选特征 j 的评分为其与标签的互
 
 ## 2.5 分类模型与评价指标
 
-主要分类器为线性支持向量分类器（linear support vector classifier，LinearSVC），使用 C=1.0、L2 正则、squared_hinge 损失、dual=auto、max_iter=50000 和 seed=42。基础研究还比较 ANOVA 后的逻辑回归。平台工具另外提供随机森林与径向基核支持向量机，四类模型由统一配置对象管理。
+主要分类器为线性支持向量分类器（linear support vector classifier，LinearSVC），使用 C=1.0、L2 正则、squared_hinge 损失、dual=auto 和 max_iter=50000。基础实验与最初平台场景采用 seed=42，新增匹配矩阵采用第3.7节的三个随机种子。基础研究还比较 ANOVA 后的逻辑回归。平台工具另外提供随机森林与径向基核支持向量机，四类模型由统一配置对象管理。
 
 Macro-F1 对各类别 F1 等权平均，Balanced Accuracy 对各类别召回率等权平均，Accuracy 表示正确预测比例。基础研究同时报告逐类 Precision、Recall 和 F1。本文以 Macro-F1 作为 Agent 的主要分类目标。
 
@@ -141,9 +141,21 @@ Macro-F1 对各类别 F1 等权平均，Balanced Accuracy 对各类别召回率�
 
 ## 3.6 DeepSeek 真实工具调用任务
 
-模型任务使用 deepseek-flash 和 OpenAI-compatible Chat Completions 接口[18]，通过流式函数参数选择工具。目标是核对 GSE45827 的来源和质量，以 ANOVA Top20+LinearSVC 完成一次 3 折内部验证，再读取结果、生成报告和导出工件。任务预算为 1 次实验、16 次工具调用、300 秒和 8 次分类器拟合，seed=42，目标 Macro-F1=0.85。
+模型任务使用 deepseek-flash 和 OpenAI-compatible Chat Completions 接口[20]，通过流式函数参数选择工具。目标是核对 GSE45827 的来源和质量，以 ANOVA Top20+LinearSVC 完成一次 3 折内部验证，再读取结果、生成报告和导出工件。任务预算为 1 次实验、16 次工具调用、300 秒和 8 次分类器拟合，seed=42，目标 Macro-F1=0.85。
 
 模型每轮接收目标、硬约束、已完成工具的结构化结果和当前目标评价，再决定下一工具。工具执行器校验参数、预算与数据版本，实际分类交由受监督工作进程完成。报告程序从实验结果文件读取指标，调用记录同时保存实验 ID、耗时和工件引用。
+
+## 3.7 冻结的多队列规划优化对照
+
+新对照矩阵包含 GSE4290、GSE44076 和 GSE45827 三个队列，随机种子为 13、101 和 2027，实验预算为 2 次和 4 次，形成 18 个“队列—种子—预算”匹配单元。每个单元执行固定流程（Fixed）、反馈规则策略（Rule）、旧 DeepSeek 策略（LLM-v1）和新 DeepSeek 策略（LLM-v2），合计 72 项任务。Fixed 按 ANOVA、Variance、SRG-R、mRMR 顺序保持 K=20；Rule 使用第5.3节的反馈规则；两个 LLM 策略均使用 deepseek-flash，关闭 thinking，并由程序验证其工具与参数。旧策略加载 f4668af 版本归档源码和固定数据库结构，在独立命名空间、记忆与模型目录运行；四臂共享核对一致的分类引擎。
+
+任务联合目标为 Macro-F1≥0.85、K≤20、训练折名单 Jaccard≥0.25、平均绝对 Pearson 相关≤0.65，至少完成两个候选。每项任务使用 LinearSVC、C=1.0、开发侧 3 折 CV，最多 24 次工具调用和 360 秒活动时间；拟合预算为实验预算的 4 倍，计入 3 折拟合和一次开发集完整拟合。新策略以实测约束缺口和剩余预算生成候选菜单，模型从合法配置中选择下一步。两个 LLM 臂的模型请求、实际返回模型名及 usage 分别归档。
+
+每个种子先划出约四分之一同来源样本作为外层保留集。GSE4290 和 GSE45827 采用分层随机划分；GSE44076 采用四折分层分组划分中的第一折。搜索任务接触开发侧矩阵，所有 72 项搜索完成后统一封存任务状态和候选选择，再计算所选模型的外层预测。最终模型由同一评价器按照联合目标、目标检查数、0.005 的 Macro-F1 档位、特征数、相关冗余和拟合成本排序。每个预算单元均按该排序选择最终模型，紧凑合格候选同时按配置单独留存。
+
+配对单位为同一队列、种子及预算下的策略任务。先在队列内汇总，再对三个队列等权平均。不同种子及预算的观察共享来源样本；队列内六项任务的标准差描述这六次运行的离散程度。新旧保留 Macro-F1 差值大于 0.005、介于 ±0.005 及小于 −0.005 时，分别记为胜、平、负。任务完成率与开发侧联合目标达成率分别报告，外层成绩在搜索封存后单独汇总。
+
+协议在主矩阵运行前冻结并保存源码摘要。先前诊断采用的种子为 7、42 和 2026，功能校准使用 GSE44076、seed=7；这些记录分别归档。资源中断按预设规则保存，恢复后使用新项目重新执行该单元，主矩阵统计读取最终有效的 72 项任务；规划与执行失败按其任务状态记录。四臂共享相同资源队列，内存检查门槛为 512 MiB，并预留 64 MiB 余量。活动时间包含模型响应、工具执行和期间的资源检查等待；墙钟时间及资源等待诊断另行保存，表9采用任务记录中的活动时间。最终对两个 LLM 臂各 18 个选定配置进行独立项目重算，并核对配置、划分、指标和预测。
 
 # 第四章 实验结果与分析
 
@@ -292,7 +304,7 @@ ANOVA 在 20% 缺失下的平均退化为 0.18738，SRG-R 为 0.20199。该任�
 |噪声与缺失扰动比较|2|0|13|12.31|
 |引用历史实验生成科研报告|2|0|11|2.42|
 
-匹配的固定流程与动态规则策略均执行 3 次新实验、12 次工具调用，并预留 12 次分类器拟合。固定流程耗时 15.83 秒，动态规则策略耗时 11.72 秒。前者依次计算 ANOVA20、Variance20 和 SRG-R20；后者计算 ANOVA20、ANOVA10 和 Variance20。两者均达到 0.85 性能目标，动态策略额外形成满足目标的 Top10 候选。本轮对照包含一对匹配任务，记录其具体执行成本和候选变化。
+匹配的固定流程与动态规则策略均执行 3 次新实验、12 次工具调用，并预留 12 次分类器拟合。固定流程耗时 15.83 秒，动态规则策略耗时 11.72 秒。前者依次计算 ANOVA20、Variance20 和 SRG-R20；后者计算 ANOVA20、ANOVA10 和 Variance20。两者均达到 0.85 性能目标，动态策略额外形成满足目标的 Top10 候选。初次平台验收的对照包含一对匹配任务，记录其具体执行成本和候选变化。
 
 同配置缓存重放复用原实验 ID 和指标，产生 0 次新实验。独立项目重新计算产生 3 次新实验，耗时 11.69 秒，精确复现各候选的 Macro-F1、Jaccard、相关冗余和划分摘要。固定与动态对照、缓存重放及独立重算分别记录，使任务效率与结果复现有各自明确的统计单位。
 
@@ -302,23 +314,64 @@ ANOVA 在 20% 缺失下的平均退化为 0.18738，SRG-R 为 0.20199。该任�
 
 任务 ID 为 c831223ba320403e9380ddf52fd97482，实验 ID 为 73125337c0f147bcb810d96f287a72da。报告与导出文件引用该实验及其结果摘要，联调记录保存模型名 deepseek-flash、工具参数、执行状态和耗时。模型承担工具选择，指标由本机实验引擎计算，报告由工件驱动生成。该任务记录了自然语言目标至实际结果、报告和工件的完整执行过程。
 
+## 4.9 多队列规划优化与新旧策略比较
+
+冻结矩阵的 72 项任务均正常完成科研流程，产生 198 次真实搜索实验、792 次分类器拟合预算记录和 677 次工具调用。四臂每臂各 18 项任务，表9分别列出流程完成、开发侧四项联合目标、计算数量与平均活动时间。Fixed 和 Rule 各有 10/18 项任务达到联合目标，LLM-v1 为 7/18，LLM-v2 为 8/18。新旧 18 对中，目标达成状态发生 2 次改善和 1 次下降。
+
+表9 冻结矩阵各策略的执行与目标达成
+
+|策略|流程完成|联合达标|新实验数|平均活动秒数|
+|---|---|---|---|---|
+|Fixed|18/18|10/18|54|19.45|
+|Rule|18/18|10/18|54|15.99|
+|LLM-v1|18/18|7/18|36|34.09|
+|LLM-v2|18/18|8/18|54|38.39|
+
+LLM-v1 与 LLM-v2 分别完成 36 和 54 次新实验；未达联合目标且仍有新实验预算的结束任务由 6 项降至 0 项。获得 K<20 且四项约束全部合格候选的任务由 0 项增至 3 项。最终排序选中的模型在四臂中均为 K=20，紧凑候选按其配置单独留存。Fixed、Rule、LLM-v1 和 LLM-v2 的工具调用总数分别为 216、216、119 和 126。
+
+两个 LLM 臂分别发起 137 和 144 次模型请求，所有请求均返回 usage。模型 token 总量由 846,919 降至 546,343，下降 35.49%；平均活动时间由 34.09 秒增至 38.39 秒，增加 4.29 秒。图7并列显示目标达成与模型用量，体现预算使用、目标收益及执行成本各自的变化。
+
+![四策略目标达成与模型token用量](figures/fig09_policy_outcomes.png)
+
+图7 四种规划方式的开发侧联合目标达成数与模型 token 总量。每臂 18 项匹配任务；Fixed 和 Rule 由程序规则执行，模型 token 为 0。目标按四项阈值联合检查，模型用量读取服务返回的 usage。
+
+表10报告搜索封存后的保留集 Macro-F1。GSE4290 中四策略均有 0/6 项开发侧联合目标达成；GSE44076 中对应 Fixed、Rule、LLM-v1、LLM-v2 的目标达成数为 4、4、1、2；GSE45827 中均为 6/6。开发侧约束与外层分类表现由不同记录汇总，两个评价维度共同用于比较策略。
+
+表10 所选模型的同来源重复保留集 Macro-F1（均值±样本标准差）
+
+|队列|Fixed|Rule|LLM-v1|LLM-v2|
+|---|---|---|---|---|
+|GSE4290|0.571±0.020|0.571±0.020|0.554±0.029|0.558±0.030|
+|GSE44076|0.864±0.039|0.864±0.039|0.873±0.036|0.871±0.039|
+|GSE45827|0.941±0.023|0.946±0.016|0.941±0.023|0.946±0.016|
+
+每格包含同一队列、同一策略的 3 个种子×2 档预算，共 6 项任务。标准差按六项任务计算，保留样本随种子变化，同一种子两档预算共用该划分。显示值保留三位小数，完整精度保存于实验记录和证据映射。
+
+LLM-v2 相对 LLM-v1 的保留 Macro-F1 队列内均值差分别为 GSE4290 +0.00397、GSE44076 −0.00178 和 GSE45827 +0.00561，队列等权平均为 +0.00260。18 对任务按 ±0.005 阈值分类为 4 胜、10 平、4 负，配对差值见图8。LLM-v2 相对 Fixed 的队列等权差值为 −0.00020；Rule 相对 Fixed 为 +0.00187。
+
+![新旧DeepSeek策略的配对保留分数差](figures/fig10_holdout_deltas.png)
+
+图8 LLM-v2 减去 LLM-v1 的 18 个匹配保留 Macro-F1 差值。横轴按队列、种子、预算排序；竖线表示每对任务的实测差值，虚线为 ±0.005 分类阈值，零线表示成绩相同。
+
+两个 LLM 臂的 36 次最终配置独立重算全部精确复现。该重算另产生 36 次实验和 144 次拟合预算记录，与主矩阵合计为 234 次实验、936 次拟合预算记录。独立核验器完成 4,360 项检查，覆盖源码、开发矩阵绑定、患者分组、工件摘要、候选选择和外层预测重算，全部通过。
+
 # 第五章 GeneScope 3.0 设计与实现
 
 ## 5.1 系统架构与模块复用
 
-GeneScope 3.0 沿用 React、TypeScript、Arco Design 和 ECharts 前端，以及 FastAPI 后端和受监督 Python 工作进程。数据集中心、实验工作台、模型预测、研究档案、用户账户和基因猎手保留各自入口，科研 Agent 工作台成为默认首页。系统架构见图7。
+GeneScope 3.0 沿用 React、TypeScript、Arco Design 和 ECharts 前端，以及 FastAPI 后端和受监督 Python 工作进程。数据集中心、实验工作台、模型预测、研究档案、用户账户和基因猎手保留各自入口，科研 Agent 工作台成为默认首页。系统架构见图9。
 
 ![GeneScope3自主实验架构](figures/fig01_agent_architecture.png)
 
-图7 GeneScope 3.0 自主实验架构。规划器通过注册表调用实际工具，评价结果进入下一轮计划，科研记忆和证据管理贯穿任务全过程。
+图9 GeneScope 3.0 自主实验架构。规划器通过注册表调用实际工具，评价结果进入下一轮计划，科研记忆和证据管理贯穿任务全过程。
 
 Agent Orchestrator 负责生命周期和预算，Task Planner 负责目标理解与结构化计划，Tool Registry 保存工具描述与参数 Schema，Tool Executor 连接数据与实验服务。Result Evaluator 核对候选目标，Adaptive Planner 根据已测结果更新下一步。Research Memory、Evidence Manager 和 Report Generator 分别保存研究过程、绑定工件和生成报告。模型提供商以统一接口接收目标与工具返回值，调用参数由同一执行层校验。
 
 ## 5.2 科研工具与参数约束
 
-18 个工具覆盖数据发现与导入、质量和表达分析、特征选择、实验创建与查询、候选比较、稳定性与冗余评价、扰动实验、模型查询与预测、历史检索、报告及工件导出。表9按研究阶段归纳其职责。工具参数使用严格类型、数据集白名单及数值边界，额外字段由验证器拒绝。
+18 个工具覆盖数据发现与导入、质量和表达分析、特征选择、实验创建与查询、候选比较、稳定性与冗余评价、扰动实验、模型查询与预测、历史检索、报告及工件导出。表11按研究阶段归纳其职责。工具参数使用严格类型、数据集白名单及数值边界，额外字段由验证器拒绝。
 
-表9 科研工具体系
+表11 科研工具体系
 
 |阶段|工具|主要返回|
 |---|---|---|
@@ -334,7 +387,11 @@ Agent Orchestrator 负责生命周期和预算，Task Planner 负责目标理解
 
 任务约束包括目标 Macro-F1、最大特征数、最低 Jaccard、最高平均绝对相关、最大扰动退化，以及实验、工具调用、拟合次数和活动时间预算。评价器逐项生成目标检查，形成目标达成状态与候选排序。
 
-规则策略在基线达到性能目标且满足任务指定稳定性条件时探索 K 减半；已试配置按照其他方法继续比较。性能接近的候选结合特征数量、冗余和拟合成本排序。目标评价将 Macro-F1 按 0.005 分档，保留原始精确指标。模型模式每轮通过实际工具结果决定下一调用，同样受参数与预算约束。任务正常完成状态和科研目标达成状态分别保存。
+SearchPolicy 读取开发侧实际结果，维护发现数据、绑定版本、质量检查、候选搜索、扰动评价、报告、导出和完成等阶段。每轮返回约束缺口、剩余实验数、拟合数、工具数和时间，以及可执行候选菜单。冗余约束未达时优先比较 Variance、mRMR 和 SRG-R，稳定性约束未达时优先比较 Variance、SRG-R 和 mRMR。已完成配置按方法与 K 记录，用于避开重复搜索。
+
+当候选通过全部已设约束后，规划器保留该候选并探索更少特征；若缩小后的 K 未达约束，则在失败下界与合格上界之间继续取中点。达到特征下界、预算用尽或候选空间覆盖后进入报告与导出。任务设置鲁棒性目标时，候选先完成扰动评价，再进入全约束合格集合。评价器优先比较目标达成与检查数，再将 Macro-F1 按 0.005 分档，结合特征数量、相关冗余和拟合成本排序；原始精确指标同步保存。
+
+模型每轮接收实测反馈和当前候选菜单，从程序提供的合法配置中选择工具。提供商按阶段裁剪函数和参数取值，执行层继续验证。仍可进行有效搜索时，提前结束或跳至报告的提议返回修订反馈；连续三次非法提议将任务记为失败，提议与反馈写入计划历史。该流程把模型选择与程序约束共同组织为混合规划机制。正常完成状态、目标达成状态和停止原因分别持久化。
 
 ## 5.4 科研记忆、复用与生命周期
 
@@ -354,9 +411,9 @@ Agent Orchestrator 负责生命周期和预算，Task Planner 负责目标理解
 
 ![GeneScope3科研Agent工作台](figures/fig08_workbench.png)
 
-图8 GeneScope 3.0 工作台实际页面，研究导航、任务交互和执行证据分别位于三栏。
+图10 GeneScope 3.0 工作台实际页面，研究导航、任务交互和执行证据分别位于三栏。
 
-工程验收包括 117 项后端回归、26 项前端测试及桌面与手机浏览器流程。接入 DeepSeek 后，对配置加载、实验平台和本地启动相关测试进行定向回归，66 项通过。浏览器以独立项目创建一次真实计算，完成计划更新、结果查看、报告预览下载和原功能导航；390 像素视口下完成图表与布局检查。发布包保存逐文件 SHA-256 清单，支持新解压目录中的启动和完整性检查。
+规划优化后的后端回归共 142 项通过，覆盖多约束候选、剩余预算、阶段工具菜单、旧策略隔离及资源队列。原工作台验收的 26 项前端测试及桌面与手机浏览器流程记录继续保留。浏览器以独立项目创建一次真实计算，完成计划更新、结果查看、报告预览下载和原功能导航；390 像素视口下完成图表与布局检查。发布包保存逐文件 SHA-256 清单，支持新解压目录中的启动和完整性检查。
 
 # 第六章 讨论
 
@@ -374,21 +431,25 @@ PANCAN 结果表明，当前五癌种任务将 20,531 个输入特征压缩至 5
 
 ## 6.3 自主实验中的决策与执行
 
-固定流程将实验顺序预先写定，动态策略在每次返回后读取当前指标和预算。匹配任务的候选变化表明，反馈能够把已达标方案延伸为更少特征的候选。当前对照记录的是单对任务的路径与耗时；在更多任务和种子上重复此协议，可以汇总不同目标下的成功率及成本分布。
+固定流程将实验顺序预先写定，动态策略在每次返回后读取实测指标和预算。新增矩阵将联合目标设为分类性能、特征数量、名单稳定性和相关冗余，LLM-v2 在 18 个匹配单元中比 LLM-v1 多 1 项任务达到联合目标，同时将 6 项未达目标且仍有新实验预算的结束任务降为 0 项。三项任务获得更少特征的合格候选，说明实测反馈与完整约束检查共同改变了探索路径；最终排序在性能档位与特征数量之间继续采用预定规则，四臂最终模型的 K 均为 20。
 
-真实 DeepSeek 任务完成了来源检查、质量核对、分类、读取结果和报告导出。模型工具选择、执行器参数校验和实际计算分工明确，研究过程保存在持续更新的任务记录中。规则策略实验和真实模型实验分别保存，使规划策略的比较与模型接口的执行证据有清晰对应关系。
+目标收益伴随成本变化。LLM-v2 多执行 18 次新实验，平均活动时间增加 4.29 秒，模型 token 总量下降 35.49%。程序按阶段裁剪工具菜单，模型在该菜单中完成选择，记录中保留每次请求的 usage。各机制共同构成本轮优化，单个机制的贡献可通过逐项移除实验进一步量化。
+
+搜索后的保留评价给出了另一组观察：新旧 DeepSeek 的队列等权 Macro-F1 差为 +0.00260，18 对任务为 4 胜、10 平、4 负；GSE44076 的差值为 −0.00178。LLM-v2 相对 Fixed 的平均差为 −0.00020，Fixed 与 Rule 的联合目标达成数均为 10/18。该矩阵显示了各策略在约束完成、预算分配、模型用量和保留成绩上的具体取舍。模型负责合法候选之间的选择，程序负责约束和真实执行，两者的分工由工具日志与计划历史共同记录。
 
 ## 6.4 数据条件与后续研究
 
-本文的五癌种研究对应同来源 PANCAN 表达分类，GSE45827 对应乳腺癌四亚型内部验证，两类任务按各自的数据处理和评价协议解释。自动搜索复用了开发集验证结果，搜索后的方案可在冻结配置后进入独立队列评价。重复交叉验证描述划分变化，同一受试者的重复记录按相关观测处理。
+PANCAN 的五癌种分析采用既有同来源回顾性协议；新增三队列对照采用开发侧搜索与封存后同来源重复保留评价。GSE44076 按患者分组，GSE4290 和 GSE45827 按样本分层划分。不同种子共享来源样本，同一种子两档预算共用外层划分，因此配对与队列等权汇总保留其数据层级。三个队列继续沿用各自上游处理后的表达矩阵，结果对应这些已处理矩阵及其标签任务。
 
-后续工作可从三方面展开：核验匿名特征与探针的基因映射，在同组织对照和功能资料中解释选择结果；扩展至来源、平台和人群不同的队列，以预先固定的策略评价迁移表现；增加匹配目标的固定流程、动态规则与大模型任务，记录预算、耗时及目标达成分布。工程方面可继续扩展项目协作权限、任务检查点和来源数据管理。
+后续研究将以来源、平台和人群不同的队列执行预先冻结的策略，比较更广的特征预算与分类器组合；以逐项移除多约束菜单、预算继续规则和参数裁剪的实验分解各组件贡献；核验探针与基因映射，并结合功能资料解释稳定入选特征。工程扩展包括项目协作权限、任务检查点、来源数据管理和不同模型提供商下的成本评价。
 
 # 结论
 
 本文以高维基因表达分类为研究对象，完成了特征压缩、选择稳定性、融合互补性与自主实验的统一研究。PANCAN 的 ANOVA Top50 在开发集重复交叉验证中获得 Macro-F1=0.99888，主要模型在 161 例同来源回顾性保留样本中获得 0.98475。共享子采样显示，Variance、ANOVA 与系数法形成了不同的选择稳定性；增量融合的纠错和新增错误记录给出了组合收益的具体来源。
 
 GeneScope 3.0 通过 18 个科研工具，将自然语言目标、受约束规划、实际实验、反馈评价和证据报告连接起来。GSE45827 的动态策略发现了达到目标的 ANOVA Top10 候选，噪声与缺失实验给出了候选在不同扰动机制下的性能变化。DeepSeek 真实任务以 6 次工具调用完成分类实验和报告工件导出，验证了模型决策与现有科研引擎协同执行的完整流程。
+
+三队列、三新种子、两档预算与四种规划方式形成的 72 项任务均完成科研流程。新旧 DeepSeek 的联合目标达成数由 7/18 变为 8/18，未达目标且仍有新实验预算的结束任务由 6 项降为 0 项，模型 token 总量下降 35.49%，平均活动时间增加 4.29 秒。封存后同来源重复保留 Macro-F1 的队列等权差为 +0.00260；两个模型臂的 36 次最终配置独立重算全部精确复现。这些记录共同呈现了多约束规划改进后的目标、执行成本与复现表现。
 
 平台以数据版本、配置、随机种子、实验 ID 和工件摘要组织科研记忆，支持同配置复用与独立重算。研究由此形成了从“配置并运行单次实验”到“围绕目标持续比较方案并留存依据”的实验组织方式，为基因表达分类研究和课程教学提供了可执行的科研工作台。
 
@@ -424,11 +485,15 @@ GeneScope 3.0 通过 18 个科研工具，将自然语言目标、受约束规�
 
 [15] NCBI GENE EXPRESSION OMNIBUS. Expression data from Breast cancer subtypes (GSE45827)[DS/OL]. 2016-03-24[2026-12-06]. https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE45827.
 
-[16] PEDREGOSA F, VAROQUAUX G, GRAMFORT A, et al. Scikit-learn: machine learning in Python[J/OL]. Journal of Machine Learning Research, 2011, 12(85): 2825-2830[2026-11-07]. [期刊官方页面](https://www.jmlr.org/papers/v12/pedregosa11a.html).
+[16] NCBI GENE EXPRESSION OMNIBUS. Expression data of glioma samples from Henry Ford Hospital (GSE4290)[DS/OL]. 2006-04-10[2026-12-06]. https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE4290.
 
-[17] SCIKIT-LEARN DEVELOPERS. f_classif[EB/OL]. [2026-11-07]. [官方API文档](https://scikit-learn.org/stable/modules/generated/sklearn.feature_selection.f_classif.html).
+[17] NCBI GENE EXPRESSION OMNIBUS. Gene expression data from healthy, adjacent normal and tumor colon cells (GSE44076)[DS/OL]. 2014-03-14[2026-12-06]. https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE44076.
 
-[18] DEEPSEEK. Tool Calls[EB/OL]. [2026-12-06]. https://api-docs.deepseek.com/guides/tool_calls/.
+[18] PEDREGOSA F, VAROQUAUX G, GRAMFORT A, et al. Scikit-learn: machine learning in Python[J/OL]. Journal of Machine Learning Research, 2011, 12(85): 2825-2830[2026-11-07]. [期刊官方页面](https://www.jmlr.org/papers/v12/pedregosa11a.html).
+
+[19] SCIKIT-LEARN DEVELOPERS. f_classif[EB/OL]. [2026-11-07]. [官方API文档](https://scikit-learn.org/stable/modules/generated/sklearn.feature_selection.f_classif.html).
+
+[20] DEEPSEEK. Tool Calls[EB/OL]. [2026-12-06]. https://api-docs.deepseek.com/guides/tool_calls/.
 
 # 附录A 实验与证据索引
 
@@ -444,8 +509,16 @@ GeneScope 3.0 通过 18 个科研工具，将自然语言目标、受约束规�
 |Agent 五场景、对照与独立重算|reports/agent3/acceptance.json、summary.json|
 |DeepSeek 鉴权与流式调用|reports/agent3/deepseek-connection.json|
 |DeepSeek 真实科研任务|reports/agent3/deepseek-live.json、deepseek-live-report.md|
-|工程与页面验收|reports/agent3/backend-tests.xml、deepseek-tests.xml、browser.json|
+|原工程与页面验收|reports/agent3/backend-tests.xml、deepseek-tests.xml、browser.json|
+|冻结匹配矩阵协议与源码|reports/agent3/benchmark/search-v2-20261206-final/protocol.json、source-snapshot.zip|
+|72 项搜索、保留预测与状态封存|同一目录下 results.json、runs/、outer/、search-seal.json|
+|策略聚合与新旧配对|同一目录下 summary.json、upgrade-summary.json|
+|36 次独立重算与核验|同一目录下 replays/、verification-independent.json|
+|规划优化后端回归|reports/agent3/search-optimization-tests.xml|
 
 DeepSeek 实验的 3 折划分 SHA-256 为 77022ce376f7ef7f5f3f0864e49f7c7585df4cb47a37411125414b1b74c03471。模型 ID 为 58f17cbdb1db48ae9890dc878e26df8a，运行库与完整输入特征清单保存在对应注册模型元数据中。版本目录保存矩阵与样本摘要，任务记录保存工具调用及报告引用。
 
 基础研究的固定开发指纹为 23413d45a8bad213a2190d0bde01d5030ebcc8370c34397f88277c4b4fc69da5；复现时以来源记录中的完整原值为准。基础研究、平台规则实验与真实模型任务按各自的实验配置分别复现。
+
+
+规划优化实现对应代码提交 1195112；旧策略基准为 f4668af。冻结矩阵源码 ZIP 的 SHA-256 为 89aaf9eccf78bcdd79a3429469511715342524c100897ea42ad66d4a5fb817bc。每个配对单元以 case_id 关联 task_id、experiment_id、开发侧版本、外层划分摘要和预测工件，完整对应关系见 evidence_map.json。资源中断与先前诊断记录保存于各自运行目录，主矩阵来源目录为 search-v2-20261206-final。

@@ -27,4 +27,6 @@ def verify(target):
     print(json.dumps({'version':manifest['version'],'verified_files':len(manifest['files']),'target':str(target)},ensure_ascii=False))
 
 if __name__=='__main__':
-    verify(sys.argv[1] if len(sys.argv)>1 else Path(__file__).resolve().parents[1]/'server_updates/GeneScope3_Agent_20261205.zip')
+    root=Path(__file__).resolve().parents[1]
+    version=(root/'VERSION').read_text(encoding='utf-8').strip()
+    verify(sys.argv[1] if len(sys.argv)>1 else root/'server_updates'/f'GeneScope3_Agent_v{version}.zip')

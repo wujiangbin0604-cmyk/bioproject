@@ -4,9 +4,9 @@
 
 自然语言目标 → 任务理解 → 结构化计划 → 工具调用 → 开发侧实验 → 结果评价 → 动态调整 → 报告与工件。
 
-当前版本 **3.0.0**。默认首页为浅色三栏 Agent 工作台，数据集中心、实验工作台、模型预测、研究档案、用户账户和基因猎手继续提供独立入口。
+当前版本 **3.0.1**。默认首页为浅色三栏 Agent 工作台，数据集中心、实验工作台、模型预测、研究档案、用户账户和基因猎手继续提供独立入口。
 
-[下载 3.0 正式版](https://github.com/wujiangbin0604-cmyk/bioproject/releases/tag/v3.0.0) · [版本说明](docs/RELEASE_v3.0.0.md) · [使用指南](docs/agent3/USER_GUIDE.md) · [课程论文](paper/public/README.md) · [实际演示录屏](reports/agent3/GeneScope3_demo.webm)
+[下载 3.0 正式版](https://github.com/wujiangbin0604-cmyk/bioproject/releases/tag/v3.0.1) · [版本说明](docs/RELEASE_v3.0.1.md) · [使用指南](docs/agent3/USER_GUIDE.md) · [课程论文](paper/public/README.md) · [实际演示录屏](reports/agent3/GeneScope3_demo.webm)
 
 ![GeneScope 3.0 科研 Agent 工作台](docs/screenshots/genescope3-workbench.png)
 
@@ -28,10 +28,10 @@
 
 ### 使用带前端成品的发布包
 
-从 [v3.0.0 Release](https://github.com/wujiangbin0604-cmyk/bioproject/releases/tag/v3.0.0) 下载并完整解压：
+从 [v3.0.1 Release](https://github.com/wujiangbin0604-cmyk/bioproject/releases/tag/v3.0.1) 下载并完整解压：
 
-- [本地运行包](https://github.com/wujiangbin0604-cmyk/bioproject/releases/download/v3.0.0/GeneScope3-local-v3.0.0.zip) · [SHA-256](https://github.com/wujiangbin0604-cmyk/bioproject/releases/download/v3.0.0/GeneScope3-local-v3.0.0.zip.sha256)
-- [源码与服务器更新包](https://github.com/wujiangbin0604-cmyk/bioproject/releases/download/v3.0.0/GeneScope3_Agent_v3.0.0.zip) · [SHA-256](https://github.com/wujiangbin0604-cmyk/bioproject/releases/download/v3.0.0/GeneScope3_Agent_v3.0.0.zip.sha256)
+- [本地运行包](https://github.com/wujiangbin0604-cmyk/bioproject/releases/download/v3.0.1/GeneScope3-local-v3.0.1.zip) · [SHA-256](https://github.com/wujiangbin0604-cmyk/bioproject/releases/download/v3.0.1/GeneScope3-local-v3.0.1.zip.sha256)
+- [源码与服务器更新包](https://github.com/wujiangbin0604-cmyk/bioproject/releases/download/v3.0.1/GeneScope3_Agent_v3.0.1.zip) · [SHA-256](https://github.com/wujiangbin0604-cmyk/bioproject/releases/download/v3.0.1/GeneScope3_Agent_v3.0.1.zip.sha256)
 
 推荐 Python **3.14.0**，与原冻结模型运行环境一致；Agent 新实验支持 Python 3.12+。Windows 建议使用 `D:\GeneScope` 等较短的可写目录。
 
@@ -148,4 +148,4 @@ python -m pytest backend/tests/test_agent.py backend/tests/test_agent_search_pol
 
 原创代码采用 [MIT 许可](LICENSE)。数据集、预训练/冻结工件及第三方组件按[许可范围](docs/LICENSE_SCOPE.md)分别管理；原始表达数据通过官方来源导入。
 
-[3.0.0 版本说明](docs/RELEASE_v3.0.0.md) · [历史 v2.0.1](https://github.com/wujiangbin0604-cmyk/bioproject/releases/tag/v2.0.1)
+[3.0.1 版本说明](docs/RELEASE_v3.0.1.md) · [历史 v2.0.1](https://github.com/wujiangbin0604-cmyk/bioproject/releases/tag/v2.0.1)

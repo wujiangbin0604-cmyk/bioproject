@@ -14,3 +14,5 @@
 /data/split_manifest.json binary
 # Frozen benchmark evidence retains the exact bytes referenced by SHA-256.
 /reports/agent3/benchmark/search-v2-20261206-final/** binary
+# The reference loader validates this migration as raw bytes on every OS.
+/backend/reference/agent_v1_001.sql binary

@@ -33,7 +33,8 @@ def safe(name):
     return True
 
 def main(output=None):
-    target=Path(output or ROOT/'server_updates/GeneScope3_Agent_v3.0.0.zip').resolve()
+    version=(ROOT/'VERSION').read_text(encoding='utf-8').strip()
+    target=Path(output or ROOT/'server_updates'/f'GeneScope3_Agent_v{version}.zip').resolve()
     if target.exists():
         raise FileExistsError('请选择新的输出路径，保留已有发布包：'+str(target))
     if subprocess.run(['git','-c',f'safe.directory={ROOT.as_posix()}','diff','HEAD','--quiet'],cwd=ROOT).returncode:
@@ -56,7 +57,7 @@ def main(output=None):
             if name.endswith('.cmd'):
                 data=data.replace(b'\r\n',b'\n').replace(b'\n',b'\r\n')
             content[name]=data
-    manifest={'schema_version':1,'version':'3.0.0','created_at':datetime.now(timezone.utc).isoformat(),
+    manifest={'schema_version':1,'version':version,'created_at':datetime.now(timezone.utc).isoformat(),
         'source_commit':subprocess.check_output(['git','-c',f'safe.directory={ROOT.as_posix()}','rev-parse','HEAD'],cwd=ROOT).decode().strip(),
         'source_branch':'feature/genescope-agent','source_kind':'reviewed-working-tree','raw_data_included':False,
         'dynamic_models_included':False,'prebuilt_frontend':True,

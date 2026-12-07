@@ -70,7 +70,7 @@ def main():
     if checksum_file.read_text().split()[0] != hashlib.sha256(args.archive.read_bytes()).hexdigest():
         raise ValueError('ZIP外部校验文件不匹配')
     token = credential()
-    opener = urllib.request.build_opener(NoRedirect(), urllib.request.ProxyHandler({'https': args.proxy} if args.proxy else {}))
+    opener = urllib.request.build_opener(NoRedirect(), urllib.request.ProxyHandler({'https': args.proxy} if args.proxy else None))
 
     def request(url, method='GET', data=None, binary=None):
         if urllib.parse.urlparse(url).hostname not in {'api.github.com', 'uploads.github.com'}:

@@ -1,5 +1,11 @@
 # GeneScope 3.0 验收记录
 
+## 2026-12-07 3.0.1 Windows 字节一致性修订
+
+GitHub Windows流水线将冻结SQL按文本转换换行，旧策略摘要核对由此发现差异。为该文件固定原始字节后，使用`core.autocrlf=true`隔离检出，SHA-256保持`79a87a7f497104a085d2e889778fb0dcc82be38ff9e3fcdb8f7f4d147da7b6e3`。42项规划、参考策略、资源队列和本地运行回归通过，前端生产构建同步为3.0.1。
+
+3.0.1沿用3.0主套件142项通过记录；针对本次修订的结果见[42项回归](../../reports/agent3/release-v3.0.1-tests.xml)。正式发布包含系统代理支持、冻结参考源码和统一版本清单。
+
 ## 2026-12-07 GitHub 3.0.0 发布检查
 
 发布前重新运行142项后端回归，全部通过；26项前端测试、TypeScript和Vite生产构建通过。README中的四组策略指标与原始聚合结果一致，30个本地文档链接完成检查。记录见[本次回归](../../reports/agent3/release-v3.0.0-tests.xml)与[发布预检](../../reports/agent3/release-v3.0.0-preflight.json)。

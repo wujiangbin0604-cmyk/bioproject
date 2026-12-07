@@ -4,7 +4,7 @@ from backend import benchmark_resources as resources
 
 def test_resource_queue_waits_before_start_and_uses_one_reservation(tmp_path,monkeypatch):
     jobs=resources.BenchmarkJobs(tmp_path)
-    readings=iter([0,1024**3])
+    readings=iter([0,8*1024**3])
     monkeypatch.setattr(resources,'available_memory_bytes',lambda:next(readings))
     monkeypatch.setattr(resources,'trim_own_working_set',lambda:True)
     monkeypatch.setattr(resources.time,'sleep',lambda _:None)

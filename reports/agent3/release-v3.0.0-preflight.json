@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-07",
+  "version": "3.0.0",
+  "source_branch": "feature/genescope-agent",
+  "backend": {
+    "passed": 142,
+    "failed": 0,
+    "junit": "reports/agent3/release-v3.0.0-tests.xml",
+    "python": "3.14.0",
+    "minimum_available_memory_mb": 512,
+    "small_fixture_resource_admission": "fixed in orchestration tests; separate admission tests"
+  },
+  "frontend": {
+    "tests_passed": 26,
+    "production_build": "passed"
+  },
+  "readme": {
+    "local_links_verified": 31,
+    "metric_groups_reconciled": 4
+  },
+  "model_requests_during_release": 0,
+  "archives": "built from committed source after this preflight"
+}

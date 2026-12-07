@@ -1,10 +1,10 @@
 # 在本机使用GeneScope
 
-本地运行不依赖香港服务器，也不要求线上网站可访问。浏览器只是本机界面，地址为`127.0.0.1`；数据、任务和模型保存在解压目录。
+浏览器连接本机`127.0.0.1`，数据、任务和模型保存在解压目录，默认首页为GeneScope 3.0科研Agent工作台。
 
 ## 下载和第一次启动
 
-需要2.1.0账户与真实排行榜功能时，下载[main源码ZIP](https://github.com/wujiangbin0604-cmyk/bioproject/archive/refs/heads/main.zip)，完整解压到可写目录；首次准备Python3.14.0、Node24及网络，运行`python genescope.py setup`后再运行`python genescope.py`，Windows也可双击start_local.cmd自动完成。不要在ZIP内部运行。已有Release 2.0.1是历史成品包，未自动升级为2.1.0。
+下载[v3.0.0 Release](https://github.com/wujiangbin0604-cmyk/bioproject/releases/tag/v3.0.0)中的`GeneScope3-local-v3.0.0.zip`，完整解压到可写目录；准备Python3.14.0与安装依赖所需网络，运行`python genescope.py setup`后再运行`python genescope.py`。Windows也可使用`start_agent.cmd`。成品包已含前端，源码开发可下载[main源码ZIP](https://github.com/wujiangbin0604-cmyk/bioproject/archive/refs/heads/main.zip)，并准备Node24进行首次构建。
 
 - Python：推荐**3.14.0**。原M1验证Python、numpy、scikit-learn和joblib精确版本；Python3.12+可运行工作台，但版本不符时M1会明确不可用。
 - 成品包：已有`frontend/dist`，运行不需要Node/npm。

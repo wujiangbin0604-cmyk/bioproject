@@ -29,7 +29,7 @@ $env:GENESCOPE_AGENT_API_KEY='在本机填入密钥'
 
 ## 更新 ZIP
 
-`server_updates/GeneScope3_Agent_20261205.zip` 是完整源码和前端成品更新包，清单 `genescope3_manifest.json` 逐文件记录 SHA-256。旁边 `.zip.sha256` 校验 ZIP 本身。构建器 `python scripts/build_agent_release.py` 使用 git 跟踪文件和明确新增白名单，排除原矩阵、动态模型/实验、账户数据、密钥、其他未跟踪个人研究资料和旧 ZIP。
+从[v3.0.0 Release](https://github.com/wujiangbin0604-cmyk/bioproject/releases/tag/v3.0.0)下载`GeneScope3_Agent_v3.0.0.zip`及其`.zip.sha256`。更新包包含完整源码、前端成品和公开科研证据，清单`genescope3_manifest.json`逐文件记录SHA-256，旁边校验文件对应ZIP本身。源码提交后执行`python scripts/build_agent_release.py`可重新构建，使用`--output`指定新的输出路径。构建器使用git跟踪文件和明确新增白名单，排除原矩阵、动态模型/实验、账户数据、密钥、其他未跟踪个人研究资料和旧ZIP。
 
 部署步骤：
 

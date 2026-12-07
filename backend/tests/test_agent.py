@@ -48,6 +48,8 @@ def test_new_selectors_real_fit_training_only(method):
     assert len(fitted.predict(iris.data[120:]))==30
 
 def test_end_to_end_adaptation_reports_cache_and_artifact_integrity(tmp_path,monkeypatch):
+    # The measured iris fixture tests orchestration; admission is covered independently.
+    monkeypatch.setattr('backend.app.platform2.jobs.available_memory_bytes',lambda:2*1024**3)
     monkeypatch.setenv('GENESCOPE_AGENT_PROVIDER','adaptive'); fixture(tmp_path)
     with TestClient(create_app(tmp_path),client=('127.0.0.1',123)) as client:
         body={'goal':'建立分类实验','dataset_id':'gse4290','methods':['anova','variance'],
@@ -89,6 +91,7 @@ def test_end_to_end_adaptation_reports_cache_and_artifact_integrity(tmp_path,mon
         assert client.get(f'/api/v1/agent/tasks/{key}/artifacts',params={'path':ref['path']}).status_code==409
 
 def test_lifecycle_and_compute_budget(tmp_path,monkeypatch):
+    monkeypatch.setattr('backend.app.platform2.jobs.available_memory_bytes',lambda:2*1024**3)
     monkeypatch.setenv('GENESCOPE_AGENT_PROVIDER','adaptive'); fixture(tmp_path)
     app=create_app(tmp_path); svc=app.state.agent
     s=svc.create(ResearchRequest(goal='执行实验',dataset_id='gse4290',constraints={'max_features':2,'max_fits':3}))

@@ -17,6 +17,11 @@ def public_path(relative):
     part = PurePosixPath(relative)
     if part.is_absolute() or '..' in part.parts or ':' in relative or '\\' in relative:
         return False
+    if relative in {
+        'reports/agent3/benchmark/md-20261206-final/source-snapshot.zip',
+        'reports/agent3/benchmark/md-20261206-final/source-snapshot.zip.sha256',
+    }:
+        return True
     if any(p in {'.git', 'node_modules', '__pycache__', 'wheelhouse', 'local_dist', 'experiment_runs', 'model_registry'} or p.startswith(('.venv', '.vendor', '.env')) for p in part.parts):
         return False
     if part.parts[0] in {'results', 'reports', 'design-reference', 'final_delivery', 'paper', 'account_data', 'account_delivery', 'benchmark_runs', 'research_memory'}:
@@ -75,7 +80,7 @@ def build(output=None, allow_staged=False):
                 'raw_data_included': False, 'dynamic_models_included': False, 'prebuilt_frontend': True,
                 'files': {name: hashlib.sha256(data).hexdigest() for name, data in sorted(content.items())}}
     content['local_bundle_manifest.json'] = json.dumps(manifest, ensure_ascii=False, indent=2).encode('utf-8')
-    output = Path(output or ROOT / 'local_dist' / f'GeneScope2-local-v{version}.zip').resolve()
+    output = Path(output or ROOT / 'local_dist' / f'GeneScope{version.split(".")[0]}-local-v{version}.zip').resolve()
     if output.exists():
         raise FileExistsError('不覆盖已有运行包，请使用新输出路径')
     output.parent.mkdir(parents=True, exist_ok=True)

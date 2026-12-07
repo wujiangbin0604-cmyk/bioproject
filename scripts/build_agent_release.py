@@ -1,4 +1,5 @@
 """Package the reviewed working tree, excluding private runtime data and unrelated untracked files."""
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -14,6 +15,11 @@ def safe(name):
         return False
     if name=='reports/agent3/release.json':
         return False
+    if name in {
+        'reports/agent3/benchmark/md-20261206-final/source-snapshot.zip',
+        'reports/agent3/benchmark/search-v2-20261206-final/source-snapshot.zip',
+    }:
+        return True
     if any(p in {'.git','node_modules','__pycache__','research_memory','benchmark_runs','experiment_runs','model_registry','account_data','account_delivery','results','research_extensions'} or p.startswith(('.venv','.vendor','.env')) for p in parts):
         return False
     if name.startswith(('deployment/reports/','final_delivery/','server_updates/GeneScope3')) or name.endswith(('.zip','.log','.pyc','.sqlite3','.sqlite3-wal','.sqlite3-shm','.tar','.tar.gz')):
@@ -26,7 +32,12 @@ def safe(name):
         return False
     return True
 
-def main():
+def main(output=None):
+    target=Path(output or ROOT/'server_updates/GeneScope3_Agent_v3.0.0.zip').resolve()
+    if target.exists():
+        raise FileExistsError('请选择新的输出路径，保留已有发布包：'+str(target))
+    if subprocess.run(['git','-c',f'safe.directory={ROOT.as_posix()}','diff','HEAD','--quiet'],cwd=ROOT).returncode:
+        raise ValueError('正式发布包在源码提交后构建')
     tracked=subprocess.check_output(['git','-c',f'safe.directory={ROOT.as_posix()}','ls-files','-z'],cwd=ROOT).decode('utf-8').split('\0')
     names=set(tracked)
     for relative in ['backend/app/agent','frontend/src/agent','docs/agent3','frontend/dist']:
@@ -53,9 +64,8 @@ def main():
     encoded=json.dumps(manifest,ensure_ascii=False,indent=2).encode('utf-8')
     content['genescope3_manifest.json']=encoded
     content['local_bundle_manifest.json']=encoded
-    target=ROOT/'server_updates/GeneScope3_Agent_20261205.zip'
     target.parent.mkdir(parents=True,exist_ok=True)
-    with zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as archive:
+    with zipfile.ZipFile(target,'x',zipfile.ZIP_DEFLATED,compresslevel=6) as archive:
         for name,data in content.items():
             info=zipfile.ZipInfo(name)
             info.compress_type=zipfile.ZIP_DEFLATED
@@ -64,8 +74,12 @@ def main():
     checksum=hashlib.sha256(target.read_bytes()).hexdigest()
     target.with_suffix('.zip.sha256').write_text(f'{checksum}  {target.name}\n',encoding='ascii')
     record={'archive':str(target),'files':len(manifest['files']),'bytes':target.stat().st_size,'sha256':checksum,'source_commit':manifest['source_commit']}
-    (ROOT/'reports/agent3/release.json').write_text(json.dumps(record,ensure_ascii=False,indent=2),encoding='utf-8')
+    records=ROOT/'local_dist'
+    records.mkdir(parents=True,exist_ok=True)
+    (records/(target.stem+'.release.json')).write_text(json.dumps(record,ensure_ascii=False,indent=2),encoding='utf-8')
     print(json.dumps(record,ensure_ascii=False))
 
 if __name__=='__main__':
-    main()
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--output',type=Path)
+    main(parser.parse_args().output)

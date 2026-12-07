@@ -57,6 +57,8 @@ def main():
     parser.add_argument('--proxy')
     parser.add_argument('--publish', action='store_true')
     parser.add_argument('--update-metadata', action='store_true')
+    parser.add_argument('--asset', type=Path, action='append', default=[])
+    parser.add_argument('--title')
     args = parser.parse_args()
     if not re.fullmatch(r'[\w.-]+/[\w.-]+', args.repo):
         parser.error('仓库名无效')
@@ -93,10 +95,10 @@ def main():
         raise ValueError('同名发布指向其他提交，拒绝覆盖')
     if not release:
         release = request(api + '/releases', 'POST', {'tag_name': tag, 'target_commitish': commit,
-                          'name': 'GeneScope ' + info['version'] + ' · 本地运行包',
+                          'name': args.title or 'GeneScope ' + info['version'] + ' · 本地运行包',
                           'body': args.notes.read_text(encoding='utf-8'), 'draft': True, 'prerelease': False})
     assets = {asset['name']: asset for asset in release.get('assets', [])}
-    for path in [args.archive, checksum_file]:
+    for path in [args.archive, checksum_file, *args.asset]:
         data = path.read_bytes(); expected = 'sha256:' + hashlib.sha256(data).hexdigest()
         if path.name in assets:
             asset = assets[path.name]
@@ -112,10 +114,10 @@ def main():
         release = request(api + '/releases/' + str(release['id']), 'PATCH', {'draft': False, 'make_latest': 'true'})
     metadata = 'unchanged'
     if args.update_metadata:
-        request(api, 'PATCH', {'description': 'GeneScope 2.0：可本地运行的基因表达分析、真实机器学习实验与模型预测平台。',
+        request(api, 'PATCH', {'description': 'GeneScope ' + info['version'] + ' — Autonomous Bioinformatics Research Agent：自然语言规划、真实实验、自适应决策与科研证据报告。',
                               'homepage': 'https://github.com/' + args.repo + '/releases/latest'})
         existing = request(api + '/topics') or {}
-        topics = list(dict.fromkeys(existing.get('names', []) + ['bioinformatics','gene-expression','machine-learning','fastapi','react','local-first']))[:20]
+        topics = list(dict.fromkeys(existing.get('names', []) + ['bioinformatics','gene-expression','machine-learning','fastapi','react','local-first','ai-agent','autonomous-research']))[:20]
         request(api + '/topics', 'PUT', {'names': topics})
         metadata = 'updated'
     print(json.dumps({'release': release['html_url'], 'draft': release['draft'], 'source_commit': commit,

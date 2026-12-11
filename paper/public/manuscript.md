@@ -497,15 +497,15 @@ GeneScope 3.0 通过 18 个科研工具，将自然语言目标、受约束规�
 
 # 附录A 实验与证据索引
 
-表A1列出论文主要结果与来源，路径相对项目根目录。机器可读核对表另存为 evidence_map.json。
+表A1列出论文主要结果与公开来源，路径相对项目根目录。PANCAN 统计文件的原始来源、规范化规则和 SHA-256 见 paper/public/evidence/manifest.json；完整证据映射见 evidence_map.json。
 
 |内容|来源文件|
 |---|---|
 |固定开发与回顾性保留划分|data/split_manifest.json|
-|PANCAN 特征数量比较|results/full_feature_ablation/20261016_105215_975371/classification/cv_summary.csv|
-|30 次子采样稳定性|同一实验目录下 stability/stability_summary.csv|
-|融合与错误变化|results/feature_fusion/20261016_191135_065372/fusion_cv_summary.csv、fusion_paired_summary.csv|
-|六冻结模型评价|results/final_holdout_evaluation/final_test_summary.csv|
+|PANCAN 特征数量比较|paper/public/evidence/pancan/classification_cv_summary.csv|
+|30 次子采样稳定性|paper/public/evidence/pancan/feature_stability_summary.csv|
+|融合与错误变化|paper/public/evidence/pancan/fusion_cv_summary.csv、fusion_paired_summary.csv|
+|六冻结模型评价|paper/public/evidence/pancan/final_test_summary.csv|
 |Agent 五场景、对照与独立重算|reports/agent3/acceptance.json、summary.json|
 |DeepSeek 鉴权与流式调用|reports/agent3/deepseek-connection.json|
 |DeepSeek 真实科研任务|reports/agent3/deepseek-live.json、deepseek-live-report.md|
@@ -515,6 +515,7 @@ GeneScope 3.0 通过 18 个科研工具，将自然语言目标、受约束规�
 |策略聚合与新旧配对|同一目录下 summary.json、upgrade-summary.json|
 |36 次独立重算与核验|同一目录下 replays/、verification-independent.json|
 |规划优化后端回归|reports/agent3/search-optimization-tests.xml|
+|公开论文与统计校验|paper/public/validation.json、scripts/verify_paper_submission.py|
 
 DeepSeek 实验的 3 折划分 SHA-256 为 77022ce376f7ef7f5f3f0864e49f7c7585df4cb47a37411125414b1b74c03471。模型 ID 为 58f17cbdb1db48ae9890dc878e26df8a，运行库与完整输入特征清单保存在对应注册模型元数据中。版本目录保存矩阵与样本摘要，任务记录保存工具调用及报告引用。
 

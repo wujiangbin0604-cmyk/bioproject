@@ -4,9 +4,11 @@
 
 自然语言目标 → 任务理解 → 结构化计划 → 工具调用 → 开发侧实验 → 结果评价 → 动态调整 → 报告与工件。
 
-当前版本 **3.0.1**。默认首页为浅色三栏 Agent 工作台，数据集中心、实验工作台、模型预测、研究档案、用户账户和基因猎手继续提供独立入口。
+当前版本 **3.0.2**。默认首页为浅色三栏 Agent 工作台，数据集中心、实验工作台、模型预测、研究档案、用户账户和基因猎手继续提供独立入口。
 
-[下载 3.0 正式版](https://github.com/wujiangbin0604-cmyk/bioproject/releases/tag/v3.0.1) · [版本说明](docs/RELEASE_v3.0.1.md) · [使用指南](docs/agent3/USER_GUIDE.md) · [课程论文](paper/public/README.md) · [实际演示录屏](reports/agent3/GeneScope3_demo.webm)
+3.0.2补齐课程论文公开统计、文件范围明确的SHA-256校验及发布包科研证据。论文附录指向可取得的统计CSV，两个ZIP均支持运行`python scripts/verify_paper_submission.py`核验论文来源与工件。
+
+[下载 3.0 正式版](https://github.com/wujiangbin0604-cmyk/bioproject/releases/tag/v3.0.2) · [版本说明](docs/RELEASE_v3.0.2.md) · [使用指南](docs/agent3/USER_GUIDE.md) · [课程论文](paper/public/README.md) · [实际演示录屏](reports/agent3/GeneScope3_demo.webm)
 
 ![GeneScope 3.0 科研 Agent 工作台](docs/screenshots/genescope3-workbench.png)
 
@@ -28,10 +30,10 @@
 
 ### 使用带前端成品的发布包
 
-从 [v3.0.1 Release](https://github.com/wujiangbin0604-cmyk/bioproject/releases/tag/v3.0.1) 下载并完整解压：
+从 [v3.0.2 Release](https://github.com/wujiangbin0604-cmyk/bioproject/releases/tag/v3.0.2) 下载并完整解压：
 
-- [本地运行包](https://github.com/wujiangbin0604-cmyk/bioproject/releases/download/v3.0.1/GeneScope3-local-v3.0.1.zip) · [SHA-256](https://github.com/wujiangbin0604-cmyk/bioproject/releases/download/v3.0.1/GeneScope3-local-v3.0.1.zip.sha256)
-- [源码与服务器更新包](https://github.com/wujiangbin0604-cmyk/bioproject/releases/download/v3.0.1/GeneScope3_Agent_v3.0.1.zip) · [SHA-256](https://github.com/wujiangbin0604-cmyk/bioproject/releases/download/v3.0.1/GeneScope3_Agent_v3.0.1.zip.sha256)
+- [本地运行包](https://github.com/wujiangbin0604-cmyk/bioproject/releases/download/v3.0.2/GeneScope3-local-v3.0.2.zip) · [SHA-256](https://github.com/wujiangbin0604-cmyk/bioproject/releases/download/v3.0.2/GeneScope3-local-v3.0.2.zip.sha256)
+- [源码与服务器更新包](https://github.com/wujiangbin0604-cmyk/bioproject/releases/download/v3.0.2/GeneScope3_Agent_v3.0.2.zip) · [SHA-256](https://github.com/wujiangbin0604-cmyk/bioproject/releases/download/v3.0.2/GeneScope3_Agent_v3.0.2.zip.sha256)
 
 推荐 Python **3.14.0**，与原冻结模型运行环境一致；Agent 新实验支持 Python 3.12+。Windows 建议使用 `D:\GeneScope` 等较短的可写目录。
 
@@ -117,7 +119,9 @@ GENESCOPE_AGENT_API_KEY=YOUR_API_KEY
 - 五类真实场景：自主选择数据并分类、特征预算下比较方法、依据性能与稳定性调整、噪声和缺失扰动、引用实验生成报告。
 - DeepSeek 初次联调以 6 次工具调用完成 1 次真实分类实验、报告与工件导出；[调用记录](reports/agent3/deepseek-live.json)保存任务及实验 ID。
 - 规划优化后 **142 项后端回归通过**；原工作台 **26 项前端测试通过**，桌面与手机浏览器验收记录分别保存。
-- 课程论文已写入最新优化实验：**35 页、10 幅图、12 张表、20 条参考文献**，94 项核验通过，并完成逐页排版检查。[正文与证据](paper/public/README.md)
+- 课程论文已写入最新优化实验：**35 页、10 幅图、12 张表、20 条参考文献**，提交修订后 **100 项核验通过**，并完成逐页排版检查。[正文与证据](paper/public/README.md)
+
+2026年12月11日提交修订：**144项后端回归通过**，包含真实子进程训练、预测、重启与取消；PANCAN五份统计CSV共134行，已加入仓库及本地/服务器发布包。[本次回归](reports/agent3/submission-v3.0.2-tests.xml) · [统计来源与校验](paper/public/evidence/manifest.json)。
 
 工程测试、真实科研实验和历史结果按各自协议记录，见[验收汇总](docs/agent3/VALIDATION.md)。原 54 项多数据集对照保存在[历史评测](reports/agent3/benchmark/md-20261206-final/ANALYSIS.md)。
 
@@ -140,6 +144,7 @@ GENESCOPE_AGENT_API_KEY=YOUR_API_KEY
 npm --prefix frontend test
 npm --prefix frontend run build
 python -m pytest backend/tests/test_agent.py backend/tests/test_agent_search_policy.py backend/tests/test_agent_benchmark.py backend/tests/test_benchmark_resources.py backend/tests/test_platform2.py -q
+python scripts/verify_paper_submission.py
 ```
 
 平台采用单机科研工作区与单 API worker，公网服务通过 HTTPS 和认证网关部署。候选选择使用开发侧验证；最终评价在方案封存后执行。报告通过数据版本、配置、随机种子、实验 ID 和工件摘要追溯计算依据。
@@ -148,4 +153,4 @@ python -m pytest backend/tests/test_agent.py backend/tests/test_agent_search_pol
 
 原创代码采用 [MIT 许可](LICENSE)。数据集、预训练/冻结工件及第三方组件按[许可范围](docs/LICENSE_SCOPE.md)分别管理；原始表达数据通过官方来源导入。
 
-[3.0.1 版本说明](docs/RELEASE_v3.0.1.md) · [历史 v2.0.1](https://github.com/wujiangbin0604-cmyk/bioproject/releases/tag/v2.0.1)
+[3.0.2 版本说明](docs/RELEASE_v3.0.2.md) · [历史 v2.0.1](https://github.com/wujiangbin0604-cmyk/bioproject/releases/tag/v2.0.1)

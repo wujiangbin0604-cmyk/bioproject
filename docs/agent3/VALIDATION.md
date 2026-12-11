@@ -1,5 +1,13 @@
 # GeneScope 3.0 验收记录
 
+## 2026-12-11 3.0.2 论文提交与公开证据
+
+本机完整后端回归144项全部通过，涵盖真实子进程训练、SSE、注册模型预测、服务重启、取消及发布路径。前次受资源准入限制的两项训练用例本次在可用内存充足时执行通过。[JUnit记录](../../reports/agent3/submission-v3.0.2-tests.xml)。
+
+公开PANCAN五份汇总CSV共134行，导出前后逐单元格一致；[来源清单](../../paper/public/evidence/manifest.json)保存原始摘要、公开摘要、列名与行数。论文附录、平台静态正文及两个发布包均提供这些统计文件。三份历史运行记录通过Git属性保留原始字节，来源SHA-256在不同系统保持一致。
+
+论文维持35页、10图、12表、20条参考文献，100项文件与内容核验通过，Word导出PDF后逐页检查。[schema 2校验清单](../../paper/public/validation.json)分别记录公开工件和本地Word/PDF。根目录执行`python scripts/verify_paper_submission.py`可核验公开工件、来源、CSV结构和正文链接；作者本机加`--private-dir paper/genescope3_optimization_20261206`可同时核验课程提交文件。该命令加入Linux/Windows CI。
+
 ## 2026-12-07 3.0.1 Windows 字节一致性修订
 
 GitHub Windows流水线将冻结SQL按文本转换换行，旧策略摘要核对由此发现差异。为该文件固定原始字节后，使用`core.autocrlf=true`隔离检出，SHA-256保持`79a87a7f497104a085d2e889778fb0dcc82be38ff9e3fcdb8f7f4d147da7b6e3`。42项规划、参考策略、资源队列和本地运行回归通过，前端生产构建同步为3.0.1。

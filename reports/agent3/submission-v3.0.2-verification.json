@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "schema_version": 2,
+  "public_artifacts": 39,
+  "source_digests": 17,
+  "historical_csv_rows": {
+    "pancan/classification_cv_summary.csv": 38,
+    "pancan/feature_stability_summary.csv": 18,
+    "pancan/fusion_cv_summary.csv": 31,
+    "pancan/fusion_paired_summary.csv": 41,
+    "pancan/final_test_summary.csv": 6
+  },
+  "recorded_paper_checks": 100,
+  "private_artifacts_verified": 3,
+  "pages": 35,
+  "figures": 10,
+  "tables": 12,
+  "references": 20
+}

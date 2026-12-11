@@ -16,3 +16,7 @@
 /reports/agent3/benchmark/search-v2-20261206-final/** binary
 # The reference loader validates this migration as raw bytes on every OS.
 /backend/reference/agent_v1_001.sql binary
+# These published research records retain the bytes bound by the paper's hashes.
+/reports/agent3/acceptance.json binary
+/reports/agent3/deepseek-live.json binary
+/reports/agent3/summary.json binary

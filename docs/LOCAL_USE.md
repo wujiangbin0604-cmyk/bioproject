@@ -4,7 +4,7 @@
 
 ## 下载和第一次启动
 
-下载[v3.0.1 Release](https://github.com/wujiangbin0604-cmyk/bioproject/releases/tag/v3.0.1)中的`GeneScope3-local-v3.0.1.zip`，完整解压到可写目录；准备Python3.14.0与安装依赖所需网络，运行`python genescope.py setup`后再运行`python genescope.py`。Windows也可使用`start_agent.cmd`。成品包已含前端，源码开发可下载[main源码ZIP](https://github.com/wujiangbin0604-cmyk/bioproject/archive/refs/heads/main.zip)，并准备Node24进行首次构建。
+下载[v3.0.2 Release](https://github.com/wujiangbin0604-cmyk/bioproject/releases/tag/v3.0.2)中的`GeneScope3-local-v3.0.2.zip`，完整解压到可写目录；准备Python3.14.0与安装依赖所需网络，运行`python genescope.py setup`后再运行`python genescope.py`。Windows也可使用`start_agent.cmd`。成品包已含前端，源码开发可下载[main源码ZIP](https://github.com/wujiangbin0604-cmyk/bioproject/archive/refs/heads/main.zip)，并准备Node24进行首次构建。
 
 - Python：推荐**3.14.0**。原M1验证Python、numpy、scikit-learn和joblib精确版本；Python3.12+可运行工作台，但版本不符时M1会明确不可用。
 - 成品包：已有`frontend/dist`，运行不需要Node/npm。

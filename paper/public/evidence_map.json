@@ -36,7 +36,13 @@
     "reports/agent3/benchmark/search-v2-20261206-final/verification-independent.json": "3ad2560baca7b66bc8d842e41a504ab7b44d61a4987397d1cd1ceabe559e3041",
     "reports/agent3/benchmark/search-v2-20261206-final/search-seal.json": "5e9b801a6427483c3f41473de329f846506bb2fd1fe8dd55c9a9977cd11cb496",
     "reports/agent3/benchmark/search-v2-20261206-final/source-snapshot.zip": "89aaf9eccf78bcdd79a3429469511715342524c100897ea42ad66d4a5fb817bc",
-    "reports/agent3/search-optimization-tests.xml": "7bd4b1f632e7212342096d2ef520bba846b4430d5d677fee330d746fe5df6c9f"
+    "reports/agent3/search-optimization-tests.xml": "7bd4b1f632e7212342096d2ef520bba846b4430d5d677fee330d746fe5df6c9f",
+    "paper/public/evidence/pancan/classification_cv_summary.csv": "917d504efc0c01ed0f46a2b314722d087f44356dc7fa477c127e7683e798fe4a",
+    "paper/public/evidence/pancan/feature_stability_summary.csv": "9c2ebd27ee42702a20fdaa00e1418788fd30b86e3e7abcc7727e2173ce4f8837",
+    "paper/public/evidence/pancan/fusion_cv_summary.csv": "c1ca78c908ad27d95dc7f183bd1611aa3f7ecb481fb8115a8bcdd592a959dacd",
+    "paper/public/evidence/pancan/fusion_paired_summary.csv": "4c23152d833a7225a7127296cff78d3cf932c2eed544a2139be291e789ab202a",
+    "paper/public/evidence/pancan/final_test_summary.csv": "eff4aedad67fc2f95012edc1da96f7fc20aede11860303de16eb6de9a12040d3",
+    "paper/public/evidence/manifest.json": "f9eaad8dc5d234a67a69c572da76900d7d2c31b308e4be934e206c3358ab450b"
   },
   "method_records": [
     {
@@ -5551,5 +5557,8 @@
       }
     }
   ],
-  "dataset_reference_metadata": "Official Series Matrix !Series_title and !Series_status in datasets/<dataset>/raw/"
+  "dataset_reference_metadata": "Official Series Matrix !Series_title and !Series_status in datasets/<dataset>/raw/",
+  "submission_revision": "2026-12-11",
+  "historical_statistics_manifest": "paper/public/evidence/manifest.json",
+  "source_hash_policy": "SHA-256 of the published file bytes; frozen research records retain original line endings"
 }

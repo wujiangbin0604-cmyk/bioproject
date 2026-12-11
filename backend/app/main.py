@@ -56,7 +56,7 @@ def create_app(project_root: Path | str = PROJECT_ROOT,
     app = FastAPI(
         title="GeneScope API",
         description="Autonomous research planning, bounded real tool execution, persistent evidence, SSE progress and trusted model prediction.",
-        version="3.0.1",
+        version="3.0.2",
         lifespan=lifespan,
     )
     app.state.results = ResultsRepository(project_root)

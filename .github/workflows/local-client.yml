@@ -3,9 +3,9 @@ on:
   workflow_dispatch:
   push:
     branches: ['main']
-    paths: ['genescope.py', 'start_local.*', 'local_runtime/**', 'requirements-local.lock.txt', 'scripts/build_local_bundle.py', 'backend/**', 'frontend/**', '.github/workflows/local-client.yml', 'VERSION']
+    paths: ['genescope.py', 'start_local.*', 'local_runtime/**', 'requirements-local.lock.txt', 'scripts/build_local_bundle.py', 'scripts/verify_paper_submission.py', 'paper/public/**', '.gitattributes', 'backend/**', 'frontend/**', '.github/workflows/local-client.yml', 'VERSION']
   pull_request:
-    paths: ['genescope.py', 'start_local.*', 'local_runtime/**', 'requirements-local.lock.txt', 'scripts/build_local_bundle.py', 'backend/**', 'frontend/**', '.github/workflows/local-client.yml', 'VERSION']
+    paths: ['genescope.py', 'start_local.*', 'local_runtime/**', 'requirements-local.lock.txt', 'scripts/build_local_bundle.py', 'scripts/verify_paper_submission.py', 'paper/public/**', '.gitattributes', 'backend/**', 'frontend/**', '.github/workflows/local-client.yml', 'VERSION']
 permissions:
   contents: read
 jobs:
@@ -30,6 +30,9 @@ jobs:
         working-directory: frontend
       - run: npm run build
         working-directory: frontend
+      - run: python scripts/verify_paper_submission.py
+        env:
+          PYTHONUTF8: '1'
       - run: python -m pytest -q backend/tests/test_local_runtime.py backend/tests/test_frontend_update.py backend/tests/test_local_accounts.py backend/tests/test_accounts.py backend/tests/test_accounts_update.py backend/tests/test_robustness_api.py backend/tests/test_public_research.py backend/tests/test_setup_paths.py
         env:
           PYTHONUTF8: '1'

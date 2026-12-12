@@ -19,7 +19,7 @@ class OpenAICompatibleProvider:
         if self.thinking not in {'','enabled','disabled'}:
             raise ValueError('GENESCOPE_AGENT_THINKING 只支持 enabled/disabled 或留空')
         if not self.model:
-            raise ValueError('请设置 GENESCOPE_AGENT_MODEL；离线验收可显式使用 GENESCOPE_AGENT_PROVIDER=adaptive')
+            raise ValueError('请设置 GENESCOPE_AGENT_MODEL；反馈规则模式可使用 GENESCOPE_AGENT_PROVIDER=adaptive')
         if not self.base.startswith(('https://','http://127.0.0.1:','http://localhost:')):
             raise ValueError('模型地址需为 HTTPS 或本机 HTTP')
 

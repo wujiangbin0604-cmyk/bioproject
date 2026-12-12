@@ -14,7 +14,7 @@ LABELS = {"variance_svm": "高方差 + SVM", "anova_svm": "ANOVA + SVM", "anova_
 
 
 def markdown_table(frame):
-    """不用额外 tabulate 依赖，保存真正的 Markdown 表。"""
+    """不用额外 tabulate 依赖，保存 Markdown 表。"""
     def cell(v):
         return f"{v:.8f}" if isinstance(v, (float, np.floating)) else str(v)
     return "\n".join(["| " + " | ".join(map(str, frame.columns)) + " |",
@@ -126,7 +126,7 @@ def build_report(run, cfg):
             "",
             "分类：固定 5 折 × 20 轮重复分层交叉验证，seed=42，各配置完全相同的 100 个索引。每折训练 512、验证 128；选择器和 StandardScaler 都在 Pipeline 内重新拟合，C=1，无超参数搜索。LinearSVC dual='auto'。Logistic Regression 为 lbfgs 多分类、L2（sklearn 1.8 的 l1_ratio=0）、max_iter=50000、tol=1e-4。",
             "",
-            f"共记录 {len(folds)} 次分类拟合结果：新增 {summary['new_classification_fits']} 次，核验后复用 {summary['verified_reused_fits']} 次。另拟合 30 个仅用于系数排名的全特征 SVM。复用记录的时间是历史实测时间，与当前新增运行的速度不构成硬件受控比较。",
+            f"共记录 {len(folds)} 次分类拟合结果：新增 {summary['new_classification_fits']} 次，核验后复用 {summary['verified_reused_fits']} 次。另拟合 30 个仅用于系数排名的全特征 SVM。复用记录的时间是历史实测时间，各运行的硬件与负载条件可能不同，耗时按描述性结果报告。",
             "",
             "稳定性：另行生成 StratifiedShuffleSplit(n_splits=30,train_size=0.8,random_state=42)，每次 512 个开发样本且所有方法/K 共享。SVM 系数按当前子采样拟合的标准化全特征模型中，每个特征跨五类别系数的 L2 范数排序；每个子采样仅拟合一次并截取六个 K。它是模型驱动排名，没有相应 Top-K 重训后的分类成绩。",
             "",
@@ -141,7 +141,7 @@ def build_report(run, cfg):
              "", "Logistic Regression 与 ANOVA-SVM 仅更换分类器；二者的逐折差值和逐类别表现已保存，不能从很小的开发集均值差宣称某算法具有普遍优势。", "",
              f"预先冻结规则为 |全特征均值−当前均值|≤{delta:.3f}，分别在每种流程内选择预列候选的最小 K：", "",
              markdown_table(candidate_table.loc[candidate_table.is_minimal_candidate_within_prelisted_grid, ["method", "k", "validation_macro_f1_mean", "absolute_gap"]]), "",
-             "“趋于稳定”在此仅由上述实用容忍阈值作探索性描述，并非通过等效性检验证明。若 K=20 满足，只说明它是本次候选集合中的最小值，不能证明少于 20 个不行。未按单折最高分选型；完整候选和波动均保留。", "",
+             "“趋于稳定”在此仅由上述实用容忍阈值作探索性描述，并非通过等效性检验证明。若 K=20 满足，结论限定为本次候选集合中的最小值；K<20 的表现尚待评价。未按单折最高分选型；完整候选和波动均保留。", "",
              "## RQ2：30 次训练子采样下的特征选择稳定性", "", markdown_table(stab_table), ""]
     for k, group in stability.groupby("k"):
         rank = group.sort_values("jaccard_mean", ascending=False)

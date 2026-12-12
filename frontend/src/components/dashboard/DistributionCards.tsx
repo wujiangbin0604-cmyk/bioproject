@@ -26,7 +26,7 @@ export function DistributionCard({ dataset, loading, error }: { dataset?: Datase
     <ErrorState message={error} />
     {loading ? <LoadingSkeleton rows={4} /> : entries.length ? <div className="class-distribution-body"><div className="distribution-donut"><EChart option={option} style={{ height: 174 }} /><div className="donut-label"><strong>{formatCount(visibleTotal)}</strong><span>{visibleTotal === total ? '纳入样本' : '已选类别样本'}</span></div></div>
       <table className="class-count-table"><thead><tr><th>类别</th><th>样本</th><th>占比</th></tr></thead><tbody>{entries.map(([label, count]) => <tr key={label}><td><button className="class-legend-button" aria-label={`切换类别 ${label}`} aria-pressed={!hidden[keyFor(label)]} onClick={() => setHidden(previous => ({ ...previous, [keyFor(label)]: !previous[keyFor(label)] }))}><span className="class-dot" style={{ background: classColor(label, Object.keys(counts ?? {})) }} />{label}</button></td><td>{formatCount(count)}</td><td>{total ? (count / total * 100).toFixed(1) : '0.0'}%</td></tr>)}</tbody></table></div> : <EmptyState title="暂无类别统计" action={<Link to="/datasets">导入当前数据集</Link>} />}
-    <p className="dashboard-footnote">{dataset?.dataset_id === 'pancan' ? '固定开发集的真实类别统计' : '当前数据集纳入样本的实际类别统计'} · 点击类别切换显示</p>
+    <p className="dashboard-footnote">{dataset?.dataset_id === 'pancan' ? '固定开发集的类别统计' : '当前数据集的类别统计'} · 点击类别切换显示</p>
   </GlassCard>;
 }
 

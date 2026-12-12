@@ -4,9 +4,9 @@
 
 ## 完成一次研究
 
-1. 在数据集中心导入合法官方数据，核对来源、标签、患者组和验证协议。首次安装没有原始矩阵，Agent 不会模拟数据来填空。
+1. 在数据集中心导入合法官方数据，核对来源、标签、患者组和验证协议。首次安装需先导入原始矩阵；研究任务基于已导入的数据集执行。
 2. 回到 Agent 工作台，选择数据集或让 Agent 自主选择已就绪数据。展开“设置目标与预算”，填写性能、特征数、实验次数和时间；可补稳定性、冗余与扰动退化约束，选择方法和分类模型。
-3. 点击“开始研究”。中间展示真实计划和每次调整；右侧展示工具参数、执行状态、数据集、表达热图和证据。实验进度来自已完成验证折。
+3. 点击“开始研究”。中间展示实验计划和每次调整；右侧展示工具参数、执行状态、数据集、表达热图和证据。实验进度来自已完成验证折。
 4. 比较结果表和图表。点击实验引用查看原监控页面、指标与注册模型。`已完成` 是流程执行完毕；目标是否达到由单独目标检查给出，失败和预算耗尽也有报告。
 5. 预览并下载 Markdown 报告或工件 ZIP。核对 manifest 中的摘要，用数据版本、配置、随机种子与 split_indices 复核实验。
 6. 在底部追问，继承同一会话的项目、数据集、约束和历史。配置与版本相同的已完成实验可以复用；需要改变预算/数据集时使用“新建科研任务”。
@@ -35,6 +35,20 @@ Macro-F1 是各类 F1 的宏平均，不能替代类别错误检查。Jaccard �
 
 ## 教学对照
 
-保持数据版本、方法列表、特征上限、seed、folds 和预算一致，分别运行 fixed 与 adaptive。记录流程完成率、目标达成率、工具调用数、真实新实验数、总耗时、拟合预留数和相同配置重跑一致性。缓存复用和独立重跑要分开报告；单次工程演示不能证明某个 Agent 比所有固定流程更好。
+保持数据版本、方法列表、特征上限、seed、folds 和预算一致，分别运行 fixed 与 adaptive。记录流程完成率、目标达成率、工具调用数、真实新实验数、总耗时、拟合预留数和相同配置重跑一致性。缓存复用和独立重跑要分开报告；该演示按匹配任务描述策略表现，统计推断受样本规模限制。
 
-未配置模型时页面明确显示“自适应策略 · 无 LLM”。配置 OpenAI-compatible 服务后才有真实模型流式工具决策；先前离线验收后，已使用用户提供的 DeepSeek 配置完成真实大模型工具调用与科研任务；联调记录单独保存在 reports/agent3/deepseek-live.json。
+未配置模型时页面明确显示“自适应策略 · 无 LLM”。OpenAI-compatible 服务通过流式工具调用进行模型决策；自适应规则策略与 LLM 策略分别评价。DeepSeek 联调记录见 `reports/agent3/deepseek-live.json`。
+
+## 模型服务配置
+
+后端使用 OpenAI-compatible `/chat/completions`。配置模板见 [agent.env.example](../../config/agent.env.example)。在本机 `.env.agent.local` 设置：
+
+```dotenv
+GENESCOPE_AGENT_PROVIDER=openai
+GENESCOPE_AGENT_BASE_URL=https://api.deepseek.com
+GENESCOPE_AGENT_MODEL=deepseek-flash
+GENESCOPE_AGENT_THINKING=disabled
+GENESCOPE_AGENT_API_KEY=YOUR_API_KEY
+```
+
+其他兼容服务通过地址和模型名切换。密钥保存于本机环境或私有配置文件；Git 与发布打包器排除该文件。环境变量优先。`GENESCOPE_AGENT_PROVIDER=adaptive` 使用反馈规则策略。部署参数见[部署指南](DEPLOYMENT.md)。

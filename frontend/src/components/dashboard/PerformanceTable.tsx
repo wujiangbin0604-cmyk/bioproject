@@ -31,7 +31,7 @@ export function PerformanceTable({ rows, loading, error, datasetId }: { rows: Ov
       const row = recent[index];
       return <tr key={algorithm}><th scope="row"><span className="model-name"><i style={{ background: chartColors[index] }} />{names[algorithm]}</span>{row ? <Tooltip content={`${names[row.config.selection]} / K=${row.config.selection === 'none' ? '全部' : row.config.k} / ${row.config.folds}折 × ${row.config.repeats}轮`}><Link to={`/monitor/${row.task}`}>实验 {row.task?.slice(0, 6)} <Icon name="chevron" size={10} /></Link></Tooltip> : <small>尚无已完成结果</small>}</th><MetricCell value={row?.metrics.accuracy?.mean} /><MetricCell value={macroClassMetric(row, 'precision')} /><MetricCell value={macroClassMetric(row, 'recall')} /><MetricCell value={row?.metrics.macro_f1?.mean} highlight /></tr>;
     })}</tbody></table></div>}
-    {!loading && !error && !available.length && <div className="performance-empty"><span>运行真实实验后，此处自动更新指标。</span><Link to={`/lab?dataset=${datasetId}`}><Button type="primary" size="mini">创建实验</Button></Link></div>}
+    {!loading && !error && !available.length && <div className="performance-empty"><span>完成实验后，此处自动更新指标。</span><Link to={`/lab?dataset=${datasetId}`}><Button type="primary" size="mini">创建实验</Button></Link></div>}
     <p className="dashboard-footnote">Accuracy / Macro-F1 为 CV 折均值；Precision / Recall 为 OOF 逐类宏平均。各模型取最近记录，配置可悬停查看。</p>
   </GlassCard>;
 }

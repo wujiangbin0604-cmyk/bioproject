@@ -4,13 +4,15 @@
 
 自然语言目标 → 任务理解 → 结构化计划 → 工具调用 → 开发侧实验 → 结果评价 → 动态调整 → 报告与工件。
 
-当前版本 **3.0.2**。默认首页为浅色三栏 Agent 工作台，数据集中心、实验工作台、模型预测、研究档案、用户账户和基因猎手继续提供独立入口。
+已发布版本为 **3.0.2**。当前源码中的 Agent 工作台新增自动旋转的 DNA 首页、研究阶段导航、按模型更新的验证曲线和可追溯报告。数据集中心、实验工作台、模型预测、研究档案、用户账户和基因猎手继续提供独立入口。下方历史发布包不含本次界面更新。
 
 3.0.2补齐课程论文公开统计、文件范围明确的SHA-256校验及发布包科研证据。论文附录指向可取得的统计CSV，两个ZIP均支持运行`python scripts/verify_paper_submission.py`核验论文来源与工件。
 
 [下载 3.0 正式版](https://github.com/wujiangbin0604-cmyk/bioproject/releases/tag/v3.0.2) · [版本说明](docs/RELEASE_v3.0.2.md) · [使用指南](docs/agent3/USER_GUIDE.md) · [课程论文](paper/public/README.md) · [实际演示录屏](reports/agent3/GeneScope3_demo.webm)
 
-![GeneScope 3.0 科研 Agent 工作台](docs/screenshots/genescope3-workbench.png)
+![GeneScope 科研 Agent 工作台](docs/screenshots/genescope3-agent-home-rotating.png)
+
+[前端回归方案](docs/agent3/UI_REGRESSION.md) · [3.0.2 发布版首页](docs/screenshots/genescope3-workbench.png)
 
 ## 3.0 可以做什么
 

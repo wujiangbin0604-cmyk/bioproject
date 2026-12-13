@@ -49,3 +49,5 @@ export const toolLabels: Record<string, string> = {
 };
 export const getTask = async (id: string) => (await api.get<ResearchTask>(`/api/v1/agent/tasks/${id}`)).data;
 export const artifactUrl = (id: string, path: string) => `/api/v1/agent/tasks/${id}/artifacts?path=${encodeURIComponent(path)}`;
+
+export const methodNames: Record<string, string> = { anova: 'ANOVA', variance: 'Variance', coefficient: 'SVM 系数', srg: 'SRG 原版', srg_v2: 'SRG 修订版', mrmr: 'mRMR MID' };

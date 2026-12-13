@@ -33,7 +33,7 @@ def main():
         page.goto('http://127.0.0.1:8793'); page.wait_for_load_state('networkidle')
         print('Rendered headings:',page.locator('h1,h2').all_text_contents(),flush=True)
         page.screenshot(path=str(OUT/'genescope3-workbench.png'),full_page=True)
-        assert page.get_by_role('heading',name='从问题出发，让实验回答。').is_visible()
+        assert page.get_by_role('heading',name='今天想研究什么？').is_visible()
         assert page.get_by_role('link',name='基因猎手',exact=True).is_visible()
         page.get_by_role('button',name='设置目标与预算',exact=True).click()
         page.get_by_label('最多特征数',exact=True).fill('20')

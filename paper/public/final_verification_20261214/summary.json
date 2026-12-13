@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-14",
+  "scope": "Read-only independent numerical review; no training, hyperparameter search, seed changes or paid model calls. Full private-format submission and detailed local audit remain local.",
+  "pancan": {
+    "prediction_events": 243200,
+    "folds": 1900,
+    "configurations": 19,
+    "anova50_fold_mean": 0.9988753243293641,
+    "anova50_oof_round_mean": 0.9988907035312637
+  },
+  "benchmark": {
+    "arms": {
+      "fixed": {
+        "tasks": 18,
+        "completed": 18,
+        "targets": 10,
+        "experiments": 54,
+        "mean_seconds": 19.452536861113103,
+        "tokens": 0,
+        "requests": 0,
+        "premature": 0,
+        "tool_calls": 216
+      },
+      "adaptive": {
+        "tasks": 18,
+        "completed": 18,
+        "targets": 10,
+        "experiments": 54,
+        "mean_seconds": 15.989003805558443,
+        "tokens": 0,
+        "requests": 0,
+        "premature": 0,
+        "tool_calls": 216
+      },
+      "llm_reference": {
+        "tasks": 18,
+        "completed": 18,
+        "targets": 7,
+        "experiments": 36,
+        "mean_seconds": 34.09365658889227,
+        "tokens": 846919,
+        "requests": 137,
+        "premature": 6,
+        "tool_calls": 119
+      },
+      "llm": {
+        "tasks": 18,
+        "completed": 18,
+        "targets": 8,
+        "experiments": 54,
+        "mean_seconds": 38.38801787777306,
+        "tokens": 546343,
+        "requests": 144,
+        "premature": 0,
+        "tool_calls": 126
+      }
+    },
+    "independent_experiments": 198,
+    "replays_historically_exact": 36,
+    "equal_weight_delta": 0.002596783503948769,
+    "token_reduction_pct": 35.490525067922675,
+    "mean_active_seconds_delta": 4.294361288880786
+  },
+  "verification_levels": {
+    "A": "Saved predictions / selected sets / frozen-model inference recalculation",
+    "B": "Saved fold, task and request record reaggregation",
+    "C": "Historical artifact and signature inspection; not newly executed"
+  },
+  "checks": {
+    "numeric_and_integrity": 15331,
+    "numeric_failures": 0,
+    "method_and_public_content": 294,
+    "method_failures": 0,
+    "private_format_and_links": 354,
+    "private_format_failures": 0,
+    "current_smoke_tests": 23,
+    "unchanged_frozen_files": 22969
+  },
+  "private_format_summary": {
+    "pages": 35,
+    "main_pages": 30,
+    "body_cjk": 10585,
+    "abstract_cjk": 510,
+    "english_abstract_words": 338,
+    "figures": 10,
+    "tables": 12,
+    "references": 20
+  },
+  "required_experiment_reruns": []
+}

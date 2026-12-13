@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-14",
+  "scope": "Anonymous textual derivative and aggregate-only evidence; personal cover, private Word/PDF and source matrices excluded",
+  "private_format_sources": {
+    "docx_sha256": "cd3f4b6eb6329548ec07bdf49828456535588e1fd712198a516e80b681dcc3e6",
+    "pdf_sha256": "71d605637c4716530f41fa3dd30e6401cfba9283de87683031d2d4ca4a084b7c"
+  },
+  "frozen_public_base": {
+    "path": "paper/public/manuscript.md",
+    "sha256": "54ee7590cacb965e5bd76337bdacd8eb9cef3be5606d7c59b13b998160662c2f"
+  },
+  "authority_evidence_map": {
+    "path": "paper/public/evidence_map.json",
+    "sha256": "dfccb69d1618a861b348c39a89f448d6ea525d921512f76e067e35bd211095f1"
+  },
+  "exhibit_mapping": {
+    "figure_label_map": {
+      "1": "4-1",
+      "2": "4-2",
+      "3": "4-3",
+      "4": "4-4",
+      "5": "4-5",
+      "6": "4-6",
+      "7": "4-7",
+      "8": "4-8",
+      "9": "5-1",
+      "10": "5-2"
+    },
+    "table_label_map": {
+      "1": "2-1",
+      "2": "4-1",
+      "3": "4-2",
+      "4": "4-3",
+      "5": "4-4",
+      "6": "4-5",
+      "7": "4-6",
+      "8": "4-7",
+      "9": "4-8",
+      "10": "4-9",
+      "11": "5-1",
+      "A1": "附1-1"
+    }
+  },
+  "files": [
+    {
+      "path": "agent_methods_reaggregated.csv",
+      "bytes": 1103,
+      "sha256": "50c58639f35f1006ec8412f1db49a15f52dbf742453aefdf2851231bf69fa271"
+    },
+    {
+      "path": "benchmark_18_pairs_recomputed.csv",
+      "bytes": 582,
+      "sha256": "c15c91b0fb7d48fe51dd0854d1d8900fa2ad2b7e3fb2a20ef1222b74b2cbcdb8"
+    },
+    {
+      "path": "benchmark_outer_recomputed.csv",
+      "bytes": 7332,
+      "sha256": "505efb76d0e19d15ec8be88ea9006e6c4e14b23aaaba55c8d4886cf0563690b0"
+    },
+    {
+      "path": "fusion_pairs_recomputed.csv",
+      "bytes": 2019,
+      "sha256": "41a5c0f993bd373e3ae4942bdda820b291355df35fa3555c2a3ee3d58a40435d"
+    },
+    {
+      "path": "fusion_recomputed.csv",
+      "bytes": 1274,
+      "sha256": "e63df97af923cf3e0a8b92a56b17397bcc461b4bc38457b7d26c4d3e3171110a"
+    },
+    {
+      "path": "holdout_six_recomputed.csv",
+      "bytes": 330,
+      "sha256": "abd7a7aece86443fb3daaa226d62682569b1cc46e3b15f4c7c197fffc1293aa8"
+    },
+    {
+      "path": "manuscript.md",
+      "bytes": 57790,
+      "sha256": "f33148ed182b03b7e598c836b6b7534af7b8794bc036921975c0a5762b8e6fb3"
+    },
+    {
+      "path": "perturbation_reaggregated.csv",
+      "bytes": 1190,
+      "sha256": "abb817b4c3b446e0a4a969d14403586d886ea7e0db15025a0879f6ea419d0ca8"
+    },
+    {
+      "path": "recompute_public.py",
+      "bytes": 1829,
+      "sha256": "36bb70d9f6c752d0490a5e329d279a0335784818f5571fdc8fcce9d3754fe8fe"
+    },
+    {
+      "path": "stability_recomputed.csv",
+      "bytes": 1046,
+      "sha256": "2989f29e9a13cf6d2f8d74db1843a88983bba43f9747d4ab6e5d0a2d52cd8f3d"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 2523,
+      "sha256": "35c7c12b134af5f08dfa35eafb2fe18c67cd988e3015f30fc610b627db232016"
+    },
+    {
+      "path": "verification_report.md",
+      "bytes": 5117,
+      "sha256": "8827dd0c7f5924c9c8b5972acfc049ec47e5154fe724caadacaf2c7c04f60bf8"
+    }
+  ]
+}

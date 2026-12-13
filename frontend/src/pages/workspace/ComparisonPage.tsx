@@ -40,7 +40,7 @@ export default function ComparisonPage() {
     })) }],
   }), [rows, metric, current]);
 
-  return <div className="workspace-page"><PageTitle icon="compare" title="模型对比" description="在明确的数据集、任务与评价协议下比较真实模型表现。" />
+  return <div className="workspace-page"><PageTitle icon="compare" title="模型对比" description="在明确的数据集、任务与评价协议下比较模型表现。" />
     <GlassCard><div className="comparison-selector"><span><Icon name="flask" size={18} /> 选择实验</span><Select mode="multiple" aria-label="选择对比实验" placeholder="选择已完成的实验，最多12个" maxTagCount={3} value={selected} onChange={v => { const ids = v.slice(0, 12); setSelected(ids); setParams(ids.length ? { ids: ids.join(',') } : {}); }} options={(tasks.data?.items ?? []).map(t => ({ value: t.task_id, label: `${t.dataset_id} / ${names[t.experiment_config.selection]} K=${t.experiment_config.k} / ${t.task_id.slice(0, 8)}` }))} /></div></GlassCard><ErrorState message={comparisons.error || tasks.error} />
     {comparisons.loading ? <LoadingSkeleton rows={7} /> : !rows.length ? <EmptyState title="选择实验，开始模型对比" description="可同时比较不同算法、特征方案和数据集，评价范围会分别标明" /> : <><GlassCard title={<><Icon name="compare" /> CV 指标对比</>}><Tabs type="rounded" size="small" activeTab={metric} onChange={setMetric}>{[['macro_f1', 'Macro-F1'], ['balanced_accuracy', 'Balanced Accuracy'], ['accuracy', 'Accuracy'], ['features', '特征数量'], ['time', 'CV耗时']].map(([key, title]) => <Tabs.TabPane key={key} title={title} />)}</Tabs><p className="small-note" aria-live="polite">
         {metric==='time' || metric==='features' ? '从低到高' : '从高到低'}排列。点击柱形查看对应模型的混淆矩阵与各类别 F1。

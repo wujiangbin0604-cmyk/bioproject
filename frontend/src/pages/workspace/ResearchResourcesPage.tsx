@@ -15,8 +15,8 @@ export function GalleryPage() {
   const { datasetId, datasets } = useWorkspace();
   const current = datasets.data?.items.find(item => item.dataset_id === datasetId);
   const summary = useLiveResource<Dataset>(current?.status === 'ready' ? `/api/v1/datasets/${datasetId}/summary` : null);
-  return <div className="workspace-page"><PageTitle icon="grid" title="科研可视化图库" description={`探索 ${datasetId.toUpperCase()} 的真实表达模式与类别分布，可通过顶部切换数据集。`} />
-    <ErrorState message={datasets.error || summary.error} /><div className="gallery-grid"><GlassCard title={<><Icon name="features" /> 基因表达热图</>} subtitle="真实表达矩阵 · 支持视图切换与图表导出">{summary.loading ? <LoadingSkeleton rows={7} /> : <HeatmapExplorer key={datasetId} data={summary.data?.heatmap} />}</GlassCard><DistributionCard dataset={current} loading={datasets.loading} /></div>
+  return <div className="workspace-page"><PageTitle icon="grid" title="科研可视化图库" description={`探索 ${datasetId.toUpperCase()} 的表达模式与类别分布，可通过顶部切换数据集。`} />
+    <ErrorState message={datasets.error || summary.error} /><div className="gallery-grid"><GlassCard title={<><Icon name="features" /> 基因表达热图</>} subtitle="表达矩阵 · 支持视图切换与图表导出">{summary.loading ? <LoadingSkeleton rows={7} /> : <HeatmapExplorer key={datasetId} data={summary.data?.heatmap} />}</GlassCard><DistributionCard dataset={current} loading={datasets.loading} /></div>
     <div className="research-resource-links"><Link to={`/features?dataset=${datasetId}`}><Icon name="features" /> 特征排名与稳定性分析 <Icon name="arrow" size={15} /></Link><Link to="/comparison"><Icon name="compare" /> 模型性能与混淆矩阵 <Icon name="arrow" size={15} /></Link></div>
   </div>;
 }

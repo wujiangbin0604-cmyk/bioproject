@@ -165,7 +165,7 @@ export function LabPage() {
         <p className="lab-help">恰好1行，完整20,531个唯一 gene_* 列，可含 sample_id；按名称恢复列顺序。输入采用与模型训练一致的表达处理尺度。</p>
         {results.length > 0 && <><div className="lab-result-label"><Tag color="green">现场冻结模型推理输出</Tag><span>耗时包含模型缓存读取、加载及 predict。</span></div><Table rowKey="model_id" pagination={false} data={results} scroll={{ x: 760 }} columns={[
           { title: '模型', dataIndex: 'model_id' }, { title: '运行状态', dataIndex: 'status', render: value => value === 'success' ? '成功' : '不可用' },
-          { title: '真实模型预测类别', dataIndex: 'predicted_class', render: value => value ?? '—' },
+          { title: '模型预测类别', dataIndex: 'predicted_class', render: value => value ?? '—' },
           { title: '推理耗时 ms', dataIndex: 'inference_ms', render: value => number(value, 2) },
           { title: '独立基因数', dataIndex: 'unique_gene_count' }, { title: '模型版本', dataIndex: 'model_version' }, { title: '诊断', dataIndex: 'error' },
         ]} /></>}
@@ -181,7 +181,7 @@ export function LabPage() {
           <label>参数 C<select aria-label="实验参数C" disabled={active || busy} value={configuration.c} onChange={event => setConfiguration({ ...configuration, c: Number(event.target.value) })}>{[.1,1,10].map(c => <option key={c} value={c}>{c}</option>)}</select></label>
           <label>交叉验证<select aria-label="实验交叉验证" disabled={active || busy} value={configuration.cv_mode} onChange={event => setConfiguration({ ...configuration, cv_mode: event.target.value as LabConfiguration['cv_mode'] })}><option value="standard">分层5折</option><option value="repeated">重复5折 × 20轮</option></select></label>
         </div>
-        <div className="prediction-actions"><Button type="primary" onClick={start} loading={busy && !active} disabled={loading || !capability?.available || active || busy}>提交真实交叉验证任务</Button><span>固定随机种子42；完整Pipeline在每个训练折重新拟合。</span></div>
+        <div className="prediction-actions"><Button type="primary" onClick={start} loading={busy && !active} disabled={loading || !capability?.available || active || busy}>提交交叉验证任务</Button><span>固定随机种子42；完整Pipeline在每个训练折重新拟合。</span></div>
         <p className="lab-help">资源上限：同时1个训练任务、数值线程1、{capability?.limits.memory_limit_mb ?? '—'} MiB 内存、{capability?.limits.timeout_seconds ?? '—'}秒。</p>
       </Card>
       {task && <Card className="panel-card" bordered={false} title={<div className="lab-task-heading"><span>现场开发集交叉验证 <Tag color={task.status === 'completed' ? 'green' : task.status === 'failed' ? 'red' : 'orange'}>{STATUS[task.status] ?? task.status}</Tag></span><span className="lab-stream">{streamStatus}</span></div>}>
@@ -198,7 +198,7 @@ export function LabPage() {
             { title: '训练 Macro-F1', dataIndex: 'train_macro_f1', render: value => number(value) },
             { title: '训练−验证', dataIndex: 'macro_f1_gap', render: value => number(value) },
             { title: '拟合耗时 s', dataIndex: 'fit_seconds', render: value => number(value, 2) },
-          ]} /></> : <div className="remote-state">完成首个验证折后绘制真实指标曲线。</div>}
+          ]} /></> : <div className="remote-state">完成首个验证折后绘制指标曲线。</div>}
         {task.summary && <div className="notice-callout">验证折 Macro-F1均值 {number(task.summary.fold.validation_macro_f1.mean, 6)}；样本标准差 {number(task.summary.fold.validation_macro_f1.sample_std, 6)}。</div>}
       </Card>}
       <Card className="panel-card" bordered={false} title="现场实验运行记录" extra={<Button size="small" onClick={() => void refreshHistory().catch(reason => setError(getErrorMessage(reason)))}>刷新记录</Button>}>

@@ -26,7 +26,7 @@ GitHub Windows流水线将冻结SQL按文本转换换行，旧策略摘要核对
 
 新旧 DeepSeek 的全部开发目标达成数为 7/18 → 8/18，带剩余预算结束且目标待完成的任务数为 6 → 0，发现少于 20 特征的合格候选任务数为 0 → 3。保留 F1 配对胜/平/负为 4/10/4，等权队列平均差值 +0.00260。模型 token 用量减少 35.49%，平均活动时间由 34.09 秒变为 38.39 秒。
 
-搜索产生 198 次实验，最终配置另行重算 36 次。资源中断记录单独保留；用户释放内存后继续，同一资源队列用于全部策略。142 项后端回归通过，覆盖原工作流及新增规划、资源排队、取消和参考版本隔离。
+搜索产生 198 次实验，最终配置另行重算 36 次。资源中断记录单独保留；可用内存满足准入条件后继续，同一资源队列用于全部策略。142 项后端回归通过，覆盖原工作流及新增规划、资源排队、取消和参考版本隔离。
 
 [优化验收报告](../../reports/agent3/benchmark/search-v2-20261206-final/UPGRADE.md) · [执行指南](SEARCH_OPTIMIZATION.md) · [回归记录](../../reports/agent3/search-optimization-tests.xml)
 
@@ -44,7 +44,7 @@ GSE4290、GSE44076、GSE45827，3 个种子、2 档实验预算、3 种策略，
 
 后端 117 项回归通过，前端 26 项测试通过，TypeScript 与 Vite 生产构建通过。覆盖 Agent、原实验引擎、API、账户、旧实验室、历史研究与本地运行。JUnit 见 reports/agent3/backend-tests.xml。
 
-模型 SSE 函数参数契约通过本机 HTTP 测试。按用户选择，本次实际科研验收使用明确标注的 adaptive-policy (无LLM)，供应商模型联调待后续配置；没有把离线策略运行冒称为 LLM 效果。
+模型 SSE 函数参数契约通过本机 HTTP 测试。初始任务使用 adaptive-policy (无LLM)；供应商模型联调另见下文 DeepSeek 记录。自适应规则策略与 LLM 策略分别评价。
 
 ## 真实场景与对照
 
@@ -74,7 +74,7 @@ GSE4290、GSE44076、GSE45827，3 个种子、2 档实验预算、3 种策略，
 |srg_v2|20|0.942810|0.398042|0.564343|
 |mrmr|20|0.904772|0.165266|0.573845|
 
-相同配置的缓存重放保持实验 ID 与指标一致；独立项目重新执行也得到相同指标与划分摘要。该工程验收只有一对匹配 fixed/adaptive 任务，不是对 Agent 优越性的统计检验。
+相同配置的缓存重放保持实验 ID 与指标一致；独立项目重新执行也得到相同指标与划分摘要。该验证包含一对匹配 fixed/adaptive 任务，按描述性比较报告，样本规模限制统计推断。
 
 ```json
 {
@@ -104,4 +104,4 @@ GSE4290、GSE44076、GSE45827，3 个种子、2 档实验预算、3 种策略，
 
 ## DeepSeek 后续真实联调
 
-2026-12-05，用户提供官方服务配置后完成真实 `deepseek-flash` 测试。鉴权返回 HTTP 200；流式函数调用正确；任务 `c831223ba320403e9380ddf52fd97482` 经 6 次工具调用完成 1 次新实验，达到目标并生成报告和工件。科学指标来自实际 GSE45827 3 折验证。记录见 `reports/agent3/deepseek-connection.json`、`deepseek-live.json` 与 `deepseek-live-report.md`。私有密钥未写入这些记录。配置加载及本地启动回归见 `reports/agent3/deepseek-tests.xml`。
+2026-12-05，使用官方服务完成 `deepseek-flash` 测试。鉴权返回 HTTP 200；流式函数调用正确；任务 `c831223ba320403e9380ddf52fd97482` 经 6 次工具调用完成 1 次新实验，达到目标并生成报告和工件。科学指标来自实际 GSE45827 3 折验证。记录见 `reports/agent3/deepseek-connection.json`、`deepseek-live.json` 与 `deepseek-live-report.md`。私有密钥未写入这些记录。配置加载及本地启动回归见 `reports/agent3/deepseek-tests.xml`。

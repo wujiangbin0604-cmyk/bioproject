@@ -44,7 +44,7 @@ flowchart TD
 ## 生命周期
 
 `queued → running → completed / failed / budget_exhausted`。
-运行中可 `pause_requested → paused → queued`，或 `cancel_requested → cancelled`。暂停/取消会停止当前任务拥有的计算子进程，保留已完成实验和折工件。已完成实验可在恢复后复用；被终止的单次拟合没有模型级检查点，不承诺从某个优化迭代继续。未完成的配置仍可由模型重新提交，消耗新实验预算。离线策略不会无限重试同一失败配置。
+运行中可 `pause_requested → paused → queued`，或 `cancel_requested → cancelled`。暂停/取消会停止当前任务拥有的计算子进程，保留已完成实验和折工件。已完成实验可在恢复后复用；被终止的单次拟合没有模型级检查点，恢复从新拟合开始。未完成的配置仍可由模型重新提交，消耗新实验预算。离线策略不会无限重试同一失败配置。
 
 进程重启把未终结任务标记为暂停，不自动发起训练或模型请求。恢复时核对已有子实验状态。必须采用单 API worker 部署；同一项目的手动实验、Agent 实验和扰动共享现有 OS 计算锁。
 
@@ -80,6 +80,6 @@ SQLite schema v1 位于 `research_memory/research.sqlite3`，包含 sessions、m
 
 沿用原本机研究工具的信任边界：写 API 只接受回环客户端和明确来源。账户功能继续可用；科研任务按本机项目/会话分组，尚未实现账户级多租户隔离。公网部署需保留网关认证和来源限制，不可把本机写权限直接放开。
 
-2026-12-05 交付范围经用户确认：代码、离线真实实验验收和模型接口契约测试；实际供应商 LLM 联调在之后配置服务时进行。
+2026-12-05 初始验证包含反馈规则任务和模型接口契约测试，详细记录见 [VALIDATION.md](VALIDATION.md)。
 
-后续联调：2026-12-05 用户提供 DeepSeek 测试凭据后，`deepseek-flash` 真实流式工具调用、一次真实开发集分类实验和报告工件导出均通过。原离线记录仍保留其无 LLM 标签，新增记录见 `reports/agent3/deepseek-live.json`。
+DeepSeek 联调使用 `deepseek-flash`，包含流式工具调用、开发集分类实验和报告导出，记录见 `reports/agent3/deepseek-live.json`。规则模式与模型模式按各自提供商标签记录。

@@ -1,18 +1,18 @@
 # 现有项目审查与工具映射
 
-本地仓库远端为 `https://github.com/wujiangbin0604-cmyk/bioproject.git`，在原 main 基础上建立 `feature/genescope-agent`。开始时存在未跟踪的研究资料、论文、脚本和截图，未删除或纳入本轮源码交付；接入的离线选择器单独复制进 Agent 模块，避免依赖未跟踪目录。
+仓库为 `https://github.com/wujiangbin0604-cmyk/bioproject.git`。Agent 的选择器实现位于独立模块，运行依赖均来自跟踪源码。
 
 审查覆盖 README、API_GUIDE、DATASET_GUIDE、main.py、platform2、services、lab_routes、lab_worker、robustness_routes、frontend/src 路由/布局/API/图表、registry.json、根科研脚本和 stable_robust_fs 的原版/修订版方法。机器可读源码清单和符号摘要见 `inventory.json`。
 
-## 真实能力
+## 系统能力
 
 四个官方适配任务为 PANCAN、GSE4290、GSE44076、GSE45827。本机已有导入缓存，缓存版本、来源、矩阵和样本摘要由 data.py 保存。PANCAN 的适配入口校验固定开发指纹并排除 161 例保留样本；GEO Series Matrix 解析官方元数据、平台和标签。GSE44076 必须有患者组，不能按组织样本随机混折。
 
 platform2/engine.py 提供 LinearSVC、Logistic Regression、Random Forest、RBF SVM，原选择方法为全特征/ANOVA/Variance/线性系数；每折重新拟合 Pipeline，记录 CV 指标、模型、选择频率和 Jaccard。原 API 的实验参数、验证错误和 SSE 快照仍兼容。
 
-Jobs 复用 LabJobs 的文件锁、进程树停止、内存/时间监督，原状态包括 queued、preparing、running、completed、failed、cancel_requested、cancelled。`experiment_runs/{id}` 保存 state、results、folds、划分、事件、worker 日志和资源用量，`model_registry/{id}` 保存可信 pipeline 与摘要元数据。本轮额外保存每折选择名单与训练侧相关冗余。
+Jobs 复用 LabJobs 的文件锁、进程树停止、内存/时间监督，原状态包括 queued、preparing、running、completed、failed、cancel_requested、cancelled。`experiment_runs/{id}` 保存 state、results、folds、划分、事件、worker 日志和资源用量，`model_registry/{id}` 保存可信 pipeline 与摘要元数据。实验同时保存每折选择名单与训练侧相关冗余。
 
-services/results.py 与 robustness_routes.py 读取已完成历史工件。它们不能代表新实验执行器；本轮没有把历史数值当作实时计算。冻结模型继续使用原可信注册和版本合同。
+services/results.py 与 robustness_routes.py 读取已完成历史工件。新实验由 Jobs 与训练管线执行，历史工件由只读服务提供。冻结模型继续使用原可信注册和版本合同。
 
 ## 工具映射
 
@@ -39,8 +39,8 @@ services/results.py 与 robustness_routes.py 读取已完成历史工件。它�
 
 ## 离线方法接入依据
 
-`stable_robust_fs/src/selector.py` 的原 SRG 使用 Top-M 候选内的 Top-M 频率，保留为 `srg`，不掩盖稳定性项饱和的局限。`revision_v2/src/methods.py` 的 RevisedSRGSelector 将频率改为训练重采样 Top-K，接入为 `srg_v2`。
+`stable_robust_fs/src/selector.py` 的原 SRG 使用 Top-M 候选内的 Top-M 频率，保留为 `srg`，其稳定性项存在饱和现象。`revision_v2/src/methods.py` 的 RevisedSRGSelector 将频率改为训练重采样 Top-K，接入为 `srg_v2`。
 
-同文件的 discretize、empirical_mi、mi_statistics 和 mrmr_greedy 形成明确的三状态经验互信息 MID mRMR，候选由训练侧 ANOVA 限至至多 300（K 更大时扩至 K，最多 500）。原研究 B4 是 MI 相关性减 Pearson 冗余，不能冒称经典 mRMR。
+同文件的 discretize、empirical_mi、mi_statistics 和 mrmr_greedy 形成明确的三状态经验互信息 MID mRMR，候选由训练侧 ANOVA 限至至多 300（K 更大时扩至 K，最多 500）。原研究 B4 是 MI 相关性减 Pearson 冗余，与经典 mRMR 的目标定义不同。
 
 离线 run.py 的噪声与整列缺失实验被审查后接入验证侧分析，保留训练标准差与中位数规则、固定 seed 和相同划分；本版未接入离线重要特征定向缺失、分布漂移及所有论文消融。根目录 baseline/cross_validation/feature_selection/variance_topk/stability/ablation/fusion/voting/arbitration/final_holdout 等脚本继续作为既有研究与复现入口，不允许 Agent 调用 final_holdout 来搜索策略。

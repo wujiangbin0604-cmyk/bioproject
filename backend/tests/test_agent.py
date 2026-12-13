@@ -71,6 +71,9 @@ def test_end_to_end_adaptation_reports_cache_and_artifact_integrity(tmp_path,mon
         assert s['evaluation']['target_met']
         report=client.get(f'/api/v1/agent/tasks/{key}/report')
         assert report.status_code==200 and key in report.text and s['experiments'][0]['experiment_id'] in report.text
+        for section in ('Research Objective', 'Data and Methods', 'Experimental Configuration', 'Results', 'Discussion', 'Limitations', 'Conclusion', 'Reproducibility'):
+            assert f'## {section}' in report.text
+        assert 'SHA-256' in report.text
         for e in s['evidence']:
             assert digest(tmp_path/e['path'])==e['sha256']
         with client.stream('GET',f'/api/v1/agent/tasks/{key}/events') as stream:

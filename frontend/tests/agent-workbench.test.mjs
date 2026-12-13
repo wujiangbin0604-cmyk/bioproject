@@ -2,6 +2,18 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { helixAngle } from '../src/agent/motion.ts';
 import { goalPreview } from '../src/agent/goalPreview.ts';
+import { splitReportSections } from '../src/agent/reportSections.ts';
+
+test('report sections include evidence headings in both report formats', () => {
+  for (const report of [
+    '# Report\n## 实验结果\n|实验 ID|\n## 证据引用\n|工件|SHA-256|',
+    '# Report\n## Results\n|实验 ID|\n## Reproducibility\n### 证据引用\n|工件|SHA-256|',
+  ]) {
+    const sections = splitReportSections(report);
+    assert.ok(sections.some(s => s.startsWith('证据引用\n|工件|SHA-256|')));
+    assert.ok(sections.some(s => /^(实验结果|Results)\n/.test(s)));
+  }
+});
 import { foldSeries, stageStatus } from '../src/agent/stages.ts';
 
 test('each model has independent folds and missing points remain empty', () => {

@@ -58,6 +58,6 @@ export default function ModelLabPage() {
         <span>{config.algorithms.length} 个模型 × {config.folds} 折 × {config.repeats} 轮</span>
         {plannedFits > 100 && <strong> 超出 {plannedFits-100} 次，请减少模型或重复轮次。</strong>}
       </div>
-    </GlassCard><GlassCard title={<><Icon name="monitor" /> 运行资源</>}><div className="resource-chips"><span>并发 {capabilities.data?.limits.max_concurrent_tasks ?? '—'}</span><span>数值线程 {capabilities.data?.limits.numeric_threads ?? '—'}</span><span>{capabilities.data?.limits.memory_limit_mb ?? '—'} MiB / 任务</span></div><p className="small-note">进度由真实训练事件更新。任务完成后可查看模型表现、特征稳定性并导出结果。</p><Space wrap><Button type="text" onClick={() => navigate('/experiments')}>查看历史实验</Button><Button type="text" onClick={() => navigate('/legacy/lab')}>原冻结模型实验室</Button></Space></GlassCard></aside></div>
+    </GlassCard><GlassCard title={<><Icon name="monitor" /> 运行资源</>}><div className="resource-chips"><span>并发 {capabilities.data?.limits.max_concurrent_tasks ?? '—'}</span><span>数值线程 {capabilities.data?.limits.numeric_threads ?? '—'}</span><span>{capabilities.data?.limits.memory_limit_mb ?? '—'} MiB / 任务</span></div><p className="small-note">进度随训练事件更新。任务完成后可查看模型表现、特征稳定性并导出结果。</p><Space wrap><Button type="text" onClick={() => navigate('/experiments')}>查看历史实验</Button><Button type="text" onClick={() => navigate('/legacy/lab')}>原冻结模型实验室</Button></Space></GlassCard></aside></div>
   </div>;
 }

@@ -301,8 +301,8 @@
         "path": "paper/public/evidence_map.json",
         "published": true,
         "byte_scope": "published_file_bytes",
-        "sha256": "61707e193bb1a12d1ae1902f36e8c567f9fbbf94b0b93ab9232c0dd624ac5a5a",
-        "bytes": 173939
+        "sha256": "c95d34e57a278ca719973b84fa2e80a49e13697e0e18f68b6e30e891dbc676c7",
+        "bytes": 168363
       },
       {
         "path": "paper/public/figures/fig01_agent_architecture.png",

@@ -58,7 +58,7 @@ python genescope.py setup
 
 ## 研究复现与文档
 
-[数据集指南](DATASET_GUIDE.md)说明标签、来源与导入格式；[科研复现](docs/RESEARCH_REFERENCE.md)连接原特征选择与融合研究；[12月13日最终论文](paper/public/INDEX.md)提供正文、统计和证据索引。
+[数据集指南](DATASET_GUIDE.md)说明标签、来源与导入格式；[科研复现](docs/RESEARCH_REFERENCE.md)连接原特征选择与融合研究；[最终课程论文](paper/public/INDEX.md)提供正文、统计和证据索引。
 
 [验证记录](docs/agent3/VALIDATION.md)集中保存历史 54 项对照、工程回归数量及环境记录；[版本说明](docs/RELEASE_v3.0.2.md)和[部署指南](docs/agent3/DEPLOYMENT.md)提供发布与服务器操作。论文提交修订、页数和文件摘要统一在[论文复现说明](paper/public/revision_notes.md)及其校验清单中维护。
 

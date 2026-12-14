@@ -3,11 +3,11 @@
   "status": "BLOCKED",
   "readiness": "NOT_READY_FOR_SUBMISSION",
   "branch": "release/genescope-final-submission",
-  "source_commit": "eace4099105b911b82ed22e00864c706da071600",
+  "source_commit": "d6cd9a8aab702ba3d827271b2cad4906e3054828",
   "backend_unique_tests": {
-    "PASS": 247,
+    "PASS": 248,
     "FAIL": 0,
-    "BLOCKED": 2
+    "BLOCKED": 1
   },
   "frontend_tests": {
     "PASS": 32,
@@ -52,12 +52,16 @@
       "status": "PASS"
     },
     {
-      "gate": "真实噪声与缺失、复用及取消",
+      "gate": "历史复用、取消、双账户与游戏权限",
+      "status": "PASS"
+    },
+    {
+      "gate": "真实噪声与缺失扰动",
       "status": "BLOCKED"
     },
     {
       "gate": "服务重启恢复",
-      "status": "BLOCKED"
+      "status": "PASS"
     },
     {
       "gate": "安全与许可范围",
@@ -69,7 +73,7 @@
     },
     {
       "gate": "两个ZIP独立解压真实启动",
-      "status": "BLOCKED"
+      "status": "PASS"
     }
   ],
   "author_confirmations": [
@@ -83,8 +87,7 @@
     "服务器部署"
   ],
   "optional_infrastructure_blockers": [
-    "Docker实际COPY构建缺少引擎",
-    "独立克隆没有PANCAN原始开发样本，相关可选用例未执行"
+    "Docker实际COPY构建缺少引擎"
   ],
   "known_console": [
     "一个409未就绪资源响应；pageerror=0"

@@ -79,10 +79,13 @@ def verify(root: Path = ROOT, private_dir: Path | None = None) -> dict:
             require(file_at(root, relative).is_file(), 'Paper link is missing: ' + relative)
     private = report['artifacts']['private_submission']
     require(all(item['published'] is False for item in private), 'Private document scope differs')
+    require(report.get('submission_date') == '2026-12-14', 'Latest submission date differs')
+    require(all('20261214' in item['filename'] for item in private), 'Latest private filenames differ')
     if private_dir is not None:
         for item in private:
             path = file_at(private_dir.resolve(), item['filename'])
             require(sha(path) == item['sha256'], 'Private submission SHA-256 differs: ' + item['filename'])
+            require(path.stat().st_size == item['bytes'], 'Private submission byte count differs: ' + item['filename'])
     return {'status': 'passed', 'schema_version': 2, 'public_artifacts': len(artifacts),
             'source_digests': len(evidence['sources']), 'historical_csv_rows': row_counts,
             'recorded_paper_checks': report['check_count'],

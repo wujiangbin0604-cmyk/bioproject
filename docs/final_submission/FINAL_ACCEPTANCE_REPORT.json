@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-14",
+  "status": "BLOCKED",
+  "readiness": "NOT_READY_FOR_SUBMISSION",
+  "branch": "release/genescope-final-submission",
+  "source_commit": "eace4099105b911b82ed22e00864c706da071600",
+  "backend_unique_tests": {
+    "PASS": 247,
+    "FAIL": 0,
+    "BLOCKED": 2
+  },
+  "frontend_tests": {
+    "PASS": 32,
+    "FAIL": 0,
+    "BLOCKED": 0
+  },
+  "browser_checks": {
+    "PASS": 16,
+    "FAIL": 0
+  },
+  "paper": {
+    "pages": 36,
+    "body_cjk": 10585,
+    "figures": 10,
+    "tables": 12,
+    "references": 20
+  },
+  "research_numeric_checks": 15331,
+  "gates": [
+    {
+      "gate": "唯一最终论文及Word/PDF内容",
+      "status": "PASS"
+    },
+    {
+      "gate": "5000字、格式及全部页面渲染",
+      "status": "PASS"
+    },
+    {
+      "gate": "冻结科研结果独立复算",
+      "status": "PASS"
+    },
+    {
+      "gate": "正式科研工件不变",
+      "status": "PASS"
+    },
+    {
+      "gate": "干净克隆完整回归",
+      "status": "PASS"
+    },
+    {
+      "gate": "真实浏览器单次实验、SSE、报告、手机",
+      "status": "PASS"
+    },
+    {
+      "gate": "真实噪声与缺失、复用及取消",
+      "status": "BLOCKED"
+    },
+    {
+      "gate": "服务重启恢复",
+      "status": "BLOCKED"
+    },
+    {
+      "gate": "安全与许可范围",
+      "status": "PASS"
+    },
+    {
+      "gate": "关键Markdown链接",
+      "status": "PASS"
+    },
+    {
+      "gate": "两个ZIP独立解压真实启动",
+      "status": "BLOCKED"
+    }
+  ],
+  "author_confirmations": [
+    "审阅补齐致谢的12月14日提交稿及保留的课程封面信息",
+    "确认后push、创建v3.0.3 Release；服务器更新另行确认"
+  ],
+  "not_run": [
+    "72项正式矩阵重训",
+    "收费LLM请求",
+    "远程push/Tag/Release",
+    "服务器部署"
+  ],
+  "optional_infrastructure_blockers": [
+    "Docker实际COPY构建缺少引擎",
+    "独立克隆没有PANCAN原始开发样本，相关可选用例未执行"
+  ],
+  "known_console": [
+    "一个409未就绪资源响应；pageerror=0"
+  ],
+  "initial_failures_preserved": true
+}

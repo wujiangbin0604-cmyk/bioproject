@@ -6,4 +6,6 @@
 
 普通用户按docs/LOCAL_USE.md创建环境，按DATASET_GUIDE.md下载数据。干净克隆已从NCBI独立下载并导入GSE45827（130×29,873，sha256 741184cd3b3354ed3ea45fc6a428ed36401cadc20505e5cc5fb381d8aed0ad35），并下载GSE4290供真实导入回归。PANCAN重建需UCI原始CSV与data/split_manifest.json；本轮从UCI官方独立下载压缩包，按冻结名单仅提取一例开发样本并通过M1真实推理；另从保存的逐样本预测复算，未训练PANCAN正式矩阵。完整重训的时间、内存与上游预处理依赖不能由统计复算取代。
 
+公开统计可直接执行 python scripts/recompute_submission_statistics.py .（仅标准库），核对72项混淆矩阵、联合目标、token与配对差值；不触发训练或模型请求。
+
 LLM接口使用本地HTTP流式契约测试及已冻结历史真实调用记录，本轮没有收费LLM调用。

@@ -2,9 +2,9 @@
 
 ——GeneScope 3.0 平台设计与实现
 
-当前版本：2026年12月11日提交修订版，研究实验采用2026年12月6日冻结矩阵。[阅读完整正文](manuscript.md)。
+当前版本：2026年12月14日最终提交稿，研究实验采用2026年12月6日冻结矩阵。[阅读完整正文](manuscript.md)。
 
-论文包含中英文摘要、六章正文、结论、20条参考文献与实验索引，配有10幅图和12张表（含附录）。Word/PDF课程提交版共35页，保存于作者本机`paper/genescope3_optimization_20261206/`，沿用学校封面及作者信息。
+论文包含中英文摘要、六章正文、结论、20条参考文献与实验索引，配有10幅图和12张表（含附录）。Word/PDF课程提交版共36页，保存于作者本机`GeneScope_FINAL_SUBMISSION/Paper/`，保留学校封面及作者信息；公开正文不含个人封面。
 
 ## 研究内容
 
@@ -22,7 +22,7 @@ GeneScope 3.0以18个科研工具连接自然语言目标、实测反馈、预�
 
 ## 公开统计与文件校验
 
-附录A的PANCAN统计文件已随仓库和两个3.0.2发布ZIP提供：
+附录1的PANCAN统计文件已随仓库和两个3.0.2发布ZIP提供：
 
 |研究结果|公开CSV|
 |---|---|
@@ -45,9 +45,9 @@ python scripts/verify_paper_submission.py
 作者本机同时核验课程提交文件：
 
 ```bash
-python scripts/verify_paper_submission.py --private-dir paper/genescope3_optimization_20261206
+python scripts/verify_paper_submission.py --private-dir "最终提交目录/Paper"
 ```
 
-课程提交时同时提交本机35页PDF与仓库或Release链接；Word用于后续编辑，公开目录提供匿名正文、配图、汇总统计和证据索引。
+课程提交时同时提交本机36页PDF与仓库或Release链接；Word用于后续编辑，公开目录提供匿名正文、配图、汇总统计和证据索引。
 
 复现资料见[项目首页](../../README.md)、[Agent使用指南](../../docs/agent3/USER_GUIDE.md)和[科研复现说明](../../docs/RESEARCH_REFERENCE.md)，许可信息见[许可范围](../../docs/LICENSE_SCOPE.md)。

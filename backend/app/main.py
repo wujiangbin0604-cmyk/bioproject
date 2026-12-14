@@ -56,9 +56,26 @@ def create_app(project_root: Path | str = PROJECT_ROOT,
     app = FastAPI(
         title="GeneScope API",
         description="Autonomous research planning, bounded real tool execution, persistent evidence, SSE progress and trusted model prediction.",
-        version="3.0.2",
+        version="3.0.3",
         lifespan=lifespan,
     )
+    @app.middleware('http')
+    async def research_boundary(request: Request, call_next):
+        # Research records are a shared local workspace, not account-owned data.
+        # A public deployment may expose frozen results, but not this workspace.
+        path = request.url.path
+        private = any(path == prefix or path.startswith(prefix + '/') for prefix in (
+            '/api/v1/agent', '/api/v1/experiments', '/api/v1/models',
+            '/api/v1/comparison', '/api/v1/features/analysis', '/api/v1/lab/tasks',
+        )) and path not in {
+            '/api/v1/experiments/status', '/api/v1/models/comparison',
+            '/api/v1/models/per-class', '/api/v1/models/confusion-matrix', '/api/v1/models/errors',
+        }
+        private = private or (path.startswith('/api/v1/datasets/') and path.endswith('/summary'))
+        if private and (request.client is None or request.client.host not in {'127.0.0.1', '::1'}):
+            return JSONResponse(status_code=403, content={'status':'error','error':{
+                'code':'local_workspace_only','message':'科研工作台为本机共享空间，仅允许回环连接。'}})
+        return await call_next(request)
     app.state.results = ResultsRepository(project_root)
     from .accounts.db import initialize as initialize_accounts
     from .accounts.routes import router as accounts_router

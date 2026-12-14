@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-11",
+  "date": "2026-12-14",
   "checks": {
     "direct_wording": true,
     "resolved_template": true,
@@ -100,10 +100,13 @@
     "benchmark_pdf_value:4,360": true,
     "benchmark_pdf_value:36次": true,
     "sequential_figure_captions": true,
-    "sequential_table_captions": true
+    "sequential_table_captions": true,
+    "latest_private_submission_identity": true,
+    "anonymous_final_body_extracted": true,
+    "acknowledgement_added": true
   },
-  "check_count": 100,
-  "pages": 35,
+  "check_count": 103,
+  "pages": 36,
   "figures": 10,
   "tables": 12,
   "references": 20,
@@ -242,15 +245,15 @@
         "path": "frontend/public/research/genescope3_manuscript.md",
         "published": true,
         "byte_scope": "published_file_bytes",
-        "sha256": "54ee7590cacb965e5bd76337bdacd8eb9cef3be5606d7c59b13b998160662c2f",
-        "bytes": 57692
+        "sha256": "fdbb9fd0332e4d1f9c109938da030ade4ef379dd661f4abcff008634820d3cba",
+        "bytes": 58566
       },
       {
         "path": "paper/public/README.md",
         "published": true,
         "byte_scope": "published_file_bytes",
-        "sha256": "2a05ce48259e1d17cddef1c09ae22e3456347e700cacd6801598d8bcfd828b20",
-        "bytes": 3760
+        "sha256": "a9415eb2499c19afdbaa5352235296f141ca3005738101818b02c54519d2da47",
+        "bytes": 3775
       },
       {
         "path": "paper/public/evidence/manifest.json",
@@ -298,8 +301,8 @@
         "path": "paper/public/evidence_map.json",
         "published": true,
         "byte_scope": "published_file_bytes",
-        "sha256": "dfccb69d1618a861b348c39a89f448d6ea525d921512f76e067e35bd211095f1",
-        "bytes": 167815
+        "sha256": "c95d34e57a278ca719973b84fa2e80a49e13697e0e18f68b6e30e891dbc676c7",
+        "bytes": 168363
       },
       {
         "path": "paper/public/figures/fig01_agent_architecture.png",
@@ -375,15 +378,15 @@
         "path": "paper/public/manuscript.md",
         "published": true,
         "byte_scope": "published_file_bytes",
-        "sha256": "54ee7590cacb965e5bd76337bdacd8eb9cef3be5606d7c59b13b998160662c2f",
-        "bytes": 57692
+        "sha256": "fdbb9fd0332e4d1f9c109938da030ade4ef379dd661f4abcff008634820d3cba",
+        "bytes": 58566
       },
       {
         "path": "paper/public/revision_notes.md",
         "published": true,
         "byte_scope": "published_file_bytes",
-        "sha256": "870df3b98ad91259067d97cc4f82d23212a9c68dabc3a3c11a167469f4c058db",
-        "bytes": 3771
+        "sha256": "9a0e3f0838cfb5b4c0742000cc9d1a2162b81bc2782a373d10c13f732ffe551b",
+        "bytes": 4886
       },
       {
         "path": "paper/public/visual_review.json",
@@ -395,26 +398,20 @@
     ],
     "private_submission": [
       {
-        "filename": "GeneScope3.0_课程论文_实验优化版.md",
-        "published": false,
-        "byte_scope": "local_submission_file_bytes",
-        "sha256": "54ee7590cacb965e5bd76337bdacd8eb9cef3be5606d7c59b13b998160662c2f",
-        "bytes": 57692
+        "filename": "GeneScope3.0_课程论文_最终提交稿_20261214.docx",
+        "bytes": 831797,
+        "sha256": "2d63ad42526f336ce6269a461321f61262eb30d97a85b1c1c762d8d9f570547f",
+        "published": false
       },
       {
-        "filename": "GeneScope3.0_课程论文_实验优化版.docx",
-        "published": false,
-        "byte_scope": "local_submission_file_bytes",
-        "sha256": "ca39e9dc3724ccee99a78e8489bf6269a5a18b5526eb5f7b1d417cbc1b11eb88",
-        "bytes": 737433
-      },
-      {
-        "filename": "GeneScope3.0_课程论文_实验优化版.pdf",
-        "published": false,
-        "byte_scope": "local_submission_file_bytes",
-        "sha256": "7a2973b447c8dbb7aa02a24db808c9921b36da6f54a43fe53b9dac878ae5a5a3",
-        "bytes": 1093872
+        "filename": "GeneScope3.0_课程论文_最终提交稿_20261214.pdf",
+        "bytes": 1261930,
+        "sha256": "4f541599bcaeb2057f2de1a153922c40a18daf91d6a08d5aafeed355f92d6e77",
+        "published": false
       }
     ]
-  }
+  },
+  "submission_date": "2026-12-14",
+  "previous_validation": "paper/public/history/20261213/validation.json",
+  "checks_scope": "Checks inherited from 2026-12-11 remain historical evidence. Current checks and limitations: docs/final_submission/PAPER_FORMAT_AUDIT.md. SHA-256 and links are recomputed by verify_paper_submission.py."
 }

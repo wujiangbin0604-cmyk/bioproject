@@ -5560,5 +5560,17 @@
   "dataset_reference_metadata": "Official Series Matrix !Series_title and !Series_status in datasets/<dataset>/raw/",
   "submission_revision": "2026-12-11",
   "historical_statistics_manifest": "paper/public/evidence/manifest.json",
-  "source_hash_policy": "SHA-256 of the published file bytes; frozen research records retain original line endings"
+  "source_hash_policy": "SHA-256 of the published file bytes; frozen research records retain original line endings",
+  "current_submission": {
+    "date": "2026-12-14",
+    "public_body": "paper/public/manuscript.md",
+    "previous_evidence_map": "paper/public/history/20261211/evidence_map.json",
+    "research_values_unchanged": true,
+    "wording_changes": [
+      "Upstream whole-cohort preprocessing precedes splitting",
+      "Shared perturbation seed and one realization per fold",
+      "18 paired outcomes and Fixed comparison retained in both abstracts"
+    ],
+    "derived_from": "2026-12-13 format final; acknowledgement added, no research change"
+  }
 }

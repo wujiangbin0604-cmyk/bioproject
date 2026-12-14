@@ -4,7 +4,7 @@ GeneScope 融合特征选择、机器学习、大语言模型与反馈驱动实�
 
 ![GeneScope 科研工作台](docs/screenshots/genescope3-agent-home-rotating.png)
 
-当前源码的工作台支持自动旋转的 DNA、研究阶段导航和交互式结果查看。已发布版本为 3.0.2，发布包不含本次界面更新。
+当前源码的工作台支持自动旋转的 DNA、研究阶段导航和交互式结果查看。已发布版本为 3.0.2，3.0.3 为本地待发布候选，统一最终论文入口与本地科研空间访问边界，包含当前 DNA 动画。
 
 ## 研究目标与核心贡献
 
@@ -58,10 +58,12 @@ python genescope.py setup
 
 ## 研究复现与文档
 
-[数据集指南](DATASET_GUIDE.md)说明标签、来源与导入格式；[科研复现](docs/RESEARCH_REFERENCE.md)连接原特征选择与融合研究；[科研论文](paper/public/INDEX.md)提供正文、统计和证据索引。
+[数据集指南](DATASET_GUIDE.md)说明标签、来源与导入格式；[科研复现](docs/RESEARCH_REFERENCE.md)连接原特征选择与融合研究；[最终课程论文](paper/public/INDEX.md)提供正文、统计和证据索引。
 
 [验证记录](docs/agent3/VALIDATION.md)集中保存历史 54 项对照、工程回归数量及环境记录；[版本说明](docs/RELEASE_v3.0.2.md)和[部署指南](docs/agent3/DEPLOYMENT.md)提供发布与服务器操作。论文提交修订、页数和文件摘要统一在[论文复现说明](paper/public/revision_notes.md)及其校验清单中维护。
 
 ## 引用与许可
 
 引用研究时请注明所用版本、数据集、协议及结果文件，并按[论文入口](paper/public/INDEX.md)追溯方法和证据。原创代码采用 [MIT 许可](LICENSE)；数据、冻结工件和第三方组件遵循[许可范围](docs/LICENSE_SCOPE.md)。
+
+科研工作台按本地单用户共享空间运行；账户仅隔离身份及游戏记录。公开部署禁止代理本地任务、实验和动态模型接口。完整本轮结论见[最终验收](docs/final_submission/FINAL_ACCEPTANCE_REPORT.md)，[3.0.3候选说明](docs/RELEASE_v3.0.3.md)列出发布步骤。

@@ -1,0 +1,416 @@
+{
+  "date": "2026-12-14",
+  "checks": {
+    "direct_wording": true,
+    "resolved_template": true,
+    "credential_pattern_absent": true,
+    "base_digest": true,
+    "source_digest:reports/agent3/acceptance.json": true,
+    "source_digest:reports/agent3/deepseek-live.json": true,
+    "source_digest:reports/agent3/summary.json": true,
+    "source_digest:reports/agent3/benchmark/search-v2-20261206-final/protocol.json": true,
+    "source_digest:reports/agent3/benchmark/search-v2-20261206-final/results.json": true,
+    "source_digest:reports/agent3/benchmark/search-v2-20261206-final/summary.json": true,
+    "source_digest:reports/agent3/benchmark/search-v2-20261206-final/upgrade-summary.json": true,
+    "source_digest:reports/agent3/benchmark/search-v2-20261206-final/verification-independent.json": true,
+    "source_digest:reports/agent3/benchmark/search-v2-20261206-final/search-seal.json": true,
+    "source_digest:reports/agent3/benchmark/search-v2-20261206-final/source-snapshot.zip": true,
+    "source_digest:reports/agent3/search-optimization-tests.xml": true,
+    "source_digest:paper/public/evidence/pancan/classification_cv_summary.csv": true,
+    "source_digest:paper/public/evidence/pancan/feature_stability_summary.csv": true,
+    "source_digest:paper/public/evidence/pancan/fusion_cv_summary.csv": true,
+    "source_digest:paper/public/evidence/pancan/fusion_paired_summary.csv": true,
+    "source_digest:paper/public/evidence/pancan/final_test_summary.csv": true,
+    "source_digest:paper/public/evidence/manifest.json": true,
+    "retained_table:1": true,
+    "retained_table:2": true,
+    "retained_table:3": true,
+    "retained_table:4": true,
+    "retained_table:5": true,
+    "table_count": true,
+    "method:ANOVA20": true,
+    "method:ANOVA10": true,
+    "method:SRG-R20": true,
+    "method:mRMR MID20": true,
+    "method:Variance20": true,
+    "perturbation:noise:0.05": true,
+    "perturbation:noise:0.1": true,
+    "perturbation:noise:0.2": true,
+    "perturbation:missing:0.05": true,
+    "perturbation:missing:0.1": true,
+    "perturbation:missing:0.2": true,
+    "scenario:scenario1": true,
+    "scenario:scenario2": true,
+    "scenario:scenario3": true,
+    "scenario:scenario4": true,
+    "scenario:scenario5": true,
+    "live_task_id": true,
+    "live_experiment_id": true,
+    "live_split_digest": true,
+    "live_tool_count": true,
+    "live_runtime": true,
+    "references_first_use_order": true,
+    "figure_count": true,
+    "figure_exists:figures/fig02_topk.png": true,
+    "figure_exists:figures/fig03_stability.png": true,
+    "figure_exists:figures/fig04_fusion.png": true,
+    "figure_exists:figures/fig05_holdout.png": true,
+    "figure_exists:figures/fig06_agent_comparison.png": true,
+    "figure_exists:figures/fig07_robustness.png": true,
+    "figure_exists:figures/fig09_policy_outcomes.png": true,
+    "figure_exists:figures/fig10_holdout_deltas.png": true,
+    "figure_exists:figures/fig01_agent_architecture.png": true,
+    "figure_exists:figures/fig08_workbench.png": true,
+    "word_table_count": true,
+    "word_inline_figure_count": true,
+    "original_author_preserved": true,
+    "pdf_page_count": true,
+    "pdf_value:0.95168": true,
+    "pdf_value:0.92536": true,
+    "pdf_value:0.57385": true,
+    "pdf_value:0.76430": true,
+    "pdf_value:c831223ba320403e9380ddf52fd97482": true,
+    "pdf_value:73125337c0f147bcb810d96f287a72da": true,
+    "pdf_credential_pattern_absent": true,
+    "all_pages_have_text": true,
+    "benchmark_tasks_completed": true,
+    "benchmark_experiments": true,
+    "benchmark_tool_calls": true,
+    "benchmark_exact_reruns": true,
+    "benchmark_no_project_score": true,
+    "preserved_previous_paper": true,
+    "benchmark_arm:fixed": true,
+    "benchmark_arm:adaptive": true,
+    "benchmark_arm:llm_reference": true,
+    "benchmark_arm:llm": true,
+    "benchmark_outer:gse4290": true,
+    "benchmark_outer:gse44076": true,
+    "benchmark_outer:gse45827": true,
+    "benchmark_goal_transitions": true,
+    "benchmark_paired_delta": true,
+    "benchmark_final_k": true,
+    "benchmark_pdf_value:846,919": true,
+    "benchmark_pdf_value:546,343": true,
+    "benchmark_pdf_value:35.49%": true,
+    "benchmark_pdf_value:+0.00260": true,
+    "benchmark_pdf_value:−0.00020": true,
+    "benchmark_pdf_value:4胜、10平、4负": true,
+    "benchmark_pdf_value:198": true,
+    "benchmark_pdf_value:792": true,
+    "benchmark_pdf_value:4,360": true,
+    "benchmark_pdf_value:36次": true,
+    "sequential_figure_captions": true,
+    "sequential_table_captions": true,
+    "latest_private_submission_identity": true,
+    "anonymous_final_body_extracted": true
+  },
+  "check_count": 102,
+  "pages": 35,
+  "figures": 10,
+  "tables": 12,
+  "references": 20,
+  "schema_version": 2,
+  "research_version": "2026-12-06",
+  "submission_revision": "2026-12-11",
+  "checksum_policy": {
+    "algorithm": "SHA-256",
+    "digest_input": "Actual file bytes without transformation",
+    "public_text": "Published manuscript and CSV exports use UTF-8 without BOM and LF",
+    "frozen_records": "Original research record bytes are retained through .gitattributes",
+    "private_submission": "Local filenames and actual byte digests; documents delivered separately"
+  },
+  "artifacts": {
+    "public": [
+      {
+        "path": "frontend/public/research/evidence/manifest.json",
+        "published": true,
+        "byte_scope": "published_file_bytes",
+        "sha256": "f9eaad8dc5d234a67a69c572da76900d7d2c31b308e4be934e206c3358ab450b",
+        "bytes": 15545
+      },
+      {
+        "path": "frontend/public/research/evidence/pancan/classification_cv_summary.csv",
+        "published": true,
+        "byte_scope": "published_file_bytes",
+        "sha256": "917d504efc0c01ed0f46a2b314722d087f44356dc7fa477c127e7683e798fe4a",
+        "bytes": 37212
+      },
+      {
+        "path": "frontend/public/research/evidence/pancan/feature_stability_summary.csv",
+        "published": true,
+        "byte_scope": "published_file_bytes",
+        "sha256": "9c2ebd27ee42702a20fdaa00e1418788fd30b86e3e7abcc7727e2173ce4f8837",
+        "bytes": 8414
+      },
+      {
+        "path": "frontend/public/research/evidence/pancan/final_test_summary.csv",
+        "published": true,
+        "byte_scope": "published_file_bytes",
+        "sha256": "eff4aedad67fc2f95012edc1da96f7fc20aede11860303de16eb6de9a12040d3",
+        "bytes": 11741
+      },
+      {
+        "path": "frontend/public/research/evidence/pancan/fusion_cv_summary.csv",
+        "published": true,
+        "byte_scope": "published_file_bytes",
+        "sha256": "c1ca78c908ad27d95dc7f183bd1611aa3f7ecb481fb8115a8bcdd592a959dacd",
+        "bytes": 53889
+      },
+      {
+        "path": "frontend/public/research/evidence/pancan/fusion_paired_summary.csv",
+        "published": true,
+        "byte_scope": "published_file_bytes",
+        "sha256": "4c23152d833a7225a7127296cff78d3cf932c2eed544a2139be291e789ab202a",
+        "bytes": 27480
+      },
+      {
+        "path": "frontend/public/research/evidence_map.json",
+        "published": true,
+        "byte_scope": "published_file_bytes",
+        "sha256": "dfccb69d1618a861b348c39a89f448d6ea525d921512f76e067e35bd211095f1",
+        "bytes": 167815
+      },
+      {
+        "path": "frontend/public/research/figures/fig01_agent_architecture.png",
+        "published": true,
+        "byte_scope": "published_file_bytes",
+        "sha256": "a877e024f2cb9a016a8c0fa4bd1e51039893ee13885e95358f48397667adc741",
+        "bytes": 72395
+      },
+      {
+        "path": "frontend/public/research/figures/fig02_topk.png",
+        "published": true,
+        "byte_scope": "published_file_bytes",
+        "sha256": "e00378abe626d8dc84b274da54da1c09cd44ec3bbb9fc98f78b875c6e07bcb7e",
+        "bytes": 112397
+      },
+      {
+        "path": "frontend/public/research/figures/fig03_stability.png",
+        "published": true,
+        "byte_scope": "published_file_bytes",
+        "sha256": "e51923aa30032d256def122653523a2063f36697d401ac209850b1611f0b21ad",
+        "bytes": 114416
+      },
+      {
+        "path": "frontend/public/research/figures/fig04_fusion.png",
+        "published": true,
+        "byte_scope": "published_file_bytes",
+        "sha256": "60d198034b218e8c6f877d58cd09d5491dabca0a16b6605adc29677c72689e8b",
+        "bytes": 93511
+      },
+      {
+        "path": "frontend/public/research/figures/fig05_holdout.png",
+        "published": true,
+        "byte_scope": "published_file_bytes",
+        "sha256": "91dbcfa2d1a303e9ba44dfdaae0977232b29cfe57e4a23ccf0279d6b31c7be94",
+        "bytes": 70900
+      },
+      {
+        "path": "frontend/public/research/figures/fig06_agent_comparison.png",
+        "published": true,
+        "byte_scope": "published_file_bytes",
+        "sha256": "5a02bac22e27641ee347c8135ea09c85cc36afe401ddcd1cf208387c0889c030",
+        "bytes": 29829
+      },
+      {
+        "path": "frontend/public/research/figures/fig07_robustness.png",
+        "published": true,
+        "byte_scope": "published_file_bytes",
+        "sha256": "87dd5b0a5b61c81626bc6270b0982d03bb1644a20e1ca4df26f22be5238bcdc6",
+        "bytes": 42414
+      },
+      {
+        "path": "frontend/public/research/figures/fig08_workbench.png",
+        "published": true,
+        "byte_scope": "published_file_bytes",
+        "sha256": "461508ab22b82cdf27e73596facf56f04eea436926b898b67691215ae4c5dd14",
+        "bytes": 109289
+      },
+      {
+        "path": "frontend/public/research/figures/fig09_policy_outcomes.png",
+        "published": true,
+        "byte_scope": "published_file_bytes",
+        "sha256": "bb063f9ba92ed0ada48b00d67be0e06d943d9ed7ee8b6d2030f347f8eaaa07af",
+        "bytes": 37503
+      },
+      {
+        "path": "frontend/public/research/figures/fig10_holdout_deltas.png",
+        "published": true,
+        "byte_scope": "published_file_bytes",
+        "sha256": "89c7126a34a70167e374260e7cb476ede9e277709d75953d126da08025ede5c5",
+        "bytes": 35415
+      },
+      {
+        "path": "frontend/public/research/genescope3_manuscript.md",
+        "published": true,
+        "byte_scope": "published_file_bytes",
+        "sha256": "f70e1225bdf2c0c98f0575f62a162faf2c61015597716784929eabbbe010da3c",
+        "bytes": 58219
+      },
+      {
+        "path": "paper/public/README.md",
+        "published": true,
+        "byte_scope": "published_file_bytes",
+        "sha256": "d0d4a6262bb54451f1b723bcae8586b174f58a6b8411de058e12f06a88d87199",
+        "bytes": 3772
+      },
+      {
+        "path": "paper/public/evidence/manifest.json",
+        "published": true,
+        "byte_scope": "published_file_bytes",
+        "sha256": "f9eaad8dc5d234a67a69c572da76900d7d2c31b308e4be934e206c3358ab450b",
+        "bytes": 15545
+      },
+      {
+        "path": "paper/public/evidence/pancan/classification_cv_summary.csv",
+        "published": true,
+        "byte_scope": "published_file_bytes",
+        "sha256": "917d504efc0c01ed0f46a2b314722d087f44356dc7fa477c127e7683e798fe4a",
+        "bytes": 37212
+      },
+      {
+        "path": "paper/public/evidence/pancan/feature_stability_summary.csv",
+        "published": true,
+        "byte_scope": "published_file_bytes",
+        "sha256": "9c2ebd27ee42702a20fdaa00e1418788fd30b86e3e7abcc7727e2173ce4f8837",
+        "bytes": 8414
+      },
+      {
+        "path": "paper/public/evidence/pancan/final_test_summary.csv",
+        "published": true,
+        "byte_scope": "published_file_bytes",
+        "sha256": "eff4aedad67fc2f95012edc1da96f7fc20aede11860303de16eb6de9a12040d3",
+        "bytes": 11741
+      },
+      {
+        "path": "paper/public/evidence/pancan/fusion_cv_summary.csv",
+        "published": true,
+        "byte_scope": "published_file_bytes",
+        "sha256": "c1ca78c908ad27d95dc7f183bd1611aa3f7ecb481fb8115a8bcdd592a959dacd",
+        "bytes": 53889
+      },
+      {
+        "path": "paper/public/evidence/pancan/fusion_paired_summary.csv",
+        "published": true,
+        "byte_scope": "published_file_bytes",
+        "sha256": "4c23152d833a7225a7127296cff78d3cf932c2eed544a2139be291e789ab202a",
+        "bytes": 27480
+      },
+      {
+        "path": "paper/public/evidence_map.json",
+        "published": true,
+        "byte_scope": "published_file_bytes",
+        "sha256": "5557e64c678f48f8f9d5999c75eb4093dfb16a390b51a032e468b05488de7cf5",
+        "bytes": 168273
+      },
+      {
+        "path": "paper/public/figures/fig01_agent_architecture.png",
+        "published": true,
+        "byte_scope": "published_file_bytes",
+        "sha256": "a877e024f2cb9a016a8c0fa4bd1e51039893ee13885e95358f48397667adc741",
+        "bytes": 72395
+      },
+      {
+        "path": "paper/public/figures/fig02_topk.png",
+        "published": true,
+        "byte_scope": "published_file_bytes",
+        "sha256": "e00378abe626d8dc84b274da54da1c09cd44ec3bbb9fc98f78b875c6e07bcb7e",
+        "bytes": 112397
+      },
+      {
+        "path": "paper/public/figures/fig03_stability.png",
+        "published": true,
+        "byte_scope": "published_file_bytes",
+        "sha256": "e51923aa30032d256def122653523a2063f36697d401ac209850b1611f0b21ad",
+        "bytes": 114416
+      },
+      {
+        "path": "paper/public/figures/fig04_fusion.png",
+        "published": true,
+        "byte_scope": "published_file_bytes",
+        "sha256": "60d198034b218e8c6f877d58cd09d5491dabca0a16b6605adc29677c72689e8b",
+        "bytes": 93511
+      },
+      {
+        "path": "paper/public/figures/fig05_holdout.png",
+        "published": true,
+        "byte_scope": "published_file_bytes",
+        "sha256": "91dbcfa2d1a303e9ba44dfdaae0977232b29cfe57e4a23ccf0279d6b31c7be94",
+        "bytes": 70900
+      },
+      {
+        "path": "paper/public/figures/fig06_agent_comparison.png",
+        "published": true,
+        "byte_scope": "published_file_bytes",
+        "sha256": "5a02bac22e27641ee347c8135ea09c85cc36afe401ddcd1cf208387c0889c030",
+        "bytes": 29829
+      },
+      {
+        "path": "paper/public/figures/fig07_robustness.png",
+        "published": true,
+        "byte_scope": "published_file_bytes",
+        "sha256": "87dd5b0a5b61c81626bc6270b0982d03bb1644a20e1ca4df26f22be5238bcdc6",
+        "bytes": 42414
+      },
+      {
+        "path": "paper/public/figures/fig08_workbench.png",
+        "published": true,
+        "byte_scope": "published_file_bytes",
+        "sha256": "461508ab22b82cdf27e73596facf56f04eea436926b898b67691215ae4c5dd14",
+        "bytes": 109289
+      },
+      {
+        "path": "paper/public/figures/fig09_policy_outcomes.png",
+        "published": true,
+        "byte_scope": "published_file_bytes",
+        "sha256": "bb063f9ba92ed0ada48b00d67be0e06d943d9ed7ee8b6d2030f347f8eaaa07af",
+        "bytes": 37503
+      },
+      {
+        "path": "paper/public/figures/fig10_holdout_deltas.png",
+        "published": true,
+        "byte_scope": "published_file_bytes",
+        "sha256": "89c7126a34a70167e374260e7cb476ede9e277709d75953d126da08025ede5c5",
+        "bytes": 35415
+      },
+      {
+        "path": "paper/public/manuscript.md",
+        "published": true,
+        "byte_scope": "published_file_bytes",
+        "sha256": "f70e1225bdf2c0c98f0575f62a162faf2c61015597716784929eabbbe010da3c",
+        "bytes": 58219
+      },
+      {
+        "path": "paper/public/revision_notes.md",
+        "published": true,
+        "byte_scope": "published_file_bytes",
+        "sha256": "2dcae2ab5f48e3350a04bcc3ee8e80e4701f3ad746dd7a6e5cf2a877e57071b0",
+        "bytes": 4510
+      },
+      {
+        "path": "paper/public/visual_review.json",
+        "published": true,
+        "byte_scope": "published_file_bytes",
+        "sha256": "6378a2f408dd23e12794b0da43f64ef3789dcdb938e1105991899ab67c794bdf",
+        "bytes": 703
+      }
+    ],
+    "private_submission": [
+      {
+        "filename": "GeneScope3.0_课程论文_格式终稿_20261213.docx",
+        "bytes": 831482,
+        "sha256": "cd3f4b6eb6329548ec07bdf49828456535588e1fd712198a516e80b681dcc3e6",
+        "published": false
+      },
+      {
+        "filename": "GeneScope3.0_课程论文_格式终稿_20261213.pdf",
+        "bytes": 1259040,
+        "sha256": "71d605637c4716530f41fa3dd30e6401cfba9283de87683031d2d4ca4a084b7c",
+        "published": false
+      }
+    ]
+  },
+  "submission_date": "2026-12-13",
+  "previous_validation": "paper/public/history/20261211/validation.json",
+  "checks_scope": "Checks inherited from 2026-12-11 remain historical evidence. Current checks and limitations: docs/final_submission/PAPER_FORMAT_AUDIT.md. SHA-256 and links are recomputed by verify_paper_submission.py."
+}

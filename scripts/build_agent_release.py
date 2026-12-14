@@ -59,7 +59,7 @@ def main(output=None):
             content[name]=data
     manifest={'schema_version':1,'version':version,'created_at':datetime.now(timezone.utc).isoformat(),
         'source_commit':subprocess.check_output(['git','-c',f'safe.directory={ROOT.as_posix()}','rev-parse','HEAD'],cwd=ROOT).decode().strip(),
-        'source_branch':'feature/genescope-agent','source_kind':'reviewed-working-tree','raw_data_included':False,
+        'source_branch':subprocess.check_output(['git','-c',f'safe.directory={ROOT.as_posix()}','branch','--show-current'],cwd=ROOT).decode().strip(),'source_kind':'reviewed-working-tree','raw_data_included':False,
         'dynamic_models_included':False,'prebuilt_frontend':True,
         'files':{name:hashlib.sha256(data).hexdigest() for name,data in content.items()}}
     encoded=json.dumps(manifest,ensure_ascii=False,indent=2).encode('utf-8')

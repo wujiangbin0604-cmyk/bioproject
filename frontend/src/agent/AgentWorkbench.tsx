@@ -201,7 +201,8 @@ export default function AgentWorkbench() {
         <Link to="/predict"><Icon name="target" />样本预测</Link>
         <Link to="/research/formal-v2"><Icon name="features" />原有研究档案</Link>
         <Link to="/games/gene-hunter"><Icon name="game" />基因猎手</Link>
-        <Link to="/overview"><Icon name="grid" />平台总览</Link></nav>
+        <Link to="/overview"><Icon name="grid" />平台总览</Link>
+        <a href="/research/genescope3_manuscript.md" download><Icon name="features" />课程论文（最终提交稿）</a></nav>
       <h2>历史会话 <span>{history.length}</span></h2><div className="agent-history">{history.length ? history.slice(0, 40).map(h => <button key={h.task_id} className={id === h.task_id ? 'current' : ''} onClick={() => {
           if (h.task_id !== id) {
             setParams({ task: h.task_id }); setGoal(''); setError('');

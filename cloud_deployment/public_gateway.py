@@ -64,6 +64,8 @@ https://PUBLIC_IP {
         basic_auth {
             import /etc/genescope/users.caddy
         }
+        @local_workspace path /api/v1/agent /api/v1/agent/* /api/v1/experiments /api/v1/experiments/* /api/v1/models /api/v1/models/* /api/v1/comparison /api/v1/features/analysis /api/v1/lab/tasks /api/v1/lab/tasks/* /api/v1/datasets/*/summary
+        respond @local_workspace "Research workspace is local-only." 403
 TRAINING_GUARD
         @bad_origin {
             method POST
